@@ -11,9 +11,9 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color 120ms,
-    border-color 120ms,
-    color 120ms;
+    background-color 150ms var(--lafke-ease-in-out),
+    border-color 150ms var(--lafke-ease-in-out),
+    color 150ms var(--lafke-ease-in-out);
 }
 
 .lafke-button[data-size="small"] {

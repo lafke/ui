@@ -2,9 +2,9 @@
   width: 360px;
   transform-origin: var(--transform-origin);
   transition:
-    scale 180ms ease-out,
-    translate 180ms ease-out,
-    opacity 180ms ease-out;
+    scale 200ms var(--lafke-ease-out),
+    translate 200ms var(--lafke-ease-out),
+    opacity 200ms var(--lafke-ease-out);
 }
 /* Fades in while growing from the trigger and sliding a few pixels, and leaves the same way.
    `scale` and `translate` are separate from the positioning `transform`, so they never fight it. */
@@ -31,7 +31,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lafke-hover-card {
-    transition: opacity 100ms;
+    transition: opacity 100ms var(--lafke-ease-in-out);
   }
   .lafke-hover-card[data-starting-style],
   .lafke-hover-card[data-ending-style] {

@@ -28,7 +28,7 @@
   border-radius: var(--lafke-radius-sm);
   background: var(--lafke-brand-50);
   opacity: 0;
-  transition: opacity 150ms;
+  transition: opacity 150ms var(--lafke-ease-in-out);
 }
 .lafke-scroll-area:hover .lafke-scroll-area__scrollbar,
 .lafke-scroll-area__scrollbar[data-scrolling] {

@@ -32,7 +32,7 @@
   height: 100%;
   border-radius: var(--lafke-radius-xs);
   background: var(--lafke-primary);
-  transition: width 200ms;
+  transition: width 200ms var(--lafke-ease-in-out);
 }
 .lafke-progress[data-invalid] .lafke-progress__indicator {
   background: var(--lafke-danger);
@@ -40,7 +40,7 @@
 .lafke-progress[data-indeterminate] .lafke-progress__indicator {
   position: absolute;
   width: 30%;
-  animation: lafke-progress-slide 1.2s ease-in-out infinite;
+  animation: lafke-progress-slide 1s var(--lafke-ease-in-out) infinite;
 }
 @keyframes lafke-progress-slide {
   from {

@@ -67,7 +67,7 @@
 }
 .lafke-scan__step[data-status="active"] .lafke-scan__icon {
   color: var(--lafke-primary);
-  animation: lafke-scan-spin 1.2s linear infinite;
+  animation: lafke-scan-spin 1s linear infinite;
 }
 .lafke-scan__step[data-status="error"] {
   color: var(--lafke-danger);

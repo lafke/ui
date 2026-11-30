@@ -21,12 +21,12 @@
   --toast-color: var(--lafke-info);
   transform: translateY(var(--toast-swipe-movement-y, 0));
   transition:
-    opacity 200ms ease,
-    transform 200ms ease,
-    height 200ms ease,
-    margin-top 200ms ease,
-    padding 200ms ease,
-    border-width 200ms ease;
+    opacity 200ms var(--lafke-ease-in-out),
+    transform 200ms var(--lafke-ease-in-out),
+    height 200ms var(--lafke-ease-in-out),
+    margin-top 200ms var(--lafke-ease-in-out),
+    padding 200ms var(--lafke-ease-in-out),
+    border-width 200ms var(--lafke-ease-in-out);
   will-change: transform, opacity;
 }
 /* On the way out the toast slides, fades and collapses its own height, so the toasts
@@ -46,7 +46,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lafke-toast {
-    transition: opacity 150ms;
+    transition: opacity 150ms var(--lafke-ease-in-out);
   }
 }
 

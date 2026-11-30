@@ -4,7 +4,7 @@
   border: 2px solid var(--lafke-border);
   border-top-color: var(--lafke-primary);
   border-radius: 50%;
-  animation: lafke-spin 0.8s linear infinite;
+  animation: lafke-spin 1s linear infinite;
 }
 .lafke-spinner[data-size="small"] {
   width: calc(var(--lafke-spacing) * 4);
@@ -26,6 +26,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lafke-spinner {
-    animation-duration: 3s;
+    animation-duration: 2s;
   }
 }

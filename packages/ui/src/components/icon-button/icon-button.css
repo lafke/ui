@@ -7,7 +7,7 @@
   border: 1px solid transparent;
   border-radius: var(--lafke-radius-md);
   cursor: pointer;
-  transition: background-color 120ms;
+  transition: background-color 150ms var(--lafke-ease-in-out);
 }
 .lafke-icon-button[data-size="small"] {
   width: calc(var(--lafke-spacing) * 8);

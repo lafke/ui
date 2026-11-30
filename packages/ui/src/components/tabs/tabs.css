@@ -39,8 +39,8 @@
   background: var(--lafke-primary);
   transform: translateX(var(--active-tab-left));
   transition:
-    transform 150ms,
-    width 150ms;
+    transform 150ms var(--lafke-ease-in-out),
+    width 150ms var(--lafke-ease-in-out);
 }
 .lafke-tabs__panel {
   padding-top: calc(var(--lafke-spacing) * 4);

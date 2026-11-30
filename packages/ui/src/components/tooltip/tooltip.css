@@ -17,9 +17,9 @@
   font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   transform-origin: var(--transform-origin);
   transition:
-    scale 150ms ease-out,
-    translate 150ms ease-out,
-    opacity 150ms ease-out;
+    scale 150ms var(--lafke-ease-out),
+    translate 150ms var(--lafke-ease-out),
+    opacity 150ms var(--lafke-ease-out);
 }
 .lafke-tooltip[data-tone="light"] {
   --tip-bg: var(--lafke-surface);
@@ -102,7 +102,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lafke-tooltip {
-    transition: opacity 100ms;
+    transition: opacity 100ms var(--lafke-ease-in-out);
   }
   .lafke-tooltip[data-starting-style],
   .lafke-tooltip[data-ending-style] {

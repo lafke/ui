@@ -39,7 +39,7 @@
   color: #fff;
   font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
   cursor: pointer;
-  transition: color 150ms;
+  transition: color 150ms var(--lafke-ease-in-out);
 }
 .lafke-code__copy:hover {
   color: var(--lafke-brand-300);
@@ -59,8 +59,8 @@
   position: absolute;
   inset: 0;
   transition:
-    opacity 200ms ease-out,
-    transform 200ms ease-out;
+    opacity 200ms var(--lafke-ease-out),
+    transform 200ms var(--lafke-ease-out);
 }
 .lafke-code__icon--check {
   opacity: 0;
@@ -82,7 +82,7 @@
 }
 .lafke-code__word {
   grid-area: 1 / 1;
-  transition: opacity 200ms ease-out;
+  transition: opacity 200ms var(--lafke-ease-out);
 }
 .lafke-code__word--copied,
 .lafke-code[data-copied] .lafke-code__word--copy {

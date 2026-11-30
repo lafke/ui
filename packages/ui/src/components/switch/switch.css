@@ -26,7 +26,7 @@
   border-radius: var(--lafke-radius-xl);
   background: var(--lafke-border);
   cursor: inherit;
-  transition: background-color 120ms;
+  transition: background-color 150ms var(--lafke-ease-in-out);
 }
 .lafke-switch__track:hover {
   background: var(--lafke-text-disabled);
@@ -50,7 +50,7 @@
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 0 1px rgb(14 34 72 / 0.08);
-  transition: transform 120ms;
+  transition: transform 150ms var(--lafke-ease-in-out);
 }
 .lafke-switch__thumb[data-checked] {
   transform: translateX(16px);

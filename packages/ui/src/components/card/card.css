@@ -14,8 +14,8 @@
 .lafke-card[data-variant="interactive"] {
   cursor: pointer;
   transition:
-    border-color 120ms,
-    box-shadow 120ms;
+    border-color 150ms var(--lafke-ease-in-out),
+    box-shadow 150ms var(--lafke-ease-in-out);
 }
 .lafke-card[data-variant="interactive"]:hover {
   border-color: var(--lafke-primary);
