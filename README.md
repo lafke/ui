@@ -101,6 +101,22 @@ pnpm storybook      # http://localhost:6006
 pnpm build && pnpm typecheck && pnpm test && pnpm format:check
 ```
 
+## Storybook
+
+Storybook is a static site served by a Cloudflare Worker with static assets, like the website
+(see `wrangler.jsonc`). Cloudflare Workers Builds builds and deploys it on every push to `main`;
+no GitHub Actions workflow is involved. In the Cloudflare dashboard, create a Worker named
+`lafke-ui` from this repository (_Workers & Pages → Create → Import a repository_) and set:
+
+| Setting        | Value                                                                  |
+| -------------- | ---------------------------------------------------------------------- |
+| Build command  | `pnpm install --frozen-lockfile && pnpm build && pnpm build-storybook` |
+| Deploy command | `npx wrangler deploy`                                                  |
+| Root directory | `/`                                                                    |
+| Custom domain  | `ui.lafke.dev`, under the Worker's _Settings → Domains & Routes_       |
+
+To deploy from your machine: `pnpm deploy`. To look at the built site locally: `pnpm cf:preview`.
+
 ## Release
 
 Both packages share one version. Bump `version` in `packages/*/package.json`, merge to `main`,

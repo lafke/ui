@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lafke-ui",
+  "compatibility_date": "2026-11-24",
+  "assets": {
+    "directory": "./apps/storybook/storybook-static",
+    "not_found_handling": "404-page",
+  },
+}

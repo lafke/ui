@@ -13,9 +13,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "storybook": "pnpm --filter @lafke/storybook dev",
-    "build-storybook": "pnpm --filter @lafke/storybook build"
+    "build-storybook": "pnpm --filter @lafke/storybook build",
+    "deploy": "pnpm build && pnpm build-storybook && wrangler deploy",
+    "cf:preview": "pnpm build && pnpm build-storybook && wrangler dev"
   },
   "devDependencies": {
-    "prettier": "latest"
+    "prettier": "latest",
+    "wrangler": "^4.169.1"
   }
 }
