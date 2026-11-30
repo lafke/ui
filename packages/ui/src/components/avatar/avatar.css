@@ -73,6 +73,8 @@
   background: var(--lafke-border);
 }
 .lafke-avatar-group__more {
+  /* Positioned like the avatars, so it stacks after them in DOM order and overlaps them. */
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
