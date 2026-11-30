@@ -1,0 +1,342 @@
+/*
+ * Markdown styles from the Figma "Generic page — Markdown" design, for any HTML:
+ *
+ *   @import "@lafke/tokens/prose.css";
+ *   <div class="lafke-prose"> …rendered Markdown or MDX… </div>
+ *
+ * It styles h1 to h4, paragraphs, links, strong text, inline code, lists, quotes, rules, code
+ * blocks and tables that sit directly inside the element. The color and font tokens come from
+ * variables.css, which this file imports, so it works without any other setup.
+ *
+ * A code block shows its language from `data-language` on the <pre> (sh, yaml, html, ...). An
+ * optional `<button class="lafke-prose__copy">` inside the <pre> is styled too; the React `ProsePre`
+ * adds it, or a small script can.
+ */
+@import "./variables.css";
+
+.lafke-prose {
+  color: var(--lafke-brand-900);
+  font-family: var(--lafke-font-sans);
+  font-size: 16px;
+  line-height: 28px;
+}
+
+/* Browsers give blockquote, p, headings, pre and the rest their own margins. Clear them, so that
+   the spacing below is the only spacing, as under Tailwind's reset on the website. */
+.lafke-prose > * {
+  margin: 0;
+}
+.lafke-prose :is(blockquote, li) > * {
+  margin: 0;
+}
+.lafke-prose > * + * {
+  margin-top: 20px;
+}
+.lafke-prose > :first-child {
+  margin-top: 0;
+}
+
+/* Headings */
+.lafke-prose > :is(h1, h2, h3, h4) {
+  color: var(--lafke-brand-950);
+  font-weight: 500;
+  scroll-margin-top: 112px;
+}
+.lafke-prose > h1 {
+  margin-top: 0;
+  font-size: 32px;
+  line-height: 42px;
+  letter-spacing: -0.6px;
+}
+.lafke-prose > h2 {
+  margin-top: 40px;
+  font-size: 26px;
+  line-height: 34px;
+  letter-spacing: -0.4px;
+}
+.lafke-prose > h3 {
+  margin-top: 28px;
+  font-size: 20px;
+  line-height: 28px;
+}
+.lafke-prose > h4 {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 26px;
+}
+.lafke-prose > :is(h3, h4) + * {
+  margin-top: 12px;
+}
+@media (min-width: 48rem) {
+  .lafke-prose > :is(h1, h2, h3, h4) {
+    scroll-margin-top: 128px;
+  }
+}
+@media (min-width: 64rem) {
+  .lafke-prose > h1 {
+    font-size: 40px;
+    line-height: 52px;
+    letter-spacing: -0.9px;
+  }
+  .lafke-prose > h2 {
+    margin-top: 48px;
+    font-size: 32px;
+    line-height: 42px;
+    letter-spacing: -0.6px;
+  }
+  .lafke-prose > h3 {
+    font-size: 22px;
+    line-height: 32px;
+  }
+}
+
+/* Inline text */
+.lafke-prose :is(p, ul, ol, blockquote, table) strong {
+  font-weight: 500;
+}
+.lafke-prose :is(p, ul, ol, blockquote, table, h1, h2, h3, h4) a {
+  color: var(--lafke-brand-600);
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+}
+.lafke-prose :is(p, ul, ol, blockquote, table, h1, h2, h3, h4) a:hover {
+  color: var(--lafke-brand-700);
+}
+.lafke-prose :is(p, ul, ol, blockquote, table, h1, h2, h3, h4) code {
+  color: var(--lafke-brand-600);
+  font-family: var(--lafke-font-mono);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+.lafke-prose > table :is(td, th) code {
+  font-size: 13px;
+}
+.lafke-prose > :is(p, ul, ol) kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-sm);
+  background: var(--lafke-brand-50);
+  color: var(--lafke-text);
+  font: 400 0.8125em/1.5 var(--lafke-font-sans);
+}
+
+/* Lists */
+.lafke-prose > :is(ul, ol) {
+  padding-left: 24px;
+  line-height: 30px;
+}
+.lafke-prose > ul {
+  list-style: disc;
+}
+.lafke-prose > ol {
+  list-style: decimal;
+}
+.lafke-prose :is(ul, ol) li::marker {
+  color: var(--lafke-brand-900);
+}
+.lafke-prose > :is(ul, ol) :is(ul, ol) {
+  margin-top: 4px;
+}
+
+/*
+ * Quotes. A plain quote is body text with a bar on the left. It only gets the large italic style
+ * of the Figma design when it is written as a quote followed by its source, that is as exactly two
+ * paragraphs, or when the HTML asks for it with class="lafke-quote".
+ */
+.lafke-prose > blockquote {
+  padding: 4px 24px;
+  border-left: 3px solid var(--lafke-brand-600);
+}
+.lafke-prose > blockquote > * + * {
+  margin-top: 12px;
+}
+.lafke-prose > blockquote p {
+  color: var(--lafke-brand-950);
+}
+.lafke-prose > blockquote > p:first-child:nth-last-child(2),
+.lafke-prose > blockquote.lafke-quote > p:first-child {
+  font-size: 18px;
+  font-style: italic;
+  line-height: 30px;
+}
+.lafke-prose > blockquote > p:last-child:nth-child(2) {
+  color: var(--lafke-brand-900);
+  font-size: 14px;
+  line-height: 24px;
+}
+@media (min-width: 64rem) {
+  .lafke-prose > blockquote > p:first-child:nth-last-child(2),
+  .lafke-prose > blockquote.lafke-quote > p:first-child {
+    font-size: 20px;
+    line-height: 32px;
+  }
+}
+
+.lafke-prose > hr {
+  height: 1px;
+  margin-block: 28px;
+  border: 0;
+  background: var(--lafke-brand-100);
+}
+
+.lafke-prose > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--lafke-radius-lg);
+}
+
+/* Code blocks: a dark panel with the language on the left and a copy button on the right. */
+.lafke-prose > pre {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 0 0;
+  border-radius: var(--lafke-radius-lg);
+  /* Syntax highlighters write their own background inline. */
+  background: var(--lafke-brand-950) !important;
+  color: #fff;
+  font-family: var(--lafke-font-mono);
+  font-size: 14px;
+  line-height: 24px;
+}
+.lafke-prose > pre::before {
+  display: block;
+  margin: 0 24px 20px;
+  color: var(--lafke-brand-200);
+  content: attr(data-language);
+  font-family: var(--lafke-font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  text-transform: capitalize;
+}
+.lafke-prose > pre[data-language="sh"]::before,
+.lafke-prose > pre[data-language="bash"]::before,
+.lafke-prose > pre[data-language="shell"]::before,
+.lafke-prose > pre[data-language="zsh"]::before {
+  content: "Shell";
+}
+.lafke-prose > pre[data-language="yaml"]::before,
+.lafke-prose > pre[data-language="yml"]::before {
+  content: "YAML";
+}
+.lafke-prose > pre[data-language="html"]::before {
+  content: "HTML";
+}
+.lafke-prose > pre[data-language="md"]::before {
+  content: "Markdown";
+}
+.lafke-prose > pre:not([data-language])::before,
+.lafke-prose > pre[data-language="plaintext"]::before {
+  content: "Text";
+}
+/* Only the code scrolls sideways, so the language and the copy button stay put. */
+.lafke-prose > pre code {
+  display: block;
+  overflow-x: auto;
+  padding: 0 24px 24px;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.lafke-prose__copy {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  font: 400 12px/18px var(--lafke-font-sans);
+  transition: color 150ms;
+}
+.lafke-prose__copy:hover {
+  color: var(--lafke-brand-300);
+}
+.lafke-prose__copy:focus-visible {
+  border-radius: var(--lafke-radius-sm);
+  outline: 2px solid var(--lafke-brand-300);
+  outline-offset: 2px;
+}
+.lafke-prose__copy-icons {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+.lafke-prose__copy-icons > * {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+.lafke-prose__copy [data-icon="check"] {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.lafke-prose__copy[data-copied] [data-icon="copy"] {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.lafke-prose__copy[data-copied] [data-icon="check"] {
+  opacity: 1;
+  transform: none;
+}
+/* "Copy" and "Copied" share one cell, so the button keeps its width. */
+.lafke-prose__copy-label {
+  display: inline-grid;
+  text-align: left;
+}
+.lafke-prose__copy-label > * {
+  grid-area: 1 / 1;
+  transition: opacity 200ms ease-out;
+}
+.lafke-prose__copy-label > :last-child,
+.lafke-prose__copy[data-copied] .lafke-prose__copy-label > :first-child {
+  opacity: 0;
+}
+.lafke-prose__copy[data-copied] .lafke-prose__copy-label > :last-child {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lafke-prose__copy,
+  .lafke-prose__copy-icons > *,
+  .lafke-prose__copy-label > * {
+    transition: none;
+  }
+}
+
+/* Tables: a tinted header row, hairline rows, no outer border. */
+.lafke-prose > table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 24px;
+}
+/* From md up the table fills the column; below it scrolls sideways instead of squeezing. */
+@media (min-width: 48rem) {
+  .lafke-prose > table {
+    display: table;
+  }
+}
+.lafke-prose > table :is(th, td) {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--lafke-brand-100);
+  color: var(--lafke-brand-950);
+  text-align: left;
+  vertical-align: top;
+}
+.lafke-prose > table th {
+  background: var(--lafke-brand-50);
+  font-weight: 500;
+}
+.lafke-prose > table td:first-child code {
+  white-space: nowrap;
+}

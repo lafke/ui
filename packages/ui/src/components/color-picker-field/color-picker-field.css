@@ -1,0 +1,24 @@
+.lafke-color__swatch {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.lafke-color__swatch::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.lafke-color__swatch::-webkit-color-swatch {
+  border: 0;
+  border-radius: var(--lafke-radius-sm);
+}
+.lafke-color__swatch::-moz-color-swatch {
+  border: 0;
+  border-radius: var(--lafke-radius-sm);
+}
+.lafke-color__swatch:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

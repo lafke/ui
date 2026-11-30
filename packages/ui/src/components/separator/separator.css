@@ -1,0 +1,27 @@
+.lafke-separator {
+  flex: none;
+  background: var(--lafke-border);
+}
+.lafke-separator[data-orientation="horizontal"] {
+  width: 100%;
+  height: 1px;
+}
+.lafke-separator[data-orientation="vertical"] {
+  align-self: stretch;
+  width: 1px;
+  min-height: 1em;
+}
+.lafke-separator-label {
+  display: flex;
+  /* Fill the row. Inside a flex parent it would shrink to the text and leave the lines no room. */
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  color: var(--lafke-text-muted);
+  font: 400 12px/16px var(--lafke-font-sans);
+}
+.lafke-separator-label .lafke-separator {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}

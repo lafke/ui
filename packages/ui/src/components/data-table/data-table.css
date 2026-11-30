@@ -1,0 +1,72 @@
+.lafke-table {
+  overflow: hidden;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+.lafke-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lafke-table__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lafke-table th {
+  height: 40px;
+  padding: 0 16px;
+  background: var(--lafke-brand-50);
+  color: var(--lafke-text);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+.lafke-table td {
+  height: 52px;
+  padding: 0 16px;
+  border-top: 1px solid var(--lafke-border);
+  font-size: 13px;
+}
+.lafke-table tbody tr[data-selected] {
+  background: var(--lafke-brand-50);
+}
+.lafke-table tbody tr[data-clickable] {
+  cursor: pointer;
+}
+.lafke-table tbody tr[data-clickable]:hover {
+  background: var(--lafke-brand-50);
+}
+.lafke-table tbody tr:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: -2px;
+}
+.lafke-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.lafke-table__sort:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+}
+.lafke-table__sort svg {
+  color: var(--lafke-primary);
+}
+.lafke-table__empty {
+  margin: 0;
+  padding: 48px 16px;
+  border-top: 1px solid var(--lafke-border);
+  color: var(--lafke-text-muted);
+  font-size: 14px;
+  text-align: center;
+}

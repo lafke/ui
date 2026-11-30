@@ -1,0 +1,35 @@
+.lafke-otp {
+  display: flex;
+  gap: 8px;
+}
+.lafke-otp__cell {
+  box-sizing: border-box;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-md);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font: 400 16px/24px var(--lafke-font-sans);
+  text-align: center;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+}
+.lafke-otp__cell:hover:not(:disabled) {
+  border-color: var(--lafke-primary);
+}
+.lafke-otp__cell:focus {
+  border-color: var(--lafke-border);
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-otp__cell:disabled {
+  background: var(--lafke-surface-muted);
+  border-color: var(--lafke-border);
+  cursor: not-allowed;
+}
+.lafke-otp__cell[aria-invalid="true"] {
+  border-color: var(--lafke-danger);
+}

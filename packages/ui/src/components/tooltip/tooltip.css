@@ -1,0 +1,112 @@
+/*
+ * Follows the Base UI reference. The popup animates `scale` and `opacity`, which are separate
+ * properties from the positioning `transform`, and the arrow is a rotated square inside a box
+ * that clips it, so only the half outside the popup is drawn and nothing overlaps the body.
+ */
+.lafke-tooltip {
+  --tip-bg: var(--lafke-brand-950);
+  --tip-border: var(--lafke-brand-950);
+  position: relative;
+  box-sizing: border-box;
+  max-width: 280px;
+  padding: 6px 12px;
+  border: 1px solid var(--tip-border);
+  border-radius: var(--lafke-radius-md);
+  background-color: var(--tip-bg);
+  color: #fff;
+  font: 400 13px/20px var(--lafke-font-sans);
+  transform-origin: var(--transform-origin);
+  transition:
+    scale 150ms ease-out,
+    translate 150ms ease-out,
+    opacity 150ms ease-out;
+}
+.lafke-tooltip[data-tone="light"] {
+  --tip-bg: var(--lafke-surface);
+  --tip-border: var(--lafke-border);
+  color: var(--lafke-text);
+}
+
+.lafke-tooltip[data-starting-style],
+.lafke-tooltip[data-ending-style] {
+  opacity: 0;
+  scale: 0.96;
+}
+.lafke-tooltip[data-side="top"][data-starting-style],
+.lafke-tooltip[data-side="top"][data-ending-style] {
+  translate: 0 4px;
+}
+.lafke-tooltip[data-side="bottom"][data-starting-style],
+.lafke-tooltip[data-side="bottom"][data-ending-style] {
+  translate: 0 -4px;
+}
+.lafke-tooltip[data-side="left"][data-starting-style],
+.lafke-tooltip[data-side="left"][data-ending-style] {
+  translate: 4px 0;
+}
+.lafke-tooltip[data-side="right"][data-starting-style],
+.lafke-tooltip[data-side="right"][data-ending-style] {
+  translate: -4px 0;
+}
+/* Moving between tooltips skips the entrance, so the pair does not flicker. */
+.lafke-tooltip[data-instant] {
+  transition: none;
+}
+
+.lafke-tooltip__arrow {
+  display: block;
+  position: relative;
+  width: 12px;
+  height: 6px;
+  overflow: clip;
+  pointer-events: none;
+}
+/* Base UI measures from the padding box, so the 1px border shifts the arrow; margin cancels it. */
+.lafke-tooltip__arrow[data-side="top"],
+.lafke-tooltip__arrow[data-side="bottom"] {
+  margin-left: -1px;
+}
+.lafke-tooltip__arrow[data-side="left"],
+.lafke-tooltip__arrow[data-side="right"] {
+  margin-top: -1px;
+}
+.lafke-tooltip__arrow[data-side="top"] {
+  bottom: -6px;
+  rotate: 180deg;
+}
+.lafke-tooltip__arrow[data-side="bottom"] {
+  top: -6px;
+  rotate: 0deg;
+}
+.lafke-tooltip__arrow[data-side="left"] {
+  right: -9px;
+  rotate: 90deg;
+}
+.lafke-tooltip__arrow[data-side="right"] {
+  left: -9px;
+  rotate: -90deg;
+}
+.lafke-tooltip__arrow::before {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  box-sizing: border-box;
+  width: calc(6px * sqrt(2));
+  height: calc(6px * sqrt(2));
+  border: 1px solid var(--tip-border);
+  background-color: var(--tip-bg);
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lafke-tooltip {
+    transition: opacity 100ms;
+  }
+  .lafke-tooltip[data-starting-style],
+  .lafke-tooltip[data-ending-style] {
+    scale: 1;
+    translate: none;
+  }
+}

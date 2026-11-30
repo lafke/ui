@@ -1,0 +1,104 @@
+.lafke-drift {
+  overflow: hidden;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+.lafke-drift__empty {
+  margin: 0;
+  padding: 32px 16px;
+  color: var(--lafke-text-muted);
+  font-size: 14px;
+  line-height: 21px;
+  text-align: center;
+}
+.lafke-drift__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lafke-drift__entry + .lafke-drift__entry {
+  border-top: 1px solid var(--lafke-border);
+}
+.lafke-drift__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--lafke-brand-50);
+}
+.lafke-drift__name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.lafke-drift__ecosystem {
+  flex: 1;
+  color: var(--lafke-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+.lafke-drift__badge {
+  height: 22px;
+  padding: 0 10px;
+  line-height: 18px;
+}
+.lafke-drift__changes {
+  margin: 0;
+  padding: 4px 0;
+}
+.lafke-drift__change {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  padding: 6px 16px;
+}
+.lafke-drift__change dt {
+  color: var(--lafke-text-muted);
+  font-size: 12px;
+  line-height: 24px;
+}
+.lafke-drift__change dd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+}
+.lafke-drift__value {
+  display: flex;
+  gap: 10px;
+  padding: 0 8px;
+  border-radius: var(--lafke-radius-sm);
+  font: 400 13px/24px var(--lafke-font-mono);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.lafke-drift__value[data-kind="before"] {
+  background: var(--lafke-danger-subtle);
+  color: var(--lafke-danger);
+}
+.lafke-drift__value[data-kind="after"] {
+  background: var(--lafke-success-subtle);
+  color: var(--lafke-success);
+}
+.lafke-drift__mark {
+  flex: none;
+  width: 10px;
+  user-select: none;
+}
+.lafke-drift__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 560px) {
+  .lafke-drift__change {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}

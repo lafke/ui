@@ -1,0 +1,35 @@
+.lafke-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 32px 24px;
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-brand-50);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+  text-align: center;
+}
+.lafke-empty__icon {
+  display: inline-flex;
+  color: var(--lafke-primary);
+}
+.lafke-empty[data-tone="error"] .lafke-empty__icon {
+  color: var(--lafke-danger);
+}
+.lafke-empty__title {
+  margin: 8px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.lafke-empty__description {
+  margin: 0;
+  color: var(--lafke-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.lafke-empty__action {
+  margin-top: 12px;
+}

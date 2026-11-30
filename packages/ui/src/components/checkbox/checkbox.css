@@ -1,0 +1,62 @@
+.lafke-check {
+  display: inline-flex;
+  align-items: center;
+  /* The label's baseline would come from the box, and an empty box and a checked one differ,
+     so the text moved when toggled. Aligning by the middle removes that dependence. */
+  vertical-align: middle;
+  gap: 10px;
+  color: var(--lafke-text);
+  font: 400 14px/20px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-check[data-disabled] {
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}
+
+.lafke-check__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-sm);
+  background: var(--lafke-surface);
+  color: #fff;
+  cursor: inherit;
+}
+.lafke-check__box:hover {
+  background: var(--lafke-brand-50);
+}
+.lafke-check__box:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-check__box[data-checked],
+.lafke-check__box[data-indeterminate] {
+  border-color: var(--lafke-primary);
+  background: var(--lafke-primary);
+}
+.lafke-check[data-invalid] .lafke-check__box {
+  border-color: var(--lafke-danger);
+}
+.lafke-check__box[data-disabled] {
+  background: var(--lafke-surface-muted);
+  border-color: var(--lafke-border);
+}
+.lafke-check__box[data-disabled][data-checked],
+.lafke-check__box[data-disabled][data-indeterminate] {
+  background: var(--lafke-text-disabled);
+  border-color: var(--lafke-text-disabled);
+}
+.lafke-check__indicator {
+  display: inline-flex;
+}
+.lafke-check__indicator[data-unchecked] {
+  display: none;
+}

@@ -1,0 +1,17 @@
+.lafke-alert-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--lafke-warning-subtle);
+  color: var(--lafke-warning);
+}
+.lafke-alert-dialog[data-tone="danger"] .lafke-alert-dialog__icon {
+  background: var(--lafke-danger-subtle);
+  color: var(--lafke-danger);
+}
+.lafke-alert-dialog__title {
+  margin: 16px 0 0;
+}

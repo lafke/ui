@@ -1,0 +1,21 @@
+{
+  "name": "lafke-ui",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "storybook": "pnpm --filter @lafke/storybook dev",
+    "build-storybook": "pnpm --filter @lafke/storybook build"
+  },
+  "devDependencies": {
+    "prettier": "latest"
+  }
+}

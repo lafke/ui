@@ -1,0 +1,47 @@
+.lafke-card {
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+.lafke-card[data-variant="filled"] {
+  border-color: transparent;
+  background: var(--lafke-brand-50);
+}
+.lafke-card[data-variant="interactive"] {
+  cursor: pointer;
+  transition:
+    border-color 120ms,
+    box-shadow 120ms;
+}
+.lafke-card[data-variant="interactive"]:hover {
+  border-color: var(--lafke-primary);
+  box-shadow: 0 4px 16px rgb(14 34 72 / 0.08);
+}
+.lafke-card[data-variant="interactive"]:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-card__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.lafke-card__description {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.lafke-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lafke-border);
+  font-size: 13px;
+}

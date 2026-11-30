@@ -1,0 +1,67 @@
+.lafke-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+.lafke-timeline__item {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+.lafke-timeline__item:last-child {
+  padding-bottom: 0;
+}
+.lafke-timeline__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 2px;
+  left: 9px;
+  width: 2px;
+  background: var(--lafke-border);
+}
+.lafke-timeline__item[data-status="complete"]:not(:last-child)::before {
+  background: var(--lafke-primary);
+}
+.lafke-timeline__marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 2px solid var(--lafke-primary);
+  border-radius: 50%;
+  background: var(--lafke-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.lafke-timeline__item[data-status="current"] .lafke-timeline__marker,
+.lafke-timeline__item[data-status="pending"] .lafke-timeline__marker {
+  background: var(--lafke-surface);
+}
+.lafke-timeline__item[data-status="pending"] .lafke-timeline__marker {
+  border-color: var(--lafke-border);
+}
+.lafke-timeline__item[data-status="error"] .lafke-timeline__marker {
+  border-color: var(--lafke-danger);
+  background: var(--lafke-danger);
+}
+.lafke-timeline__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.lafke-timeline__time {
+  margin: 4px 0 0;
+  color: var(--lafke-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}

@@ -1,0 +1,41 @@
+.lafke-hover-card {
+  width: 360px;
+  transform-origin: var(--transform-origin);
+  transition:
+    scale 180ms ease-out,
+    translate 180ms ease-out,
+    opacity 180ms ease-out;
+}
+/* Fades in while growing from the trigger and sliding a few pixels, and leaves the same way.
+   `scale` and `translate` are separate from the positioning `transform`, so they never fight it. */
+.lafke-hover-card[data-starting-style],
+.lafke-hover-card[data-ending-style] {
+  opacity: 0;
+  scale: 0.96;
+}
+.lafke-hover-card[data-side="top"][data-starting-style],
+.lafke-hover-card[data-side="top"][data-ending-style] {
+  translate: 0 6px;
+}
+.lafke-hover-card[data-side="bottom"][data-starting-style],
+.lafke-hover-card[data-side="bottom"][data-ending-style] {
+  translate: 0 -6px;
+}
+.lafke-hover-card[data-side="left"][data-starting-style],
+.lafke-hover-card[data-side="left"][data-ending-style] {
+  translate: 6px 0;
+}
+.lafke-hover-card[data-side="right"][data-starting-style],
+.lafke-hover-card[data-side="right"][data-ending-style] {
+  translate: -6px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lafke-hover-card {
+    transition: opacity 100ms;
+  }
+  .lafke-hover-card[data-starting-style],
+  .lafke-hover-card[data-ending-style] {
+    scale: 1;
+    translate: none;
+  }
+}

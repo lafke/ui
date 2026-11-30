@@ -1,0 +1,60 @@
+.lafke-switch {
+  display: inline-flex;
+  align-items: center;
+  /* The label's baseline would come from the box, and an empty box and a checked one differ,
+     so the text moved when toggled. Aligning by the middle removes that dependence. */
+  vertical-align: middle;
+  gap: 10px;
+  color: var(--lafke-text);
+  font: 400 14px/20px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-switch[data-disabled] {
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}
+.lafke-switch__track {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--lafke-border);
+  cursor: inherit;
+  transition: background-color 120ms;
+}
+.lafke-switch__track:hover {
+  background: var(--lafke-text-disabled);
+}
+.lafke-switch__track:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-switch__track[data-checked] {
+  background: var(--lafke-primary);
+}
+.lafke-switch[data-invalid] .lafke-switch__track {
+  border-color: var(--lafke-danger);
+}
+.lafke-switch__track[data-disabled] {
+  background: var(--lafke-surface-muted);
+}
+.lafke-switch__thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(14 34 72 / 0.08);
+  transition: transform 120ms;
+}
+.lafke-switch__thumb[data-checked] {
+  transform: translateX(16px);
+}
+.lafke-switch__track[data-disabled] .lafke-switch__thumb {
+  background: var(--lafke-text-disabled);
+}

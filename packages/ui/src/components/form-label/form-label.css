@@ -1,0 +1,23 @@
+.lafke-form-label {
+  font-family: var(--lafke-font-sans);
+}
+.lafke-form-label__text {
+  display: block;
+  color: var(--lafke-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.lafke-form-label__hint {
+  margin: 8px 0 0;
+  color: var(--lafke-text-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.lafke-form-label[data-invalid] .lafke-form-label__hint {
+  color: var(--lafke-danger);
+}
+.lafke-form-label[data-disabled] .lafke-form-label__text,
+.lafke-form-label[data-disabled] .lafke-form-label__hint {
+  color: var(--lafke-text-disabled);
+}

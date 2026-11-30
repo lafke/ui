@@ -1,0 +1,32 @@
+.lafke-number {
+  /* Clips the stepper buttons' hover background to the field's rounded inner corners, so it
+     never paints over the border. */
+  overflow: hidden;
+  padding-right: 0;
+}
+.lafke-number__steppers {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-self: stretch;
+  border-left: 1px solid var(--lafke-border);
+}
+.lafke-number__button {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lafke-primary);
+  cursor: pointer;
+}
+.lafke-number__button:hover:not(:disabled) {
+  background: var(--lafke-brand-50);
+}
+.lafke-number__button:disabled {
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}

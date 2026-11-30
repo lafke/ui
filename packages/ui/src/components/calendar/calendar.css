@@ -1,0 +1,98 @@
+.lafke-calendar {
+  box-sizing: border-box;
+  width: 336px;
+  max-width: 100%;
+  padding: 16px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+.lafke-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.lafke-calendar__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.lafke-calendar__nav {
+  display: flex;
+  gap: 4px;
+}
+.lafke-calendar__nav button,
+.lafke-calendar__footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--lafke-radius-sm);
+  background: transparent;
+  color: var(--lafke-brand-900);
+  font: inherit;
+  cursor: pointer;
+}
+.lafke-calendar__nav button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+.lafke-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+}
+.lafke-calendar__weekday {
+  padding: 6px 0;
+  color: var(--lafke-text-muted);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+.lafke-calendar__day {
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lafke-text);
+  font: 400 13px/20px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-calendar__day:hover {
+  background: var(--lafke-brand-50);
+}
+.lafke-calendar__day:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: -2px;
+}
+.lafke-calendar__day[data-today] {
+  font-weight: 600;
+  color: var(--lafke-primary);
+}
+.lafke-calendar__day[data-state="between"] {
+  background: var(--lafke-brand-50);
+}
+.lafke-calendar__day[data-state="single"],
+.lafke-calendar__day[data-state="start"],
+.lafke-calendar__day[data-state="end"] {
+  border-radius: var(--lafke-radius-md);
+  background: var(--lafke-primary);
+  color: #fff;
+  font-weight: 500;
+}
+.lafke-calendar__footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--lafke-border);
+}
+.lafke-calendar__footer button {
+  padding: 2px 4px;
+  color: var(--lafke-primary);
+  font-size: 12px;
+}

@@ -1,0 +1,59 @@
+.lafke-snippet {
+  box-sizing: border-box;
+  /* Fill the row even where the parent lines its children up at the start, as FindingCard does. */
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--lafke-radius-md);
+  background: var(--lafke-brand-950);
+  color: #fff;
+  font-family: var(--lafke-font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lafke-snippet pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 20px;
+  font: inherit;
+}
+.lafke-snippet pre:focus-visible {
+  outline: 2px solid var(--lafke-brand-300);
+  outline-offset: -4px;
+}
+/* With line numbers each line is a full-width row, so a marked line can be tinted edge to edge. */
+.lafke-snippet[data-numbered] pre {
+  min-width: max-content;
+  padding: 12px 0;
+}
+.lafke-snippet__line {
+  display: flex;
+  gap: 20px;
+  font: inherit;
+  white-space: pre;
+}
+.lafke-snippet:not([data-numbered]) .lafke-snippet__line {
+  display: block;
+}
+.lafke-snippet[data-numbered] .lafke-snippet__line {
+  padding: 3px 20px;
+}
+.lafke-snippet__number {
+  flex: none;
+  width: 24px;
+  color: var(--lafke-brand-300);
+  user-select: none;
+}
+.lafke-snippet__text {
+  flex: 1;
+}
+.lafke-snippet__line[data-highlighted] {
+  background: #3f263d;
+  color: #ffd5db;
+}
+.lafke-snippet__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

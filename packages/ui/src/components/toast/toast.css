@@ -1,0 +1,109 @@
+.lafke-toast-viewport {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 32px));
+}
+.lafke-toast {
+  box-sizing: border-box;
+  overflow: hidden;
+  height: var(--toast-height, auto);
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  box-shadow: 0 8px 24px rgb(14 34 72 / 0.12);
+  font-family: var(--lafke-font-sans);
+  --toast-color: var(--lafke-info);
+  transform: translateY(var(--toast-swipe-movement-y, 0));
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    height 200ms ease,
+    margin-top 200ms ease,
+    padding 200ms ease,
+    border-width 200ms ease;
+  will-change: transform, opacity;
+}
+/* On the way out the toast slides, fades and collapses its own height, so the toasts
+   above it glide down instead of jumping when it is removed. */
+.lafke-toast[data-starting-style] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.lafke-toast[data-ending-style] {
+  height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+  opacity: 0;
+  transform: translateY(8px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lafke-toast {
+    transition: opacity 150ms;
+  }
+}
+
+.lafke-toast[data-tone="success"] {
+  --toast-color: var(--lafke-success);
+}
+.lafke-toast[data-tone="warning"] {
+  --toast-color: var(--lafke-warning);
+}
+.lafke-toast[data-tone="error"] {
+  --toast-color: var(--lafke-danger);
+}
+.lafke-toast__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.lafke-toast__icon {
+  flex: none;
+  color: var(--toast-color);
+}
+.lafke-toast__body {
+  flex: 1;
+  min-width: 0;
+}
+.lafke-toast__title {
+  margin: 0;
+  color: var(--lafke-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.lafke-toast__description {
+  margin: 4px 0 0;
+  color: var(--lafke-text-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.lafke-toast__action {
+  align-self: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lafke-primary);
+  font: 400 12px/16px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-toast__close {
+  display: inline-flex;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--lafke-radius-sm);
+  background: transparent;
+  color: var(--lafke-text);
+  cursor: pointer;
+}
+.lafke-toast__close:focus-visible,
+.lafke-toast__action:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+}

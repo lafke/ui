@@ -1,0 +1,92 @@
+/*
+ * Sizes follow the Figma stepper: 32px circles, 13px labels 12px below them, and a 2px line that
+ * runs behind the circles from center to center. The first label is aligned to the left edge of
+ * its circle, the last to the right edge, and the ones in between are centered under theirs.
+ */
+.lafke-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--lafke-font-sans);
+}
+.lafke-stepper__step {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.lafke-stepper__step:last-child {
+  flex: none;
+  width: 32px;
+}
+.lafke-stepper__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  width: 100%;
+  height: 2px;
+  background: var(--lafke-border);
+}
+.lafke-stepper__step[data-status="complete"]:not(:last-child)::before {
+  background: var(--lafke-primary);
+}
+.lafke-stepper__marker {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--lafke-brand-50);
+  color: var(--lafke-text-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.lafke-stepper__step[data-status="complete"] .lafke-stepper__marker,
+.lafke-stepper__step[data-status="current"] .lafke-stepper__marker {
+  border-color: var(--lafke-primary);
+  background: var(--lafke-primary);
+  color: #fff;
+}
+.lafke-stepper__step[data-status="error"] .lafke-stepper__marker {
+  border-color: var(--lafke-danger);
+  background: var(--lafke-surface);
+  color: var(--lafke-danger);
+}
+.lafke-stepper__label {
+  /* A box as wide as the circle. The text is centered in it and spills out evenly on both sides
+     when it is wider, so it stays centered under the circle. */
+  display: flex;
+  justify-content: center;
+  width: 32px;
+  color: var(--lafke-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.lafke-stepper__step:first-child .lafke-stepper__label {
+  justify-content: flex-start;
+}
+.lafke-stepper__step:last-child:not(:first-child) .lafke-stepper__label {
+  justify-content: flex-end;
+}
+.lafke-stepper__step[data-status="current"] .lafke-stepper__label,
+.lafke-stepper__step[data-status="error"] .lafke-stepper__label {
+  color: var(--lafke-primary);
+}
+.lafke-stepper__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

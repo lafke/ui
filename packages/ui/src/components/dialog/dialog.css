@@ -1,0 +1,61 @@
+.lafke-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(14 34 72 / 0.4);
+}
+
+.lafke-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+
+.lafke-dialog__title {
+  margin: 0 32px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.lafke-dialog__description {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.lafke-dialog__close {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lafke-radius-sm);
+  background: transparent;
+  color: var(--lafke-brand-900);
+  cursor: pointer;
+}
+.lafke-dialog__close:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+
+.lafke-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+}

@@ -1,0 +1,79 @@
+.lafke-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--lafke-radius-md);
+  font: 500 14px/20px var(--lafke-font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    border-color 120ms,
+    color 120ms;
+}
+
+.lafke-button[data-size="small"] {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+.lafke-button[data-size="medium"] {
+  height: 44px;
+}
+.lafke-button[data-size="large"] {
+  height: 52px;
+  padding: 0 24px;
+}
+
+.lafke-button:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+
+.lafke-button[data-tone="primary"] {
+  background: var(--lafke-primary);
+  color: #fff;
+}
+.lafke-button[data-tone="primary"]:hover:not(:disabled) {
+  background: var(--lafke-primary-hover);
+}
+
+.lafke-button[data-tone="secondary"] {
+  background: var(--lafke-surface);
+  border-color: var(--lafke-border);
+  color: var(--lafke-text);
+}
+.lafke-button[data-tone="secondary"]:hover:not(:disabled) {
+  background: var(--lafke-brand-50);
+}
+
+.lafke-button[data-tone="ghost"] {
+  background: transparent;
+  color: var(--lafke-primary);
+}
+.lafke-button[data-tone="ghost"]:hover:not(:disabled) {
+  background: var(--lafke-brand-50);
+}
+
+.lafke-button[data-tone="danger"] {
+  background: var(--lafke-danger);
+  color: #fff;
+}
+.lafke-button[data-tone="danger"]:hover:not(:disabled) {
+  background: var(--lafke-danger-hover);
+}
+
+.lafke-button[data-loading] {
+  cursor: progress;
+}
+
+.lafke-button:disabled {
+  background: var(--lafke-surface-muted);
+  border-color: transparent;
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}

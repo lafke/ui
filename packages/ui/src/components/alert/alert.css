@@ -1,0 +1,67 @@
+.lafke-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: var(--lafke-radius-lg);
+  font-family: var(--lafke-font-sans);
+  --alert-color: var(--lafke-info);
+  --alert-bg: var(--lafke-info-subtle);
+  background: var(--alert-bg);
+}
+.lafke-alert[data-tone="success"] {
+  --alert-color: var(--lafke-success);
+  --alert-bg: var(--lafke-success-subtle);
+}
+.lafke-alert[data-tone="warning"] {
+  --alert-color: var(--lafke-warning);
+  --alert-bg: var(--lafke-warning-subtle);
+}
+.lafke-alert[data-tone="error"] {
+  --alert-color: var(--lafke-danger);
+  --alert-bg: var(--lafke-danger-subtle);
+}
+
+.lafke-alert__icon {
+  flex: none;
+  margin-top: 0;
+  color: var(--alert-color);
+}
+
+.lafke-alert__body {
+  flex: 1;
+  min-width: 0;
+}
+.lafke-alert__title {
+  margin: 0;
+  color: var(--alert-color);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.lafke-alert__text {
+  margin-top: 8px;
+  color: var(--lafke-text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.lafke-alert__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lafke-radius-sm);
+  background: transparent;
+  color: var(--lafke-text);
+  cursor: pointer;
+}
+.lafke-alert__close:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}

@@ -1,0 +1,31 @@
+.lafke-version {
+  display: inline-flex;
+  font: 500 13px/20px var(--lafke-font-sans);
+  white-space: nowrap;
+}
+.lafke-version__visual {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lafke-version[data-variant="change"] {
+  color: var(--lafke-text);
+}
+.lafke-version[data-variant="fix"] {
+  color: var(--lafke-primary);
+  font-size: 14px;
+  line-height: 21px;
+}
+.lafke-version[data-variant="fix"] .lafke-version__visual {
+  gap: 6px;
+}
+.lafke-version svg {
+  flex: none;
+}
+.lafke-version__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

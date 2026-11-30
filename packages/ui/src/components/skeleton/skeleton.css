@@ -1,0 +1,28 @@
+.lafke-skeleton {
+  height: 12px;
+  border-radius: var(--lafke-radius-sm);
+  background: var(--lafke-surface-muted);
+}
+.lafke-skeleton--block {
+  height: 80px;
+  border-radius: var(--lafke-radius-md);
+  background: var(--lafke-brand-50);
+}
+.lafke-skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lafke-skeleton-group--table {
+  gap: 0;
+}
+.lafke-skeleton-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--lafke-border);
+}
+.lafke-skeleton-row .lafke-skeleton:first-child {
+  flex: 1;
+}

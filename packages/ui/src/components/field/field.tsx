@@ -1,0 +1,68 @@
+import { useId, type ReactNode } from "react";
+import { cx } from "../../utils/cx";
+import { FormLabel } from "../form-label";
+import "./field.css";
+
+export interface FieldRenderProps {
+  /** Id for the control, so the label points at it. */
+  id: string;
+  labelId: string;
+  /** Id of the description or error line, for aria-describedby. */
+  describedBy: string | undefined;
+  invalid: boolean;
+}
+
+export interface FieldProps {
+  label: ReactNode;
+  /** Helper text under the control. Replaced by `error` while the field is invalid. */
+  description?: ReactNode;
+  error?: ReactNode;
+  required?: boolean;
+  disabled?: boolean;
+  id?: string;
+  className?: string;
+  children: ReactNode | ((props: FieldRenderProps) => ReactNode);
+}
+
+/** Label, control and helper or error text, shared by every form control. */
+export function Field({
+  label,
+  description,
+  error,
+  required,
+  disabled,
+  id,
+  className,
+  children,
+}: FieldProps) {
+  const generated = useId();
+  const controlId = id ?? generated;
+  const labelId = `${controlId}-label`;
+  const messageId = `${controlId}-message`;
+  const message = error ?? description;
+  const invalid = Boolean(error);
+  return (
+    <div
+      className={cx("lafke-field", className)}
+      data-invalid={invalid ? "" : undefined}
+      data-disabled={disabled ? "" : undefined}
+    >
+      <FormLabel id={labelId} htmlFor={controlId} required={required} disabled={disabled}>
+        {label}
+      </FormLabel>
+      {typeof children === "function"
+        ? children({
+            id: controlId,
+            labelId,
+            describedBy: message ? messageId : undefined,
+            invalid,
+          })
+        : children}
+      {message ? (
+        <p id={messageId} className="lafke-field__message">
+          {message}
+        </p>
+      ) : null}
+    </div>
+  );
+}

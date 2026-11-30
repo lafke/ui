@@ -1,0 +1,29 @@
+.lafke-popover {
+  box-sizing: border-box;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  box-shadow: 0 8px 24px rgb(14 34 72 / 0.12);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+  outline: 0;
+}
+.lafke-popover__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.lafke-popover__description {
+  margin: 4px 0 0;
+  color: var(--lafke-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+.lafke-popover__title + *,
+.lafke-popover__description + * {
+  margin-top: 12px;
+}

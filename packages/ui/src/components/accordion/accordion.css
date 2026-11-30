@@ -1,0 +1,161 @@
+.lafke-accordion {
+  --accordion-title-size: 14px;
+  --accordion-title-line: 20px;
+  --accordion-body-size: 14px;
+  --accordion-body-line: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--lafke-font-sans);
+}
+.lafke-accordion__item {
+  overflow: hidden;
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+}
+.lafke-accordion[data-bordered] .lafke-accordion__item {
+  border: 1px solid var(--lafke-border);
+}
+.lafke-accordion__header {
+  margin: 0;
+}
+.lafke-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--lafke-radius-lg);
+  background: transparent;
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+  font-size: var(--accordion-title-size);
+  font-weight: 500;
+  line-height: var(--accordion-title-line);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.lafke-accordion__trigger:hover:not([data-disabled]) {
+  background: var(--lafke-brand-50);
+}
+.lafke-accordion__trigger:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: -2px;
+}
+.lafke-accordion__title {
+  flex: 1;
+}
+.lafke-accordion__chevron {
+  flex: none;
+  color: var(--lafke-primary);
+  transition: transform 150ms;
+}
+.lafke-accordion__trigger[data-panel-open] .lafke-accordion__chevron {
+  transform: rotate(180deg);
+}
+.lafke-accordion__item[data-disabled] .lafke-accordion__trigger {
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}
+.lafke-accordion__item[data-disabled] .lafke-accordion__chevron {
+  color: var(--lafke-text-disabled);
+}
+.lafke-accordion__panel {
+  overflow: hidden;
+  height: var(--accordion-panel-height);
+  transition: height 150ms;
+}
+.lafke-accordion__panel[data-starting-style],
+.lafke-accordion__panel[data-ending-style] {
+  height: 0;
+}
+.lafke-accordion__content {
+  padding: 0 20px 20px;
+  color: var(--lafke-text-muted);
+  font-size: var(--accordion-body-size);
+  line-height: var(--accordion-body-line);
+}
+
+.lafke-accordion[data-size="medium"] {
+  --accordion-title-size: 16px;
+  --accordion-title-line: 24px;
+  --accordion-body-size: 14px;
+  --accordion-body-line: 22px;
+}
+.lafke-accordion[data-size="large"] {
+  --accordion-title-size: 18px;
+  --accordion-title-line: 27px;
+  --accordion-body-size: 16px;
+  --accordion-body-line: 27px;
+}
+@media (min-width: 64rem) {
+  .lafke-accordion[data-size="large"] {
+    --accordion-title-size: 20px;
+    --accordion-title-line: 28px;
+  }
+}
+
+/* minimal: no cards, plus and minus. Text size comes from data-size. */
+.lafke-accordion[data-variant="minimal"] {
+  gap: 8px;
+}
+.lafke-accordion[data-variant="minimal"] .lafke-accordion__item {
+  border-radius: 0;
+}
+.lafke-accordion[data-variant="minimal"] .lafke-accordion__trigger {
+  border-radius: 0;
+  min-height: 0;
+  gap: 20px;
+  padding: 14px 0;
+}
+.lafke-accordion[data-variant="minimal"] .lafke-accordion__trigger:hover:not([data-disabled]) {
+  background: transparent;
+}
+.lafke-accordion[data-variant="minimal"] .lafke-accordion__trigger:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--lafke-radius-sm);
+}
+.lafke-accordion[data-variant="minimal"] .lafke-accordion__content {
+  padding: 0 0 24px;
+  color: var(--lafke-brand-900);
+}
+.lafke-accordion__toggle {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--lafke-primary);
+}
+.lafke-accordion__plus,
+.lafke-accordion__minus {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.lafke-accordion__minus {
+  opacity: 0;
+  transform: scale(0.5) rotate(-90deg);
+}
+.lafke-accordion__trigger[data-panel-open] .lafke-accordion__plus {
+  opacity: 0;
+  transform: scale(0.5) rotate(90deg);
+}
+.lafke-accordion__trigger[data-panel-open] .lafke-accordion__minus {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lafke-accordion__plus,
+  .lafke-accordion__minus,
+  .lafke-accordion__chevron,
+  .lafke-accordion__panel {
+    transition: none;
+  }
+}

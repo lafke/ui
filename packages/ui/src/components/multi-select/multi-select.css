@@ -1,0 +1,29 @@
+.lafke-multi {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px 6px 8px;
+}
+.lafke-multi__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border-radius: var(--lafke-radius-sm);
+  background: var(--lafke-brand-50);
+  color: var(--lafke-primary);
+  font-size: 12px;
+  line-height: 20px;
+}
+.lafke-multi__remove {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.lafke-multi__input {
+  min-width: 60px;
+  height: 28px;
+}

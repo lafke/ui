@@ -1,0 +1,73 @@
+name: Release
+
+# Publishes @lafke/tokens and @lafke/ui to npm when a v* tag is pushed. npm authenticates
+# the job through GitHub OIDC (trusted publishing), so no npm token is stored anywhere.
+# Each package needs a trusted publisher on npmjs.com that names this repository and this
+# workflow file (release.yml).
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check that the tag points at main and matches the package versions
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "$TAG must point at the current main commit of $GITHUB_REPOSITORY." >&2
+            exit 1
+          fi
+          for dir in packages/*/; do
+            version=$(node -p "require('./${dir}package.json').version")
+            if [ "v${version}" != "$TAG" ]; then
+              echo "${dir}package.json is at ${version}, but the tag is $TAG." >&2
+              exit 1
+            fi
+          done
+
+  build:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # Do not set registry-url here: it writes an .npmrc that expects NODE_AUTH_TOKEN and
+      # gets in the way of the OIDC exchange. Trusted publishing needs npm 11.5.1 or newer.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: npm --version
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: sh scripts/publish.sh

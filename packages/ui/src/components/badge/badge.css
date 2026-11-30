@@ -1,0 +1,53 @@
+.lafke-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: var(--lafke-radius-sm);
+  font: 500 12px/20px var(--lafke-font-sans);
+  white-space: nowrap;
+}
+
+.lafke-badge[data-tone="neutral"][data-variant="subtle"] {
+  background: var(--lafke-surface-muted);
+  color: var(--lafke-brand-900);
+}
+.lafke-badge[data-tone="neutral"][data-variant="solid"] {
+  background: var(--lafke-brand-900);
+  color: #fff;
+}
+.lafke-badge[data-tone="info"][data-variant="subtle"] {
+  background: var(--lafke-info-subtle);
+  color: var(--lafke-info);
+}
+.lafke-badge[data-tone="info"][data-variant="solid"] {
+  background: var(--lafke-info);
+  color: #fff;
+}
+.lafke-badge[data-tone="success"][data-variant="subtle"] {
+  background: var(--lafke-success-subtle);
+  color: var(--lafke-success);
+}
+.lafke-badge[data-tone="success"][data-variant="solid"] {
+  background: var(--lafke-success);
+  color: #fff;
+}
+.lafke-badge[data-tone="warning"][data-variant="subtle"] {
+  background: var(--lafke-warning-subtle);
+  color: var(--lafke-warning);
+}
+.lafke-badge[data-tone="warning"][data-variant="solid"] {
+  background: var(--lafke-warning);
+  color: #fff;
+}
+.lafke-badge[data-tone="error"][data-variant="subtle"] {
+  background: var(--lafke-danger-subtle);
+  color: var(--lafke-danger);
+}
+.lafke-badge[data-tone="error"][data-variant="solid"] {
+  background: var(--lafke-danger);
+  color: #fff;
+}

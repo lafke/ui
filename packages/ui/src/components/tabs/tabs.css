@@ -1,0 +1,54 @@
+.lafke-tabs {
+  font-family: var(--lafke-font-sans);
+}
+.lafke-tabs__list {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--lafke-border);
+}
+.lafke-tabs__tab {
+  padding: 12px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--lafke-text);
+  font: 400 14px/20px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-tabs__tab:hover:not([data-disabled]) {
+  color: var(--lafke-primary);
+}
+.lafke-tabs__tab:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--lafke-radius-sm);
+}
+.lafke-tabs__tab[data-active] {
+  color: var(--lafke-primary);
+}
+.lafke-tabs__tab[data-disabled] {
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}
+.lafke-tabs__indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: var(--active-tab-width);
+  height: 2px;
+  background: var(--lafke-primary);
+  transform: translateX(var(--active-tab-left));
+  transition:
+    transform 150ms,
+    width 150ms;
+}
+.lafke-tabs__panel {
+  padding-top: 16px;
+  color: var(--lafke-text);
+  font-size: 14px;
+  line-height: 20px;
+}
+.lafke-tabs__panel:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 2px;
+}

@@ -1,0 +1,28 @@
+.lafke-combobox {
+  padding-right: 8px;
+}
+.lafke-combobox__trigger {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lafke-radius-sm);
+  background: transparent;
+  color: var(--lafke-text);
+  cursor: pointer;
+}
+.lafke-combobox__empty {
+  padding: 12px;
+  color: var(--lafke-text-muted);
+  font: 400 14px/20px var(--lafke-font-sans);
+}
+.lafke-combobox__empty:not(:empty) + * {
+  display: none;
+}
+.lafke-combobox__empty:empty {
+  display: none;
+}

@@ -1,0 +1,12 @@
+.lafke-date__trigger {
+  justify-content: space-between;
+  cursor: pointer;
+}
+.lafke-date__text[data-placeholder] {
+  color: var(--lafke-text-muted);
+}
+.lafke-date__popup {
+  box-shadow: 0 8px 24px rgb(14 34 72 / 0.12);
+  border-radius: var(--lafke-radius-lg);
+  outline: 0;
+}

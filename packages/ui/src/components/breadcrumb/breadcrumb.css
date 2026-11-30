@@ -1,0 +1,34 @@
+.lafke-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 14px/20px var(--lafke-font-sans);
+}
+.lafke-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lafke-breadcrumb__link {
+  color: var(--lafke-primary);
+  text-decoration: none;
+}
+.lafke-breadcrumb__link:hover {
+  text-decoration: underline;
+}
+.lafke-breadcrumb__link:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--lafke-radius-sm);
+}
+.lafke-breadcrumb__current {
+  color: var(--lafke-text);
+}
+.lafke-breadcrumb__ellipsis,
+.lafke-breadcrumb__sep {
+  color: var(--lafke-text-muted);
+}

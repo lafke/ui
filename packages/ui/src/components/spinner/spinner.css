@@ -1,0 +1,31 @@
+.lafke-spinner {
+  display: inline-block;
+  box-sizing: border-box;
+  border: 2px solid var(--lafke-border);
+  border-top-color: var(--lafke-primary);
+  border-radius: 50%;
+  animation: lafke-spin 0.8s linear infinite;
+}
+.lafke-spinner[data-size="small"] {
+  width: 16px;
+  height: 16px;
+}
+.lafke-spinner[data-size="medium"] {
+  width: 24px;
+  height: 24px;
+}
+.lafke-spinner[data-size="large"] {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+}
+@keyframes lafke-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lafke-spinner {
+    animation-duration: 3s;
+  }
+}

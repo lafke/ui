@@ -1,0 +1,27 @@
+.lafke-rating {
+  display: inline-flex;
+  gap: 4px;
+  color: var(--lafke-primary);
+}
+.lafke-rating:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--lafke-radius-sm);
+}
+.lafke-rating[data-disabled] {
+  color: var(--lafke-text-disabled);
+}
+.lafke-rating__star {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.lafke-rating__star:disabled {
+  cursor: default;
+}
+.lafke-rating__star[data-filled] svg {
+  fill: currentColor;
+}

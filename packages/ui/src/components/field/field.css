@@ -1,0 +1,104 @@
+.lafke-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--lafke-font-sans);
+}
+
+.lafke-field__message {
+  margin: 0;
+  color: var(--lafke-text-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.lafke-field[data-invalid] .lafke-field__message {
+  color: var(--lafke-danger);
+}
+.lafke-field[data-disabled] .lafke-field__message {
+  color: var(--lafke-text-disabled);
+}
+
+/* The bordered box every text-like control shares. */
+.lafke-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-md);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font: 400 14px/20px var(--lafke-font-sans);
+  text-align: left;
+  /* Drop the browser's own look so only the rules here draw the box. */
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lafke-control:hover {
+  border-color: var(--lafke-primary);
+}
+/* Focus is a 2px ring with a 1px gap (the Figma "Focus ring"). The 1px border keeps its normal
+   color, so the field reads as a light box inside a blue ring, not as two blue lines. */
+.lafke-control:focus-within,
+.lafke-control:focus-visible,
+.lafke-control[data-popup-open] {
+  border-color: var(--lafke-border);
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-field[data-invalid] .lafke-control {
+  border-color: var(--lafke-danger);
+}
+.lafke-field[data-invalid] .lafke-control:focus-within,
+.lafke-field[data-invalid] .lafke-control:focus-visible {
+  outline-color: var(--lafke-danger);
+}
+.lafke-field[data-disabled] .lafke-control,
+.lafke-control[data-disabled] {
+  background: var(--lafke-surface-muted);
+  border-color: transparent;
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}
+
+.lafke-control__input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.lafke-control__input {
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+}
+.lafke-control__input::-webkit-search-cancel-button,
+.lafke-control__input::-webkit-search-decoration,
+.lafke-control__input::-webkit-inner-spin-button,
+.lafke-control__input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.lafke-control__input::placeholder {
+  color: var(--lafke-text-muted);
+}
+.lafke-control__input:disabled {
+  cursor: not-allowed;
+}
+.lafke-control__icon {
+  flex: none;
+  color: var(--lafke-text);
+}
+.lafke-field[data-disabled] .lafke-control__icon {
+  color: var(--lafke-text-disabled);
+}

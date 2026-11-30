@@ -1,0 +1,16 @@
+import { Chip } from "@lafke/ui";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+const meta = {
+  title: "Data display/Chip",
+  component: Chip,
+  tags: ["autodocs"],
+  args: { children: "JavaScript" },
+} satisfies Meta<typeof Chip>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const Selected: Story = { args: { selected: true } };
+export const Removable: Story = { args: { onRemove: () => {} } };
+export const Disabled: Story = { args: { disabled: true } };

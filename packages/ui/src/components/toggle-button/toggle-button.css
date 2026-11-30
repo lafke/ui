@@ -1,0 +1,35 @@
+.lafke-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 44px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-md);
+  background: var(--lafke-surface);
+  color: var(--lafke-primary);
+  font: 500 14px/20px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-toggle-button:hover {
+  background: var(--lafke-brand-50);
+}
+.lafke-toggle-button:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-toggle-button[data-pressed] {
+  border-color: var(--lafke-primary);
+  background: var(--lafke-brand-50);
+}
+.lafke-toggle-button[data-disabled] {
+  background: var(--lafke-surface-muted);
+  border-color: var(--lafke-border);
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}
+.lafke-toggle-button[data-disabled][data-pressed] {
+  border-color: var(--lafke-text-disabled);
+}

@@ -1,0 +1,59 @@
+.lafke-chip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.lafke-chip {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--lafke-border);
+  border-radius: 16px;
+  background: var(--lafke-surface);
+  color: var(--lafke-primary);
+  font: 400 13px/20px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-chip-wrap[data-removable] .lafke-chip {
+  padding-right: 34px;
+}
+.lafke-chip:hover:not(:disabled):not([data-selected]) {
+  background: var(--lafke-brand-50);
+}
+.lafke-chip:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-chip[data-selected] {
+  border-color: var(--lafke-primary);
+  background: var(--lafke-primary);
+  color: #fff;
+}
+.lafke-chip[data-selected]:hover:not(:disabled) {
+  border-color: var(--lafke-primary-hover);
+  background: var(--lafke-primary-hover);
+}
+.lafke-chip:disabled {
+  background: var(--lafke-surface-muted);
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}
+.lafke-chip__remove {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lafke-primary);
+  cursor: pointer;
+}
+.lafke-chip-wrap:has(.lafke-chip[data-selected]) .lafke-chip__remove {
+  color: #fff;
+}
+.lafke-chip__remove:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  border-radius: 50%;
+}

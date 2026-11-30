@@ -1,0 +1,44 @@
+.lafke-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+.lafke-toolbar[data-selection] {
+  background: var(--lafke-brand-50);
+}
+.lafke-toolbar__title {
+  font-size: 13px;
+  line-height: 20px;
+}
+.lafke-toolbar__actions {
+  display: flex;
+  gap: 8px;
+}
+.lafke-toolbar__button {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-md);
+  background: var(--lafke-surface);
+  color: var(--lafke-primary);
+  font: 400 12px/20px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-toolbar__button[data-danger] {
+  color: var(--lafke-danger);
+}
+.lafke-toolbar__button:hover:not([data-disabled]) {
+  background: var(--lafke-brand-50);
+}
+.lafke-toolbar__button:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}

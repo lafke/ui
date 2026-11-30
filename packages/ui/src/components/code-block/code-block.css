@@ -1,0 +1,125 @@
+.lafke-code {
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 20px 0 0;
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-brand-950);
+  color: #fff;
+  font-family: var(--lafke-font-mono);
+  font-size: 14px;
+  line-height: 24px;
+}
+.lafke-code__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 24px 20px;
+  color: var(--lafke-brand-200);
+  font: 400 12px/18px var(--lafke-font-sans);
+}
+/* Only the code scrolls sideways, so the language and the copy button stay put. */
+.lafke-code__pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 0 24px 24px;
+  font: inherit;
+}
+.lafke-code__pre:focus-visible {
+  outline: 2px solid var(--lafke-brand-300);
+  outline-offset: -4px;
+}
+
+.lafke-code__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 400 12px/18px var(--lafke-font-sans);
+  cursor: pointer;
+  transition: color 150ms;
+}
+.lafke-code__copy:hover {
+  color: var(--lafke-brand-300);
+}
+.lafke-code__copy:focus-visible {
+  outline: 2px solid var(--lafke-brand-300);
+  outline-offset: 2px;
+  border-radius: var(--lafke-radius-sm);
+}
+.lafke-code__icons {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.lafke-code__icon {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+.lafke-code__icon--check {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.lafke-code[data-copied] .lafke-code__icon--copy {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.lafke-code[data-copied] .lafke-code__icon--check {
+  opacity: 1;
+  transform: none;
+}
+/* Both words share one grid cell, so the button is as wide as the longer one and the first
+   letter stays in the same place whichever word shows. */
+.lafke-code__label {
+  display: inline-grid;
+  text-align: left;
+}
+.lafke-code__word {
+  grid-area: 1 / 1;
+  transition: opacity 200ms ease-out;
+}
+.lafke-code__word--copied,
+.lafke-code[data-copied] .lafke-code__word--copy {
+  opacity: 0;
+}
+.lafke-code[data-copied] .lafke-code__word--copied {
+  opacity: 1;
+}
+
+/* One command: a prompt, the command, and an icon-only button. */
+.lafke-code[data-inline] {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px 14px 20px;
+}
+.lafke-code[data-inline] .lafke-code__prompt {
+  color: var(--lafke-brand-300);
+  user-select: none;
+}
+.lafke-code[data-inline] .lafke-code__pre {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 28px;
+}
+.lafke-code[data-inline] .lafke-code__copy--icon {
+  width: 24px;
+  height: 24px;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lafke-code__icon,
+  .lafke-code__word,
+  .lafke-code__copy {
+    transition: none;
+  }
+}

@@ -1,0 +1,34 @@
+/*
+ * Lafke design tokens for Tailwind CSS 4: `@import "@lafke/tokens/theme.css";` after
+ * `@import "tailwindcss";`. Generates utilities such as bg-brand-600 and text-danger.
+ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand-50: #f3f7ff;
+  --color-brand-100: #e3edff;
+  --color-brand-200: #c7dbff;
+  --color-brand-300: #a1c2ff;
+  --color-brand-400: #70a1fd;
+  --color-brand-500: #3f7efa;
+  --color-brand-600: #0057f5;
+  --color-brand-700: #0e4cc7;
+  --color-brand-800: #13409b;
+  --color-brand-900: #143579;
+  --color-brand-950: #0e2248;
+
+  --color-muted: #e6ecf5;
+  --color-disabled: #61718b;
+  --color-success: #167047;
+  --color-success-subtle: #edf9f1;
+  --color-warning: #865000;
+  --color-warning-subtle: #fff6e5;
+  --color-danger: #b42336;
+  --color-danger-hover: #8a1828;
+  --color-danger-subtle: #fff0f2;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}

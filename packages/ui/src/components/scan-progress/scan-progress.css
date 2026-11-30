@@ -1,0 +1,102 @@
+.lafke-scan {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  box-sizing: border-box;
+  padding: 36px 40px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-surface);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+.lafke-scan__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 42px;
+}
+.lafke-scan__bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lafke-scan__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lafke-scan__detail {
+  color: var(--lafke-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+.lafke-scan__percent {
+  color: var(--lafke-primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.lafke-scan__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lafke-scan__step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--lafke-radius-md);
+  color: var(--lafke-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.lafke-scan__icon {
+  flex: none;
+  color: var(--lafke-text-muted);
+}
+.lafke-scan__step[data-status="active"] {
+  background: var(--lafke-brand-50);
+  color: var(--lafke-primary);
+}
+.lafke-scan__step[data-status="active"] .lafke-scan__icon {
+  color: var(--lafke-primary);
+  animation: lafke-scan-spin 1.2s linear infinite;
+}
+.lafke-scan__step[data-status="error"] {
+  color: var(--lafke-danger);
+}
+.lafke-scan__step[data-status="error"] .lafke-scan__icon {
+  color: var(--lafke-danger);
+}
+.lafke-scan__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.lafke-scan__cancel {
+  align-self: center;
+}
+@keyframes lafke-scan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lafke-scan__step[data-status="active"] .lafke-scan__icon {
+    animation: none;
+  }
+}
+@media (max-width: 520px) {
+  .lafke-scan {
+    padding: 24px 20px;
+  }
+}

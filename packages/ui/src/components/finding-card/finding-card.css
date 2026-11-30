@@ -1,0 +1,157 @@
+/* A row in a list of findings: package, severity, what is wrong, and the fixed version. */
+.lafke-finding-row {
+  display: grid;
+  grid-template-columns: 220px 140px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-md);
+  background: var(--lafke-brand-50);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+  text-align: left;
+}
+.lafke-finding-row[data-clickable] {
+  cursor: pointer;
+}
+.lafke-finding-row[data-clickable]:hover {
+  border-color: var(--lafke-primary);
+}
+.lafke-finding-row[data-clickable]:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-finding-row[data-selected] {
+  border-color: var(--lafke-primary);
+  background: var(--lafke-surface);
+}
+.lafke-finding-row__package {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.lafke-finding-row__title {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lafke-finding-row__meta {
+  color: var(--lafke-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+.lafke-finding-row__summary {
+  font-size: 14px;
+  line-height: 21px;
+}
+.lafke-finding-row__severity {
+  display: flex;
+}
+@media (max-width: 720px) {
+  .lafke-finding-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+  }
+  .lafke-finding-row__package {
+    grid-column: 1;
+  }
+  .lafke-finding-row__severity {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .lafke-finding-row__summary {
+    grid-column: 1 / -1;
+  }
+  .lafke-finding-row__fix {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The detail of one finding. */
+.lafke-finding {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 24px 28px;
+  border-radius: var(--lafke-radius-lg);
+  background: var(--lafke-brand-50);
+  color: var(--lafke-text);
+  font-family: var(--lafke-font-sans);
+}
+.lafke-finding > * {
+  max-width: 100%;
+}
+.lafke-finding__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+.lafke-finding__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 36px;
+}
+.lafke-finding__reference {
+  margin: 0;
+  color: var(--lafke-text-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+.lafke-finding__location {
+  margin: 0;
+  color: var(--lafke-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.lafke-finding__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.lafke-finding__section-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+}
+.lafke-finding__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--lafke-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+}
+.lafke-finding__link:hover {
+  text-decoration: underline;
+}
+.lafke-finding__link:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--lafke-radius-sm);
+}
+/* The shared CodeBlock, sized for a card: 14px text and 16px of padding, as in Figma. */
+.lafke-finding__command.lafke-code[data-inline] {
+  width: 100%;
+  padding: 16px;
+}
+.lafke-finding__command.lafke-code[data-inline] .lafke-code__pre {
+  font-size: 14px;
+  line-height: 21px;
+}

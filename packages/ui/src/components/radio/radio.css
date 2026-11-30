@@ -1,0 +1,63 @@
+.lafke-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lafke-radio {
+  display: inline-flex;
+  align-items: center;
+  /* The label's baseline would come from the box, and an empty box and a checked one differ,
+     so the text moved when toggled. Aligning by the middle removes that dependence. */
+  vertical-align: middle;
+  gap: 10px;
+  color: var(--lafke-text);
+  font: 400 14px/20px var(--lafke-font-sans);
+  cursor: pointer;
+}
+.lafke-radio[data-disabled] {
+  color: var(--lafke-text-disabled);
+  cursor: not-allowed;
+}
+.lafke-radio__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--lafke-border);
+  border-radius: 50%;
+  background: var(--lafke-surface);
+  cursor: inherit;
+}
+.lafke-radio__box:hover {
+  background: var(--lafke-brand-50);
+}
+.lafke-radio__box:focus-visible {
+  outline: 2px solid var(--lafke-focus-ring);
+  outline-offset: 1px;
+}
+.lafke-radio__box[data-checked] {
+  border-color: var(--lafke-primary);
+}
+.lafke-radio[data-invalid] .lafke-radio__box {
+  border-color: var(--lafke-danger);
+}
+.lafke-radio__box[data-disabled] {
+  background: var(--lafke-surface-muted);
+}
+.lafke-radio__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--lafke-primary);
+}
+.lafke-radio__dot[data-unchecked] {
+  display: none;
+}
+.lafke-radio__box[data-disabled] .lafke-radio__dot {
+  background: var(--lafke-text-disabled);
+}
