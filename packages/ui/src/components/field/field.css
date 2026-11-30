@@ -99,6 +99,12 @@
   flex: none;
   color: var(--lafke-text);
 }
+/* A wrapper around an icon is a flex box, so the svg centers instead of sitting on a text baseline. */
+.lafke-control__icon:not(svg) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .lafke-field[data-disabled] .lafke-control__icon {
   color: var(--lafke-text-disabled);
 }
