@@ -16,7 +16,7 @@ the React components, such as the Astro website.
 
 ## Markdown styles
 
-`prose.css` styles rendered Markdown or MDX to match the Figma design. Put the HTML inside an
+`prose.css` styles rendered Markdown or MDX for any HTML. Put the HTML inside an
 element with the class `lafke-prose`:
 
 ```css

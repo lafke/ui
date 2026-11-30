@@ -1,5 +1,5 @@
 /*
- * Markdown styles from the Figma "Generic page — Markdown" design, for any HTML:
+ * Markdown styles for any HTML:
  *
  *   @import "@lafke/tokens/prose.css";
  *   <div class="lafke-prose"> …rendered Markdown or MDX… </div>
@@ -22,7 +22,7 @@
 }
 
 /* Browsers give blockquote, p, headings, pre and the rest their own margins. Clear them, so that
-   the spacing below is the only spacing, as under Tailwind's reset on the website. */
+   the spacing below is the only spacing. */
 .lafke-prose > * {
   margin: 0;
 }
@@ -141,8 +141,8 @@
 
 /*
  * Quotes. A plain quote is body text with a bar on the left. It only gets the large italic style
- * of the Figma design when it is written as a quote followed by its source, that is as exactly two
- * paragraphs, or when the HTML asks for it with class="lafke-quote".
+ * when it is written as a quote followed by its source, that is as exactly two paragraphs, or
+ * when the HTML asks for it with class="lafke-quote".
  */
 .lafke-prose > blockquote {
   padding: 4px 24px;

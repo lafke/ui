@@ -87,7 +87,7 @@ export const CssOnly: Story = {
 
 /**
  * A quote is body text with a bar. Only a quote followed by its source, written as two paragraphs,
- * gets the large italic style from Figma. Add `class="lafke-quote"` in HTML to force it.
+ * gets the large italic style. Add `class="lafke-quote"` in HTML to force it.
  */
 export const Quotes: Story = {
   render: () => (

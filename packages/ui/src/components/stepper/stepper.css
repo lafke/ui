@@ -1,5 +1,5 @@
 /*
- * Sizes follow the Figma stepper: 32px circles, 13px labels 12px below them, and a 2px line that
+ * Sizes: 32px circles, 14px labels 12px below them, and a 2px line that
  * runs behind the circles from center to center. The first label is aligned to the left edge of
  * its circle, the last to the right edge, and the ones in between are centered under theirs.
  */

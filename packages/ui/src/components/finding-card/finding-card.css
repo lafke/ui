@@ -146,7 +146,7 @@
   outline-offset: 2px;
   border-radius: var(--lafke-radius-sm);
 }
-/* The shared CodeBlock, sized for a card: 14px text and 16px of padding, as in Figma. */
+/* The shared CodeBlock, sized for a card: 14px text and 16px of padding. */
 .lafke-finding__command.lafke-code[data-inline] {
   width: 100%;
   padding: calc(var(--lafke-spacing) * 4);

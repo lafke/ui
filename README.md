@@ -65,7 +65,7 @@ Simple ones are written here; anything with focus handling, popups or keyboard b
 
 ### Markdown styles
 
-The Markdown design from Figma (headings, lists, quotes, code blocks, tables) is available two ways.
+The Markdown styles (headings, lists, quotes, code blocks, tables) is available two ways.
 
 ```css
 /* Any page, with or without React */
@@ -89,9 +89,6 @@ The CSS styles elements placed directly inside `.lafke-prose`. A quote is plain 
 it only gets the large italic style when it is written as a quote and its source (two paragraphs),
 or has `class="lafke-quote"`. A code block takes its language label
 from `data-language` on the `<pre>`.
-
-The Figma file also holds page-level compositions of the website (navigation bar, footer, hero,
-documentation layout). Those belong to the website repository and are not part of this library.
 
 ## Develop
 

@@ -10,7 +10,7 @@ import { cx } from "../../utils/cx";
 import { useCopy } from "../../utils/use-copy";
 
 /**
- * The Markdown styles from Figma, for rendered Markdown or MDX: headings, paragraphs, links,
+ * The Markdown styles for rendered Markdown or MDX: headings, paragraphs, links,
  * lists, quotes, rules, code blocks and tables placed directly inside it.
  *
  * ```tsx

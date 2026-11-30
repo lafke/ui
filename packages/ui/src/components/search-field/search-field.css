@@ -1,4 +1,4 @@
-/* Figma: an 18px icon with 12px on both sides of it (the field padding, then the gap). */
+/* An 18px icon with 12px on both sides of it (the field padding, then the gap). */
 .lafke-search {
   gap: calc(var(--lafke-spacing) * 3);
 }

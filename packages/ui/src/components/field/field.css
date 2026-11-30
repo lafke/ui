@@ -42,7 +42,7 @@
 .lafke-control:hover {
   border-color: var(--lafke-primary);
 }
-/* Focus is a 2px ring with a 1px gap (the Figma "Focus ring"). The 1px border keeps its normal
+/* Focus is a 2px ring with a 1px gap. The 1px border keeps its normal
    color, so the field reads as a light box inside a blue ring, not as two blue lines. */
 .lafke-control:focus-within,
 .lafke-control:focus-visible,
