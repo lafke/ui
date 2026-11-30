@@ -39,12 +39,17 @@
   --lafke-success-subtle: #edf9f1;
   --lafke-warning: #865000;
   --lafke-warning-subtle: #fff6e5;
+  --lafke-warning-solid: #b36b00;
   --lafke-danger: #b42336;
   --lafke-danger-hover: #8a1828;
   --lafke-danger-subtle: #fff0f2;
 
   /* Spacing: gap, padding and margin are multiples of this, like Tailwind's spacing scale */
   --lafke-spacing: 4px;
+
+  /* Highlighted line in a dark code panel */
+  --lafke-code-highlight: #3f263d;
+  --lafke-code-highlight-text: #ffd5db;
 
   /* Radius */
   --lafke-radius-xs: 2px;

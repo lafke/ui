@@ -47,8 +47,8 @@
   flex: 1;
 }
 .lafke-snippet__line[data-highlighted] {
-  background: #3f263d;
-  color: #ffd5db;
+  background: var(--lafke-code-highlight);
+  color: var(--lafke-code-highlight-text);
 }
 .lafke-snippet__sr {
   position: absolute;

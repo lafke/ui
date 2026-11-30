@@ -54,7 +54,7 @@
   background: var(--lafke-success);
 }
 .lafke-avatar__status[data-status="away"] {
-  background: #b36b00;
+  background: var(--lafke-warning-solid);
 }
 .lafke-avatar__status[data-status="offline"] {
   background: var(--lafke-text-disabled);
