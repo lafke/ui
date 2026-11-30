@@ -98,7 +98,7 @@
   color: var(--lafke-brand-600);
   text-decoration: underline;
   text-decoration-skip-ink: none;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 .lafke-prose :is(p, ul, ol, blockquote, table, h1, h2, h3, h4) a:hover {
   color: var(--lafke-brand-700);
@@ -146,7 +146,7 @@
  */
 .lafke-prose > blockquote {
   padding: var(--lafke-spacing) calc(var(--lafke-spacing) * 6);
-  border-left: 3px solid var(--lafke-brand-600);
+  border-left: 4px solid var(--lafke-brand-600);
 }
 .lafke-prose > blockquote > * + * {
   margin-top: calc(var(--lafke-spacing) * 3);

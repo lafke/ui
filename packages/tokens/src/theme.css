@@ -43,6 +43,7 @@
   --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
   --tracking-tight: -0.025em;
+  --tracking-wider: 0.05em;
 
   /* Type scale: the Tailwind sizes and their paired line heights */
   --text-xs: 12px;

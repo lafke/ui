@@ -30,7 +30,7 @@
   padding: calc(var(--lafke-spacing) * 3) calc(var(--lafke-spacing) * 5) var(--lafke-spacing);
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-xs);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--lafke-tracking-wider);
   text-transform: uppercase;
 }
 .lafke-command__list {

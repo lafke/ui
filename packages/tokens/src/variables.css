@@ -62,6 +62,7 @@
 
   /* Letter spacing */
   --lafke-tracking-tight: -0.025em;
+  --lafke-tracking-wider: 0.05em;
 
   /* Type scale: the Tailwind sizes and their paired line heights */
   --lafke-text-xs: 12px;
