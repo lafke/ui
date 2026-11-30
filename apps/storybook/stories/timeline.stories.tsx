@@ -5,7 +5,7 @@ const meta = {
   title: "Data display/Timeline",
   component: Timeline,
   tags: ["autodocs"],
-  decorators: [(Story) => <div style={{ width: 400 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 400 }}>{Story()}</div>],
 } satisfies Meta<typeof Timeline>;
 export default meta;
 type Story = StoryObj<typeof meta>;

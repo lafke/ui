@@ -5,7 +5,7 @@ const meta = {
   title: "Security/Drift diff",
   component: DriftDiff,
   tags: ["autodocs"],
-  decorators: [(Story) => <div style={{ width: 720 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 720 }}>{Story()}</div>],
 } satisfies Meta<typeof DriftDiff>;
 export default meta;
 type Story = StoryObj<typeof meta>;

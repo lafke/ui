@@ -6,7 +6,7 @@ const meta = {
   component: TimePickerField,
   tags: ["autodocs"],
   args: { label: "Scan time", description: "Local time." },
-  decorators: [(Story) => <div style={{ width: 360 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 360 }}>{Story()}</div>],
 } satisfies Meta<typeof TimePickerField>;
 export default meta;
 type Story = StoryObj<typeof meta>;

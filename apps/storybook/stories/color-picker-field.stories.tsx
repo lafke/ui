@@ -6,7 +6,7 @@ const meta = {
   component: ColorPickerField,
   tags: ["autodocs"],
   args: { label: "Accent color", description: "Visible only to your organization." },
-  decorators: [(Story) => <div style={{ width: 360 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 360 }}>{Story()}</div>],
 } satisfies Meta<typeof ColorPickerField>;
 export default meta;
 type Story = StoryObj<typeof meta>;

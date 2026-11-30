@@ -6,7 +6,7 @@ const meta = {
   component: FileUpload,
   tags: ["autodocs"],
   args: { hint: "ZIP, JSON, or lockfiles · up to 10 MB" },
-  decorators: [(Story) => <div style={{ width: 400 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 400 }}>{Story()}</div>],
 } satisfies Meta<typeof FileUpload>;
 export default meta;
 type Story = StoryObj<typeof meta>;

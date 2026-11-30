@@ -10,7 +10,7 @@ const meta = {
     description: "Last scanned 5 minutes ago",
     leading: "Lafke website",
   },
-  decorators: [(Story) => <div style={{ width: 420 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 420 }}>{Story()}</div>],
 } satisfies Meta<typeof ListItem>;
 export default meta;
 type Story = StoryObj<typeof meta>;

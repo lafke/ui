@@ -6,7 +6,7 @@ const meta = {
   component: PasswordField,
   tags: ["autodocs"],
   args: { label: "Password", description: "Use at least 12 characters." },
-  decorators: [(Story) => <div style={{ width: 360 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 360 }}>{Story()}</div>],
 } satisfies Meta<typeof PasswordField>;
 export default meta;
 type Story = StoryObj<typeof meta>;

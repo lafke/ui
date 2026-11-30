@@ -5,7 +5,7 @@ const meta = {
   title: "Feedback/Alert",
   component: Alert,
   tags: ["autodocs"],
-  decorators: [(Story) => <div style={{ width: 420 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 420 }}>{Story()}</div>],
 } satisfies Meta<typeof Alert>;
 export default meta;
 

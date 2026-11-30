@@ -6,7 +6,7 @@ const meta = {
   component: Stepper,
   tags: ["autodocs"],
   args: { steps: ["Configure", "Review", "Finish"], current: 0 },
-  decorators: [(Story) => <div style={{ width: 420 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 420 }}>{Story()}</div>],
 } satisfies Meta<typeof Stepper>;
 export default meta;
 type Story = StoryObj<typeof meta>;

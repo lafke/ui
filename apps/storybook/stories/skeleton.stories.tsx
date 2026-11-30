@@ -5,7 +5,7 @@ const meta = {
   title: "Feedback/Skeleton",
   component: Skeleton,
   tags: ["autodocs"],
-  decorators: [(Story) => <div style={{ width: 420 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 420 }}>{Story()}</div>],
 } satisfies Meta<typeof Skeleton>;
 export default meta;
 type Story = StoryObj<typeof meta>;

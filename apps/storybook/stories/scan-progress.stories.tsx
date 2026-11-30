@@ -17,7 +17,7 @@ const meta = {
     ],
     onCancel: () => {},
   },
-  decorators: [(Story) => <div style={{ width: 640 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 640 }}>{Story()}</div>],
 } satisfies Meta<typeof ScanProgress>;
 export default meta;
 type Story = StoryObj<typeof meta>;

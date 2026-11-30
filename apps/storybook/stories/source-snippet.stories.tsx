@@ -13,7 +13,7 @@ const meta = {
   component: SourceSnippet,
   tags: ["autodocs"],
   args: { code: vulnerable, startLine: 17, highlight: [18, 19], "aria-label": "Vulnerable code" },
-  decorators: [(Story) => <div style={{ width: 560 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 560 }}>{Story()}</div>],
 } satisfies Meta<typeof SourceSnippet>;
 export default meta;
 type Story = StoryObj<typeof meta>;

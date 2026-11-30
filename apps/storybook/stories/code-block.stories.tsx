@@ -5,7 +5,7 @@ const meta = {
   title: "Data display/Code block",
   component: CodeBlock,
   tags: ["autodocs"],
-  decorators: [(Story) => <div style={{ width: 640 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 640 }}>{Story()}</div>],
 } satisfies Meta<typeof CodeBlock>;
 export default meta;
 type Story = StoryObj<typeof meta>;

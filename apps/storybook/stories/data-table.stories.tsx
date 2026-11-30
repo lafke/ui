@@ -21,7 +21,7 @@ const meta = {
   component: DataTable<Row>,
   tags: ["autodocs"],
   args: { columns, rows, getRowId: (row: Row) => row.id, caption: "Projects" },
-  decorators: [(Story) => <div style={{ width: 520 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 520 }}>{Story()}</div>],
 } satisfies Meta<typeof DataTable<Row>>;
 export default meta;
 type Story = StoryObj<typeof meta>;

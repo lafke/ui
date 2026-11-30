@@ -6,7 +6,7 @@ const meta = {
   component: Statistic,
   tags: ["autodocs"],
   args: { label: "Security score", value: "94", caption: "Compared with previous scan" },
-  decorators: [(Story) => <div style={{ width: 280 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 280 }}>{Story()}</div>],
 } satisfies Meta<typeof Statistic>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -6,7 +6,7 @@ const meta = {
   component: Slider,
   tags: ["autodocs"],
   args: { label: "Confidence threshold", defaultValue: 60 },
-  decorators: [(Story) => <div style={{ width: 360 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 360 }}>{Story()}</div>],
 } satisfies Meta<typeof Slider>;
 export default meta;
 type Story = StoryObj<typeof meta>;

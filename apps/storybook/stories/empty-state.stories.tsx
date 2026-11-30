@@ -5,7 +5,7 @@ const meta = {
   title: "Feedback/Empty state",
   component: EmptyState,
   tags: ["autodocs"],
-  decorators: [(Story) => <div style={{ width: 420 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 420 }}>{Story()}</div>],
 } satisfies Meta<typeof EmptyState>;
 export default meta;
 type Story = StoryObj<typeof meta>;

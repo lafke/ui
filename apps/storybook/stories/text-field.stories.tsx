@@ -10,7 +10,7 @@ const meta = {
     placeholder: "Enter project name…",
     description: "Visible only to your organization.",
   },
-  decorators: [(Story) => <div style={{ width: 360 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 360 }}>{Story()}</div>],
 } satisfies Meta<typeof TextField>;
 export default meta;
 

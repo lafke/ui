@@ -14,7 +14,7 @@ const meta = {
   component: FindingCard,
   tags: ["autodocs"],
   args: { title: "lodash · Command injection", severity: "high" },
-  decorators: [(Story) => <div style={{ width: 760 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 760 }}>{Story()}</div>],
 } satisfies Meta<typeof FindingCard>;
 export default meta;
 type Story = StoryObj<typeof meta>;

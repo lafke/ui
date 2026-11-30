@@ -7,7 +7,7 @@ const meta = {
   tags: ["autodocs"],
   args: { label: "Analyzing project", value: 50, showValue: true, size: "small" },
   argTypes: { size: { control: "inline-radio", options: ["small", "medium", "large"] } },
-  decorators: [(Story) => <div style={{ width: 420 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ width: "100%", maxWidth: 420 }}>{Story()}</div>],
 } satisfies Meta<typeof Progress>;
 export default meta;
 type Story = StoryObj<typeof meta>;
