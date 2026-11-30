@@ -15,8 +15,8 @@ export interface ProgressProps extends Omit<
   showValue?: boolean;
   error?: boolean;
   /**
-   * The bar thickness: `small` is 4px (the default), `medium` 6px, and `large` 8px on a pale track,
-   * for a main task.
+   * The bar thickness: `small` is 4px (the default), `medium` 6px, and `large` 8px, for a main
+   * task.
    */
   size?: "small" | "medium" | "large";
   className?: string;

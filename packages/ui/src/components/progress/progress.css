@@ -68,7 +68,6 @@
 .lafke-progress[data-size="large"] .lafke-progress__track {
   height: calc(var(--lafke-spacing) * 2);
   border-radius: var(--lafke-radius-sm);
-  background: var(--lafke-brand-50);
 }
 .lafke-progress[data-size="large"] .lafke-progress__indicator {
   border-radius: var(--lafke-radius-sm);
