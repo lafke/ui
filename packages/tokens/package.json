@@ -1,6 +1,6 @@
 {
   "name": "@lafke/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design tokens for Lafke products: colors, typography and radius as CSS, plus the Markdown (prose) styles.",
   "license": "Apache-2.0",
   "repository": {
