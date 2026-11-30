@@ -96,7 +96,7 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
-@media (max-width: 560px) {
+@media (max-width: 40rem) {
   .lafke-drift__change {
     grid-template-columns: minmax(0, 1fr);
     gap: calc(var(--lafke-spacing) * 0.5);

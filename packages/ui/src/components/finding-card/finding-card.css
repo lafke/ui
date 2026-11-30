@@ -54,7 +54,7 @@
 .lafke-finding-row__severity {
   display: flex;
 }
-@media (max-width: 720px) {
+@media (max-width: 48rem) {
   .lafke-finding-row {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: calc(var(--lafke-spacing) * 2) calc(var(--lafke-spacing) * 4);
