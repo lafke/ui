@@ -1,0 +1,20 @@
+# Cloudflare Workers static assets headers. Storybook copies this file into
+# storybook-static, where Workers reads it. HTML stays revalidated (the default).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Vite emits content-hashed file names here, so they never change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts and addon bundles have stable names; cache them for a while.
+/*.woff2
+  Cache-Control: public, max-age=2592000
+/sb-common-assets/*
+  Cache-Control: public, max-age=2592000
+/sb-manager/*
+  Cache-Control: public, max-age=3600
+/sb-addons/*
+  Cache-Control: public, max-age=3600
