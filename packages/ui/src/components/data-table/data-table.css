@@ -18,7 +18,7 @@
   clip-path: inset(50%);
 }
 .lafke-table th {
-  height: 40px;
+  height: calc(var(--lafke-spacing) * 10);
   padding: 0 calc(var(--lafke-spacing) * 4);
   background: var(--lafke-brand-50);
   color: var(--lafke-text);
@@ -27,7 +27,7 @@
   text-align: left;
 }
 .lafke-table td {
-  height: 52px;
+  height: calc(var(--lafke-spacing) * 13);
   padding: 0 calc(var(--lafke-spacing) * 4);
   border-top: 1px solid var(--lafke-border);
   font-size: var(--lafke-text-sm);

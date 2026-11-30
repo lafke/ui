@@ -51,6 +51,11 @@
   --lafke-radius-sm: 4px;
   --lafke-radius-md: 6px;
   --lafke-radius-lg: 8px;
+  --lafke-radius-xl: 12px;
+  --lafke-radius-2xl: 16px;
+
+  /* Letter spacing */
+  --lafke-tracking-tight: -0.025em;
 
   /* Type scale: the Tailwind sizes and their paired line heights */
   --lafke-text-xs: 12px;
@@ -67,6 +72,8 @@
   --lafke-text-2xl--line-height: 32px;
   --lafke-text-3xl: 30px;
   --lafke-text-3xl--line-height: 36px;
+  --lafke-text-4xl: 36px;
+  --lafke-text-4xl--line-height: 40px;
 
   /* Shadows */
   --lafke-shadow-md: 0 4px 16px rgb(14 34 72 / 0.08);

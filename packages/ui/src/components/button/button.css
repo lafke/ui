@@ -17,15 +17,15 @@
 }
 
 .lafke-button[data-size="small"] {
-  height: 32px;
+  height: calc(var(--lafke-spacing) * 8);
   padding: 0 calc(var(--lafke-spacing) * 3);
   font-size: var(--lafke-text-xs);
 }
 .lafke-button[data-size="medium"] {
-  height: 44px;
+  height: calc(var(--lafke-spacing) * 11);
 }
 .lafke-button[data-size="large"] {
-  height: 52px;
+  height: calc(var(--lafke-spacing) * 13);
   padding: 0 calc(var(--lafke-spacing) * 6);
 }
 

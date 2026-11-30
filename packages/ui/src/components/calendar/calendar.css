@@ -37,8 +37,8 @@
   cursor: pointer;
 }
 .lafke-calendar__nav button {
-  width: 28px;
-  height: 28px;
+  width: calc(var(--lafke-spacing) * 7);
+  height: calc(var(--lafke-spacing) * 7);
   padding: 0;
 }
 .lafke-calendar__grid {
@@ -54,7 +54,7 @@
   text-align: center;
 }
 .lafke-calendar__day {
-  height: 32px;
+  height: calc(var(--lafke-spacing) * 8);
   padding: 0;
   border: 0;
   background: transparent;

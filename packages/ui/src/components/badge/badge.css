@@ -4,7 +4,7 @@
   justify-content: center;
   text-align: center;
   box-sizing: border-box;
-  height: 26px;
+  height: calc(var(--lafke-spacing) * 6.5);
   padding: 0 calc(var(--lafke-spacing) * 3);
   border-radius: var(--lafke-radius-sm);
   font: 500 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);

@@ -7,10 +7,10 @@
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  height: 32px;
+  height: calc(var(--lafke-spacing) * 8);
   padding: 0 calc(var(--lafke-spacing) * 3.5);
   border: 1px solid var(--lafke-border);
-  border-radius: 16px;
+  border-radius: var(--lafke-radius-2xl);
   background: var(--lafke-surface);
   color: var(--lafke-primary);
   font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
@@ -42,7 +42,7 @@
 }
 .lafke-chip__remove {
   position: absolute;
-  right: 10px;
+  right: calc(var(--lafke-spacing) * 2.5);
   display: inline-flex;
   padding: 0;
   border: 0;

@@ -17,10 +17,10 @@
 .lafke-timeline__item:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: 22px;
-  bottom: 2px;
-  left: 9px;
-  width: 2px;
+  top: calc(var(--lafke-spacing) * 5.5);
+  bottom: calc(var(--lafke-spacing) * 0.5);
+  left: calc(var(--lafke-spacing) * 2.25);
+  width: calc(var(--lafke-spacing) * 0.5);
   background: var(--lafke-border);
 }
 .lafke-timeline__item[data-status="complete"]:not(:last-child)::before {
@@ -32,8 +32,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 20px;
-  height: 20px;
+  width: calc(var(--lafke-spacing) * 5);
+  height: calc(var(--lafke-spacing) * 5);
   margin-top: 1px;
   border: 2px solid var(--lafke-primary);
   border-radius: 50%;

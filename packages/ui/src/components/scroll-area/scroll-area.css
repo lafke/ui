@@ -35,10 +35,10 @@
   opacity: 1;
 }
 .lafke-scroll-area__scrollbar[data-orientation="vertical"] {
-  width: 6px;
+  width: calc(var(--lafke-spacing) * 1.5);
 }
 .lafke-scroll-area__scrollbar[data-orientation="horizontal"] {
-  height: 6px;
+  height: calc(var(--lafke-spacing) * 1.5);
 }
 .lafke-scroll-area__thumb {
   /* Its length comes from the library (--scroll-area-thumb-*), so only the thickness is set. */

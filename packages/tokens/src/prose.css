@@ -17,8 +17,8 @@
 .lafke-prose {
   color: var(--lafke-brand-900);
   font-family: var(--lafke-font-sans);
-  font-size: 16px;
-  line-height: 28px;
+  font-size: var(--lafke-text-base);
+  line-height: calc(var(--lafke-spacing) * 7);
 }
 
 /* Browsers give blockquote, p, headings, pre and the rest their own margins. Clear them, so that
@@ -30,7 +30,7 @@
   margin: 0;
 }
 .lafke-prose > * + * {
-  margin-top: 20px;
+  margin-top: calc(var(--lafke-spacing) * 5);
 }
 .lafke-prose > :first-child {
   margin-top: 0;
@@ -40,53 +40,53 @@
 .lafke-prose > :is(h1, h2, h3, h4) {
   color: var(--lafke-brand-950);
   font-weight: 500;
-  scroll-margin-top: 112px;
+  scroll-margin-top: calc(var(--lafke-spacing) * 28);
 }
 .lafke-prose > h1 {
   margin-top: 0;
-  font-size: 32px;
-  line-height: 42px;
-  letter-spacing: -0.6px;
+  font-size: var(--lafke-text-3xl);
+  line-height: var(--lafke-text-3xl--line-height);
+  letter-spacing: var(--lafke-tracking-tight);
 }
 .lafke-prose > h2 {
-  margin-top: 40px;
-  font-size: 26px;
-  line-height: 34px;
-  letter-spacing: -0.4px;
+  margin-top: calc(var(--lafke-spacing) * 10);
+  font-size: var(--lafke-text-2xl);
+  line-height: var(--lafke-text-2xl--line-height);
+  letter-spacing: var(--lafke-tracking-tight);
 }
 .lafke-prose > h3 {
-  margin-top: 28px;
-  font-size: 20px;
-  line-height: 28px;
+  margin-top: calc(var(--lafke-spacing) * 7);
+  font-size: var(--lafke-text-xl);
+  line-height: var(--lafke-text-xl--line-height);
 }
 .lafke-prose > h4 {
-  margin-top: 24px;
-  font-size: 17px;
-  line-height: 26px;
+  margin-top: calc(var(--lafke-spacing) * 6);
+  font-size: var(--lafke-text-lg);
+  line-height: var(--lafke-text-lg--line-height);
 }
 .lafke-prose > :is(h3, h4) + * {
-  margin-top: 12px;
+  margin-top: calc(var(--lafke-spacing) * 3);
 }
 @media (min-width: 48rem) {
   .lafke-prose > :is(h1, h2, h3, h4) {
-    scroll-margin-top: 128px;
+    scroll-margin-top: calc(var(--lafke-spacing) * 32);
   }
 }
 @media (min-width: 64rem) {
   .lafke-prose > h1 {
-    font-size: 40px;
-    line-height: 52px;
-    letter-spacing: -0.9px;
+    font-size: var(--lafke-text-4xl);
+    line-height: var(--lafke-text-4xl--line-height);
+    letter-spacing: var(--lafke-tracking-tight);
   }
   .lafke-prose > h2 {
-    margin-top: 48px;
-    font-size: 32px;
-    line-height: 42px;
-    letter-spacing: -0.6px;
+    margin-top: calc(var(--lafke-spacing) * 12);
+    font-size: var(--lafke-text-3xl);
+    line-height: var(--lafke-text-3xl--line-height);
+    letter-spacing: var(--lafke-tracking-tight);
   }
   .lafke-prose > h3 {
-    font-size: 22px;
-    line-height: 32px;
+    font-size: var(--lafke-text-2xl);
+    line-height: var(--lafke-text-2xl--line-height);
   }
 }
 
@@ -110,10 +110,10 @@
   overflow-wrap: anywhere;
 }
 .lafke-prose > table :is(td, th) code {
-  font-size: 13px;
+  font-size: var(--lafke-text-sm);
 }
 .lafke-prose > :is(p, ul, ol) kbd {
-  padding: 1px 6px;
+  padding: 1px calc(var(--lafke-spacing) * 1.5);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-sm);
   background: var(--lafke-brand-50);
@@ -123,8 +123,8 @@
 
 /* Lists */
 .lafke-prose > :is(ul, ol) {
-  padding-left: 24px;
-  line-height: 30px;
+  padding-left: calc(var(--lafke-spacing) * 6);
+  line-height: calc(var(--lafke-spacing) * 7);
 }
 .lafke-prose > ul {
   list-style: disc;
@@ -136,7 +136,7 @@
   color: var(--lafke-brand-900);
 }
 .lafke-prose > :is(ul, ol) :is(ul, ol) {
-  margin-top: 4px;
+  margin-top: var(--lafke-spacing);
 }
 
 /*
@@ -145,37 +145,37 @@
  * when the HTML asks for it with class="lafke-quote".
  */
 .lafke-prose > blockquote {
-  padding: 4px 24px;
+  padding: var(--lafke-spacing) calc(var(--lafke-spacing) * 6);
   border-left: 3px solid var(--lafke-brand-600);
 }
 .lafke-prose > blockquote > * + * {
-  margin-top: 12px;
+  margin-top: calc(var(--lafke-spacing) * 3);
 }
 .lafke-prose > blockquote p {
   color: var(--lafke-brand-950);
 }
 .lafke-prose > blockquote > p:first-child:nth-last-child(2),
 .lafke-prose > blockquote.lafke-quote > p:first-child {
-  font-size: 18px;
+  font-size: var(--lafke-text-lg);
   font-style: italic;
-  line-height: 30px;
+  line-height: var(--lafke-text-lg--line-height);
 }
 .lafke-prose > blockquote > p:last-child:nth-child(2) {
   color: var(--lafke-brand-900);
-  font-size: 14px;
-  line-height: 24px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 @media (min-width: 64rem) {
   .lafke-prose > blockquote > p:first-child:nth-last-child(2),
   .lafke-prose > blockquote.lafke-quote > p:first-child {
-    font-size: 20px;
-    line-height: 32px;
+    font-size: var(--lafke-text-xl);
+    line-height: var(--lafke-text-xl--line-height);
   }
 }
 
 .lafke-prose > hr {
   height: 1px;
-  margin-block: 28px;
+  margin-block: calc(var(--lafke-spacing) * 7);
   border: 0;
   background: var(--lafke-brand-100);
 }
@@ -191,23 +191,23 @@
 .lafke-prose > pre {
   position: relative;
   overflow: hidden;
-  padding: 20px 0 0;
+  padding: calc(var(--lafke-spacing) * 5) 0 0;
   border-radius: var(--lafke-radius-lg);
   /* Syntax highlighters write their own background inline. */
   background: var(--lafke-brand-950) !important;
   color: #fff;
   font-family: var(--lafke-font-mono);
-  font-size: 14px;
-  line-height: 24px;
+  font-size: var(--lafke-text-sm);
+  line-height: calc(var(--lafke-spacing) * 6);
 }
 .lafke-prose > pre::before {
   display: block;
-  margin: 0 24px 20px;
+  margin: 0 calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 5);
   color: var(--lafke-brand-200);
   content: attr(data-language);
   font-family: var(--lafke-font-sans);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
   text-transform: capitalize;
 }
 .lafke-prose > pre[data-language="sh"]::before,
@@ -234,7 +234,7 @@
 .lafke-prose > pre code {
   display: block;
   overflow-x: auto;
-  padding: 0 24px 24px;
+  padding: 0 calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 6);
   color: inherit;
   font-family: inherit;
   font-size: inherit;
@@ -242,17 +242,17 @@
 
 .lafke-prose__copy {
   position: absolute;
-  top: 20px;
-  right: 24px;
+  top: calc(var(--lafke-spacing) * 5);
+  right: calc(var(--lafke-spacing) * 6);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
   padding: 0;
   border: 0;
   background: none;
   color: #fff;
   cursor: pointer;
-  font: 400 12px/18px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
   transition: color 150ms;
 }
 .lafke-prose__copy:hover {
@@ -265,8 +265,8 @@
 }
 .lafke-prose__copy-icons {
   position: relative;
-  width: 18px;
-  height: 18px;
+  width: calc(var(--lafke-spacing) * 4.5);
+  height: calc(var(--lafke-spacing) * 4.5);
 }
 .lafke-prose__copy-icons > * {
   position: absolute;
@@ -317,8 +317,8 @@
   width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
-  font-size: 14px;
-  line-height: 24px;
+  font-size: var(--lafke-text-sm);
+  line-height: calc(var(--lafke-spacing) * 6);
 }
 /* From md up the table fills the column; below it scrolls sideways instead of squeezing. */
 @media (min-width: 48rem) {
@@ -327,7 +327,7 @@
   }
 }
 .lafke-prose > table :is(th, td) {
-  padding: 12px 16px;
+  padding: calc(var(--lafke-spacing) * 3) calc(var(--lafke-spacing) * 4);
   border-bottom: 1px solid var(--lafke-brand-100);
   color: var(--lafke-brand-950);
   text-align: left;

@@ -6,8 +6,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: calc(var(--lafke-spacing) * 7);
+  height: calc(var(--lafke-spacing) * 7);
   padding: 0;
   border: 0;
   border-radius: var(--lafke-radius-sm);

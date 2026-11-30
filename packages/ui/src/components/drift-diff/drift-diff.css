@@ -41,9 +41,9 @@
   line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-drift__badge {
-  height: 22px;
+  height: calc(var(--lafke-spacing) * 5.5);
   padding: 0 calc(var(--lafke-spacing) * 2.5);
-  line-height: 20px;
+  line-height: calc(var(--lafke-spacing) * 5);
 }
 .lafke-drift__changes {
   margin: 0;
@@ -86,7 +86,7 @@
 }
 .lafke-drift__mark {
   flex: none;
-  width: 10px;
+  width: calc(var(--lafke-spacing) * 2.5);
   user-select: none;
 }
 .lafke-drift__sr {

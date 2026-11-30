@@ -56,8 +56,8 @@
 .lafke-tooltip__arrow {
   display: block;
   position: relative;
-  width: 12px;
-  height: 6px;
+  width: calc(var(--lafke-spacing) * 3);
+  height: calc(var(--lafke-spacing) * 1.5);
   overflow: clip;
   pointer-events: none;
 }
@@ -71,19 +71,19 @@
   margin-top: -1px;
 }
 .lafke-tooltip__arrow[data-side="top"] {
-  bottom: -6px;
+  bottom: calc(var(--lafke-spacing) * -1.5);
   rotate: 180deg;
 }
 .lafke-tooltip__arrow[data-side="bottom"] {
-  top: -6px;
+  top: calc(var(--lafke-spacing) * -1.5);
   rotate: 0deg;
 }
 .lafke-tooltip__arrow[data-side="left"] {
-  right: -9px;
+  right: calc(var(--lafke-spacing) * -2.25);
   rotate: 90deg;
 }
 .lafke-tooltip__arrow[data-side="right"] {
-  left: -9px;
+  left: calc(var(--lafke-spacing) * -2.25);
   rotate: -90deg;
 }
 .lafke-tooltip__arrow::before {

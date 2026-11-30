@@ -24,7 +24,7 @@
 .lafke-progress__track {
   position: relative;
   overflow: hidden;
-  height: 4px;
+  height: var(--lafke-spacing);
   border-radius: var(--lafke-radius-xs);
   background: var(--lafke-surface-muted);
 }
@@ -58,7 +58,7 @@
 }
 
 .lafke-progress[data-size="large"] .lafke-progress__track {
-  height: 8px;
+  height: calc(var(--lafke-spacing) * 2);
   border-radius: var(--lafke-radius-sm);
   background: var(--lafke-brand-50);
 }

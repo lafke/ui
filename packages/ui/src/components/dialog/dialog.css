@@ -34,13 +34,13 @@
 
 .lafke-dialog__close {
   position: absolute;
-  top: 26px;
-  right: 24px;
+  top: calc(var(--lafke-spacing) * 6.5);
+  right: calc(var(--lafke-spacing) * 6);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: calc(var(--lafke-spacing) * 6);
+  height: calc(var(--lafke-spacing) * 6);
   padding: 0;
   border: 0;
   border-radius: var(--lafke-radius-sm);

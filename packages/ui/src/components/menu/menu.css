@@ -21,7 +21,7 @@
   align-items: center;
   gap: calc(var(--lafke-spacing) * 3);
   box-sizing: border-box;
-  min-height: 40px;
+  min-height: calc(var(--lafke-spacing) * 10);
   padding: 0 calc(var(--lafke-spacing) * 3);
   border-radius: var(--lafke-radius-md);
   color: var(--lafke-text);
@@ -49,7 +49,7 @@
 }
 .lafke-menu__check {
   display: inline-flex;
-  width: 14px;
+  width: calc(var(--lafke-spacing) * 3.5);
   color: var(--lafke-primary);
 }
 .lafke-menu__check[data-unchecked] {

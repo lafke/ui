@@ -1,5 +1,5 @@
 .lafke-skeleton {
-  height: 12px;
+  height: calc(var(--lafke-spacing) * 3);
   border-radius: var(--lafke-radius-sm);
   background: var(--lafke-surface-muted);
 }

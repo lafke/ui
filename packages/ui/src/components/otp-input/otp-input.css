@@ -4,8 +4,8 @@
 }
 .lafke-otp__cell {
   box-sizing: border-box;
-  width: 40px;
-  height: 44px;
+  width: calc(var(--lafke-spacing) * 10);
+  height: calc(var(--lafke-spacing) * 11);
   padding: 0;
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-md);

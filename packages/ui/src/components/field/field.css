@@ -25,7 +25,7 @@
   gap: calc(var(--lafke-spacing) * 2);
   box-sizing: border-box;
   width: 100%;
-  min-height: 44px;
+  min-height: calc(var(--lafke-spacing) * 11);
   padding: 0 calc(var(--lafke-spacing) * 3);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-md);
@@ -69,7 +69,7 @@
 .lafke-control__input {
   flex: 1;
   min-width: 0;
-  height: 42px;
+  height: calc(var(--lafke-spacing) * 10.5);
   padding: 0;
   border: 0;
   outline: 0;

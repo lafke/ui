@@ -18,12 +18,12 @@
   flex: none;
   align-items: center;
   box-sizing: border-box;
-  width: 40px;
-  height: 24px;
+  width: calc(var(--lafke-spacing) * 10);
+  height: calc(var(--lafke-spacing) * 6);
   margin: 0;
   padding: 3px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--lafke-radius-xl);
   background: var(--lafke-border);
   cursor: inherit;
   transition: background-color 120ms;
@@ -45,8 +45,8 @@
   background: var(--lafke-surface-muted);
 }
 .lafke-switch__thumb {
-  width: 16px;
-  height: 16px;
+  width: calc(var(--lafke-spacing) * 4);
+  height: calc(var(--lafke-spacing) * 4);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 0 1px rgb(14 34 72 / 0.08);

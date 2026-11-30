@@ -23,7 +23,7 @@
   gap: calc(var(--lafke-spacing) * 2);
 }
 .lafke-toolbar__button {
-  height: 32px;
+  height: calc(var(--lafke-spacing) * 8);
   padding: 0 calc(var(--lafke-spacing) * 3.5);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-md);

@@ -24,8 +24,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 20px;
-  height: 20px;
+  width: calc(var(--lafke-spacing) * 5);
+  height: calc(var(--lafke-spacing) * 5);
   margin: 0;
   padding: 0;
   border: 1px solid var(--lafke-border);
@@ -50,8 +50,8 @@
   background: var(--lafke-surface-muted);
 }
 .lafke-radio__dot {
-  width: 10px;
-  height: 10px;
+  width: calc(var(--lafke-spacing) * 2.5);
+  height: calc(var(--lafke-spacing) * 2.5);
   border-radius: 50%;
   background: var(--lafke-primary);
 }

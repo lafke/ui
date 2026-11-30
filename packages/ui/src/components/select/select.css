@@ -36,7 +36,7 @@
 }
 .lafke-select__check {
   display: inline-flex;
-  width: 14px;
+  width: calc(var(--lafke-spacing) * 3.5);
   color: var(--lafke-primary);
 }
 .lafke-select__item:not([data-selected]) .lafke-select__check {

@@ -7,16 +7,16 @@
   animation: lafke-spin 0.8s linear infinite;
 }
 .lafke-spinner[data-size="small"] {
-  width: 16px;
-  height: 16px;
+  width: calc(var(--lafke-spacing) * 4);
+  height: calc(var(--lafke-spacing) * 4);
 }
 .lafke-spinner[data-size="medium"] {
-  width: 24px;
-  height: 24px;
+  width: calc(var(--lafke-spacing) * 6);
+  height: calc(var(--lafke-spacing) * 6);
 }
 .lafke-spinner[data-size="large"] {
-  width: 40px;
-  height: 40px;
+  width: calc(var(--lafke-spacing) * 10);
+  height: calc(var(--lafke-spacing) * 10);
   border-width: 4px;
 }
 @keyframes lafke-spin {

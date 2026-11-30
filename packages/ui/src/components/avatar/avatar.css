@@ -18,18 +18,18 @@
   vertical-align: middle;
 }
 .lafke-avatar-wrap[data-size="small"] .lafke-avatar {
-  width: 20px;
-  height: 20px;
+  width: calc(var(--lafke-spacing) * 5);
+  height: calc(var(--lafke-spacing) * 5);
   font-size: var(--lafke-text-xs);
 }
 .lafke-avatar-wrap[data-size="medium"] .lafke-avatar {
-  width: 28px;
-  height: 28px;
+  width: calc(var(--lafke-spacing) * 7);
+  height: calc(var(--lafke-spacing) * 7);
   font-size: var(--lafke-text-xs);
 }
 .lafke-avatar-wrap[data-size="large"] .lafke-avatar {
-  width: 40px;
-  height: 40px;
+  width: calc(var(--lafke-spacing) * 10);
+  height: calc(var(--lafke-spacing) * 10);
   font-size: var(--lafke-text-sm);
 }
 .lafke-avatar__image {
@@ -39,16 +39,16 @@
 }
 .lafke-avatar__status {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
-  width: 8px;
-  height: 8px;
+  right: calc(var(--lafke-spacing) * -0.5);
+  bottom: calc(var(--lafke-spacing) * -0.5);
+  width: calc(var(--lafke-spacing) * 2);
+  height: calc(var(--lafke-spacing) * 2);
   border: 1px solid var(--lafke-surface);
   border-radius: 50%;
 }
 .lafke-avatar-wrap[data-size="large"] .lafke-avatar__status {
-  width: 10px;
-  height: 10px;
+  width: calc(var(--lafke-spacing) * 2.5);
+  height: calc(var(--lafke-spacing) * 2.5);
 }
 .lafke-avatar__status[data-status="online"] {
   background: var(--lafke-success);
@@ -77,8 +77,8 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 40px;
-  height: 40px;
+  width: calc(var(--lafke-spacing) * 10);
+  height: calc(var(--lafke-spacing) * 10);
   border: 1px solid var(--lafke-surface);
   border-radius: 50%;
   background: var(--lafke-brand-950);
@@ -86,12 +86,12 @@
   font: 500 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
 }
 .lafke-avatar-group__more[data-size="small"] {
-  width: 20px;
-  height: 20px;
+  width: calc(var(--lafke-spacing) * 5);
+  height: calc(var(--lafke-spacing) * 5);
   font-size: var(--lafke-text-xs);
 }
 .lafke-avatar-group__more[data-size="medium"] {
-  width: 28px;
-  height: 28px;
+  width: calc(var(--lafke-spacing) * 7);
+  height: calc(var(--lafke-spacing) * 7);
   font-size: var(--lafke-text-xs);
 }

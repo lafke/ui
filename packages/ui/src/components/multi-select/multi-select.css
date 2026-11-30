@@ -8,7 +8,7 @@
   display: inline-flex;
   align-items: center;
   gap: calc(var(--lafke-spacing) * 2);
-  height: 28px;
+  height: calc(var(--lafke-spacing) * 7);
   padding: 0 calc(var(--lafke-spacing) * 2) 0 calc(var(--lafke-spacing) * 2.5);
   border-radius: var(--lafke-radius-sm);
   background: var(--lafke-brand-50);
@@ -25,6 +25,6 @@
   cursor: pointer;
 }
 .lafke-multi__input {
-  min-width: 60px;
-  height: 28px;
+  min-width: calc(var(--lafke-spacing) * 15);
+  height: calc(var(--lafke-spacing) * 7);
 }

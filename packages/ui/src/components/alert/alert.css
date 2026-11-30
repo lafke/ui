@@ -52,8 +52,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: calc(var(--lafke-spacing) * 6);
+  height: calc(var(--lafke-spacing) * 6);
   padding: 0;
   border: 0;
   border-radius: var(--lafke-radius-sm);
