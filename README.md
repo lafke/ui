@@ -53,7 +53,7 @@ Projects without React, such as the Astro website, use the tokens alone:
 | Data display | Badge, SeverityBadge, Chip, Avatar, AvatarGroup, Card, ListItem, DataTable, Timeline, Statistic, Accordion, CodeBlock, KeyboardKey                                                                                                               |
 | Security     | FindingCard, FindingRow, FixCommand, SourceSnippet, VersionChange, ScanProgress, DriftDiff                                                                                                                                                       |
 | Typography   | Prose, ProsePre                                                                                                                                                                                                                                  |
-| Brand        | Logo                                                                                                                                                                                                                                             |
+| Brand        | Logo, BrandBadge                                                                                                                                                                                                                                 |
 | Layout       | Separator, ScrollArea, ResizablePanels                                                                                                                                                                                                           |
 
 Simple ones are written here; anything with focus handling, popups or keyboard behavior builds on
@@ -62,6 +62,12 @@ Simple ones are written here; anything with focus handling, popups or keyboard b
 `Logo` is the `lafke` wordmark from the brand repository, in the Visual Center version by default
 (`variant="original"` for the unadjusted artwork). The path data is generated, not drawn: run
 `node scripts/sync-logo.mjs` after the brand files change.
+
+`BrandBadge` draws the "Powered by Lafke" and "Scanned by Lafke" badges of the
+[brand kit](https://github.com/lafke/brand-kit). The kit's nine styles differ only in their colors,
+so the component keeps the artwork once per layout and sets the colors in CSS, instead of one SVG
+per style. Its data is generated too: run `node scripts/sync-badges.mjs` after the brand kit changes.
+The script fails if a style's artwork or colors no longer match.
 
 ### Markdown styles
 

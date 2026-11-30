@@ -1,0 +1,39 @@
+/*
+ * The colors of the brand kit badges. The artwork is shared; only these change per style.
+ * The grays are Tailwind's slate 900, 600 and 300.
+ */
+.lafke-brand-badge {
+  --badge-background: #0057f5;
+  --badge-border: none;
+  --badge-text: #fff;
+  --badge-mark: #fff;
+}
+.lafke-brand-badge[data-palette="navy"] {
+  --badge-background: #0f172a;
+}
+.lafke-brand-badge[data-palette="outline"] {
+  --badge-background: #fff;
+  --badge-border: #0057f5;
+  --badge-text: #0057f5;
+  --badge-mark: #0057f5;
+}
+.lafke-brand-badge[data-palette="flat"] {
+  --badge-text: #475569;
+  --badge-mark: #0057f5;
+}
+.lafke-brand-badge[data-palette="flat-dark"] {
+  --badge-text: #cbd5e1;
+  --badge-mark: #fff;
+}
+
+.lafke-brand-badge__background {
+  fill: var(--badge-background);
+  stroke: var(--badge-border);
+  stroke-width: 1.5;
+}
+.lafke-brand-badge__text {
+  fill: var(--badge-text);
+}
+.lafke-brand-badge__mark {
+  fill: var(--badge-mark);
+}
