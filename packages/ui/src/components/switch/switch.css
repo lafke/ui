@@ -53,7 +53,7 @@
   transition: transform 150ms var(--lafke-ease-in-out);
 }
 .lafke-switch__thumb[data-checked] {
-  transform: translateX(16px);
+  transform: translateX(calc(var(--lafke-spacing) * 4));
 }
 .lafke-switch__track[data-disabled] .lafke-switch__thumb {
   background: var(--lafke-text-disabled);

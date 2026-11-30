@@ -1,7 +1,9 @@
 /* A row in a list of findings: package, severity, what is wrong, and the fixed version. */
 .lafke-finding-row {
   display: grid;
-  grid-template-columns: 220px 140px minmax(0, 1fr) auto;
+  grid-template-columns:
+    calc(var(--lafke-spacing) * 55) calc(var(--lafke-spacing) * 35) minmax(0, 1fr)
+    auto;
   align-items: start;
   gap: calc(var(--lafke-spacing) * 6);
   box-sizing: border-box;

@@ -54,15 +54,15 @@
 }
 .lafke-drawer[data-side="right"][data-starting-style],
 .lafke-drawer[data-side="right"][data-ending-style] {
-  transform: translateX(calc(100% - var(--bleed) + 2px));
+  transform: translateX(calc(100% - var(--bleed) + var(--lafke-spacing) * 0.5));
 }
 .lafke-drawer[data-side="left"][data-starting-style],
 .lafke-drawer[data-side="left"][data-ending-style] {
-  transform: translateX(calc(-100% + var(--bleed) - 2px));
+  transform: translateX(calc(-100% + var(--bleed) - var(--lafke-spacing) * 0.5));
 }
 .lafke-drawer[data-side="bottom"][data-starting-style],
 .lafke-drawer[data-side="bottom"][data-ending-style] {
-  transform: translateY(calc(100% - var(--bleed) + 2px));
+  transform: translateY(calc(100% - var(--bleed) + var(--lafke-spacing) * 0.5));
 }
 .lafke-drawer[data-swiping] {
   transition-duration: 0ms;

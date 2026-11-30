@@ -51,7 +51,7 @@
 }
 .lafke-drift__change {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: calc(var(--lafke-spacing) * 40) minmax(0, 1fr);
   gap: calc(var(--lafke-spacing) * 4);
   padding: calc(var(--lafke-spacing) * 1.5) calc(var(--lafke-spacing) * 4);
 }

@@ -33,7 +33,7 @@
    above it glide down instead of jumping when it is removed. */
 .lafke-toast[data-starting-style] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(calc(var(--lafke-spacing) * 4));
 }
 .lafke-toast[data-ending-style] {
   height: 0;
@@ -42,7 +42,7 @@
   padding-bottom: 0;
   border-width: 0;
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(calc(var(--lafke-spacing) * 2));
 }
 @media (prefers-reduced-motion: reduce) {
   .lafke-toast {

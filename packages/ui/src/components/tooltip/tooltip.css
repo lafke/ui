@@ -34,19 +34,19 @@
 }
 .lafke-tooltip[data-side="top"][data-starting-style],
 .lafke-tooltip[data-side="top"][data-ending-style] {
-  translate: 0 4px;
+  translate: 0 var(--lafke-spacing);
 }
 .lafke-tooltip[data-side="bottom"][data-starting-style],
 .lafke-tooltip[data-side="bottom"][data-ending-style] {
-  translate: 0 -4px;
+  translate: 0 calc(var(--lafke-spacing) * -1);
 }
 .lafke-tooltip[data-side="left"][data-starting-style],
 .lafke-tooltip[data-side="left"][data-ending-style] {
-  translate: 4px 0;
+  translate: var(--lafke-spacing) 0;
 }
 .lafke-tooltip[data-side="right"][data-starting-style],
 .lafke-tooltip[data-side="right"][data-ending-style] {
-  translate: -4px 0;
+  translate: calc(var(--lafke-spacing) * -1) 0;
 }
 /* Moving between tooltips skips the entrance, so the pair does not flicker. */
 .lafke-tooltip[data-instant] {

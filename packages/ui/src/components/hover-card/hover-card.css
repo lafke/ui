@@ -15,19 +15,19 @@
 }
 .lafke-hover-card[data-side="top"][data-starting-style],
 .lafke-hover-card[data-side="top"][data-ending-style] {
-  translate: 0 6px;
+  translate: 0 calc(var(--lafke-spacing) * 1.5);
 }
 .lafke-hover-card[data-side="bottom"][data-starting-style],
 .lafke-hover-card[data-side="bottom"][data-ending-style] {
-  translate: 0 -6px;
+  translate: 0 calc(var(--lafke-spacing) * -1.5);
 }
 .lafke-hover-card[data-side="left"][data-starting-style],
 .lafke-hover-card[data-side="left"][data-ending-style] {
-  translate: 6px 0;
+  translate: calc(var(--lafke-spacing) * 1.5) 0;
 }
 .lafke-hover-card[data-side="right"][data-starting-style],
 .lafke-hover-card[data-side="right"][data-ending-style] {
-  translate: -6px 0;
+  translate: calc(var(--lafke-spacing) * -1.5) 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .lafke-hover-card {
