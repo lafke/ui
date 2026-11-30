@@ -1,0 +1,56 @@
+.lafke-button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--lafke-spacing) * 2);
+}
+.lafke-button-group[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Attached: the buttons touch and overlap by one border width. */
+.lafke-button-group[data-attached] {
+  gap: 0;
+}
+.lafke-button-group[data-attached] > * {
+  position: relative;
+  border-radius: 0;
+}
+.lafke-button-group[data-attached][data-orientation="horizontal"] > * + * {
+  margin-left: -1px;
+}
+.lafke-button-group[data-attached][data-orientation="vertical"] > * + * {
+  margin-top: -1px;
+}
+.lafke-button-group[data-attached][data-orientation="horizontal"] > :first-child {
+  border-top-left-radius: var(--lafke-radius-md);
+  border-bottom-left-radius: var(--lafke-radius-md);
+}
+.lafke-button-group[data-attached][data-orientation="horizontal"] > :last-child {
+  border-top-right-radius: var(--lafke-radius-md);
+  border-bottom-right-radius: var(--lafke-radius-md);
+}
+.lafke-button-group[data-attached][data-orientation="vertical"] > :first-child {
+  border-top-left-radius: var(--lafke-radius-md);
+  border-top-right-radius: var(--lafke-radius-md);
+}
+.lafke-button-group[data-attached][data-orientation="vertical"] > :last-child {
+  border-bottom-left-radius: var(--lafke-radius-md);
+  border-bottom-right-radius: var(--lafke-radius-md);
+}
+
+/* Filled buttons have no visible border, so draw a divider between neighbours. */
+.lafke-button-group[data-attached][data-orientation="horizontal"]
+  > :is([data-tone="primary"], [data-tone="danger"]):not(:first-child):not(:disabled) {
+  border-left-color: rgb(255 255 255 / 0.4);
+}
+.lafke-button-group[data-attached][data-orientation="vertical"]
+  > :is([data-tone="primary"], [data-tone="danger"]):not(:first-child):not(:disabled) {
+  border-top-color: rgb(255 255 255 / 0.4);
+}
+
+/* The focused or hovered button goes on top, so its ring and borders are not cut by a neighbour. */
+.lafke-button-group[data-attached] > :hover,
+.lafke-button-group[data-attached] > :focus-visible {
+  z-index: 1;
+}
