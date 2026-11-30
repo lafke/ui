@@ -6,8 +6,8 @@
   background: var(--lafke-brand-950);
   color: #fff;
   font-family: var(--lafke-font-mono);
-  font-size: 14px;
-  line-height: 24px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-code__header {
   display: flex;
@@ -15,7 +15,7 @@
   justify-content: space-between;
   margin: 0 24px 20px;
   color: var(--lafke-brand-200);
-  font: 400 12px/18px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
 }
 /* Only the code scrolls sideways, so the language and the copy button stay put. */
 .lafke-code__pre {
@@ -37,7 +37,7 @@
   border: 0;
   background: none;
   color: #fff;
-  font: 400 12px/18px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
   cursor: pointer;
   transition: color 150ms;
 }
@@ -107,8 +107,8 @@
   flex: 1;
   min-width: 0;
   padding: 0;
-  font-size: 16px;
-  line-height: 28px;
+  font-size: var(--lafke-text-base);
+  line-height: var(--lafke-text-base--line-height);
 }
 .lafke-code[data-inline] .lafke-code__copy--icon {
   width: 24px;

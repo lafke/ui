@@ -20,17 +20,17 @@
 .lafke-avatar-wrap[data-size="small"] .lafke-avatar {
   width: 20px;
   height: 20px;
-  font-size: 9px;
+  font-size: var(--lafke-text-xs);
 }
 .lafke-avatar-wrap[data-size="medium"] .lafke-avatar {
   width: 28px;
   height: 28px;
-  font-size: 11px;
+  font-size: var(--lafke-text-xs);
 }
 .lafke-avatar-wrap[data-size="large"] .lafke-avatar {
   width: 40px;
   height: 40px;
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
 }
 .lafke-avatar__image {
   width: 100%;
@@ -83,15 +83,15 @@
   border-radius: 50%;
   background: var(--lafke-brand-950);
   color: #fff;
-  font: 500 12px/16px var(--lafke-font-sans);
+  font: 500 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
 }
 .lafke-avatar-group__more[data-size="small"] {
   width: 20px;
   height: 20px;
-  font-size: 9px;
+  font-size: var(--lafke-text-xs);
 }
 .lafke-avatar-group__more[data-size="medium"] {
   width: 28px;
   height: 28px;
-  font-size: 11px;
+  font-size: var(--lafke-text-xs);
 }

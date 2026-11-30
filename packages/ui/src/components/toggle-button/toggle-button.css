@@ -10,7 +10,7 @@
   border-radius: var(--lafke-radius-md);
   background: var(--lafke-surface);
   color: var(--lafke-primary);
-  font: 500 14px/20px var(--lafke-font-sans);
+  font: 500 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   cursor: pointer;
 }
 .lafke-toggle-button:hover {

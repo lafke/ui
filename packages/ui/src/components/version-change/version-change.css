@@ -1,6 +1,6 @@
 .lafke-version {
   display: inline-flex;
-  font: 500 13px/20px var(--lafke-font-sans);
+  font: 500 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   white-space: nowrap;
 }
 .lafke-version__visual {
@@ -13,8 +13,8 @@
 }
 .lafke-version[data-variant="fix"] {
   color: var(--lafke-primary);
-  font-size: 14px;
-  line-height: 21px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-version[data-variant="fix"] .lafke-version__visual {
   gap: 6px;

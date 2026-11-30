@@ -36,20 +36,20 @@
 }
 .lafke-finding-row__title {
   overflow: hidden;
-  font-size: 15px;
+  font-size: var(--lafke-text-base);
   font-weight: 500;
-  line-height: 22px;
+  line-height: var(--lafke-text-base--line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .lafke-finding-row__meta {
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-finding-row__summary {
-  font-size: 14px;
-  line-height: 21px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-finding-row__severity {
   display: flex;
@@ -99,22 +99,22 @@
 }
 .lafke-finding__title {
   margin: 0;
-  font-size: 24px;
+  font-size: var(--lafke-text-2xl);
   font-weight: 500;
-  line-height: 36px;
+  line-height: var(--lafke-text-2xl--line-height);
 }
 .lafke-finding__reference {
   margin: 0;
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-finding__location {
   margin: 0;
   color: var(--lafke-text-muted);
-  font-size: 13px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 20px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-finding__section {
   display: flex;
@@ -124,18 +124,18 @@
 }
 .lafke-finding__section-title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 21px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-finding__link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   color: var(--lafke-primary);
-  font-size: 13px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 20px;
+  line-height: var(--lafke-text-sm--line-height);
   text-decoration: none;
 }
 .lafke-finding__link:hover {
@@ -152,6 +152,6 @@
   padding: 16px;
 }
 .lafke-finding__command.lafke-code[data-inline] .lafke-code__pre {
-  font-size: 14px;
-  line-height: 21px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }

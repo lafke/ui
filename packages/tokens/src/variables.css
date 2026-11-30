@@ -44,7 +44,29 @@
   --lafke-danger-subtle: #fff0f2;
 
   /* Radius */
+  --lafke-radius-xs: 2px;
   --lafke-radius-sm: 4px;
   --lafke-radius-md: 6px;
   --lafke-radius-lg: 8px;
+
+  /* Type scale: the Tailwind sizes and their paired line heights */
+  --lafke-text-xs: 12px;
+  --lafke-text-xs--line-height: 16px;
+  --lafke-text-sm: 14px;
+  --lafke-text-sm--line-height: 20px;
+  --lafke-text-base: 16px;
+  --lafke-text-base--line-height: 24px;
+  --lafke-text-lg: 18px;
+  --lafke-text-lg--line-height: 28px;
+  --lafke-text-xl: 20px;
+  --lafke-text-xl--line-height: 28px;
+  --lafke-text-2xl: 24px;
+  --lafke-text-2xl--line-height: 32px;
+  --lafke-text-3xl: 30px;
+  --lafke-text-3xl--line-height: 36px;
+
+  /* Shadows */
+  --lafke-shadow-md: 0 4px 16px rgb(14 34 72 / 0.08);
+  --lafke-shadow-lg: 0 8px 24px rgb(14 34 72 / 0.12);
+  --lafke-shadow-xl: 0 8px 32px rgb(14 34 72 / 0.16);
 }

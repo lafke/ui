@@ -6,7 +6,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 400 14px/20px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
 }
 .lafke-breadcrumb li {
   display: inline-flex;

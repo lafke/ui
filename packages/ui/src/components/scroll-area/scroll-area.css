@@ -25,7 +25,7 @@
 .lafke-scroll-area__scrollbar {
   display: flex;
   margin: 4px;
-  border-radius: 4px;
+  border-radius: var(--lafke-radius-sm);
   background: var(--lafke-brand-50);
   opacity: 0;
   transition: opacity 150ms;
@@ -42,7 +42,7 @@
 }
 .lafke-scroll-area__thumb {
   /* Its length comes from the library (--scroll-area-thumb-*), so only the thickness is set. */
-  border-radius: 4px;
+  border-radius: var(--lafke-radius-sm);
   background: var(--lafke-border);
 }
 .lafke-scroll-area__scrollbar[data-orientation="vertical"] .lafke-scroll-area__thumb {

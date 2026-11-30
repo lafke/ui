@@ -19,7 +19,7 @@
 }
 .lafke-card[data-variant="interactive"]:hover {
   border-color: var(--lafke-primary);
-  box-shadow: 0 4px 16px rgb(14 34 72 / 0.08);
+  box-shadow: var(--lafke-shadow-md);
 }
 .lafke-card[data-variant="interactive"]:focus-visible {
   outline: 2px solid var(--lafke-focus-ring);
@@ -27,14 +27,14 @@
 }
 .lafke-card__title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 20px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-card__description {
   margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-card__footer {
   display: flex;
@@ -43,5 +43,5 @@
   margin-top: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--lafke-border);
-  font-size: 13px;
+  font-size: var(--lafke-text-sm);
 }

@@ -6,22 +6,22 @@
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
-  box-shadow: 0 8px 24px rgb(14 34 72 / 0.12);
+  box-shadow: var(--lafke-shadow-lg);
   color: var(--lafke-text);
   font-family: var(--lafke-font-sans);
   outline: 0;
 }
 .lafke-popover__title {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 20px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-popover__description {
   margin: 4px 0 0;
   color: var(--lafke-text-muted);
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-popover__title + *,
 .lafke-popover__description + * {

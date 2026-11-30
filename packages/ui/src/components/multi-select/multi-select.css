@@ -12,8 +12,8 @@
   border-radius: var(--lafke-radius-sm);
   background: var(--lafke-brand-50);
   color: var(--lafke-primary);
-  font-size: 12px;
-  line-height: 20px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-multi__remove {
   display: inline-flex;

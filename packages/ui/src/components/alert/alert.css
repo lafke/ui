@@ -36,15 +36,15 @@
 .lafke-alert__title {
   margin: 0;
   color: var(--alert-color);
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 20px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-alert__text {
   margin-top: 8px;
   color: var(--lafke-text);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 
 .lafke-alert__close {

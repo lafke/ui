@@ -32,13 +32,13 @@
 }
 .lafke-banner__title {
   margin: 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-banner__action {
   margin-top: 4px;
-  font-size: 12px;
-  line-height: 20px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-banner__action a,
 .lafke-banner__action button {

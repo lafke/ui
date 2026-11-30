@@ -28,7 +28,28 @@
   --color-danger-hover: #8a1828;
   --color-danger-subtle: #fff0f2;
 
+  --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+
+  /* Type scale: the Tailwind sizes and their paired line heights */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+
+  --shadow-md: 0 4px 16px rgb(14 34 72 / 0.08);
+  --shadow-lg: 0 8px 24px rgb(14 34 72 / 0.12);
+  --shadow-xl: 0 8px 32px rgb(14 34 72 / 0.16);
 }

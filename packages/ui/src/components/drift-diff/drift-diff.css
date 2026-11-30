@@ -10,8 +10,8 @@
   margin: 0;
   padding: 32px 16px;
   color: var(--lafke-text-muted);
-  font-size: 14px;
-  line-height: 21px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
   text-align: center;
 }
 .lafke-drift__list {
@@ -30,20 +30,20 @@
   background: var(--lafke-brand-50);
 }
 .lafke-drift__name {
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 21px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-drift__ecosystem {
   flex: 1;
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 18px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-drift__badge {
   height: 22px;
   padding: 0 10px;
-  line-height: 18px;
+  line-height: 20px;
 }
 .lafke-drift__changes {
   margin: 0;
@@ -57,8 +57,8 @@
 }
 .lafke-drift__change dt {
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 24px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-drift__change dd {
   display: flex;
@@ -72,7 +72,7 @@
   gap: 10px;
   padding: 0 8px;
   border-radius: var(--lafke-radius-sm);
-  font: 400 13px/24px var(--lafke-font-mono);
+  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-mono);
   text-decoration: none;
   overflow-wrap: anywhere;
 }

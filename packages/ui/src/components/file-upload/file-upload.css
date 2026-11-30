@@ -30,15 +30,15 @@
 }
 .lafke-upload__title {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 20px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-upload__hint {
   margin: 0 0 8px;
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 20px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-upload[data-disabled] .lafke-upload__hint {
   color: var(--lafke-text-disabled);
@@ -49,6 +49,6 @@
 .lafke-upload__error {
   margin: 0;
   color: var(--lafke-danger);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }

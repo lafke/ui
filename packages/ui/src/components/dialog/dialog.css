@@ -21,15 +21,15 @@
 
 .lafke-dialog__title {
   margin: 0 32px 0 0;
-  font-size: 20px;
+  font-size: var(--lafke-text-xl);
   font-weight: 500;
-  line-height: 28px;
+  line-height: var(--lafke-text-xl--line-height);
 }
 
 .lafke-dialog__description {
   margin: 16px 0 0;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 
 .lafke-dialog__close {

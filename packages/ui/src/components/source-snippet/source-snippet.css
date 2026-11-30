@@ -7,7 +7,7 @@
   background: var(--lafke-brand-950);
   color: #fff;
   font-family: var(--lafke-font-mono);
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   line-height: 1.5;
 }
 .lafke-snippet pre {
@@ -35,7 +35,7 @@
   display: block;
 }
 .lafke-snippet[data-numbered] .lafke-snippet__line {
-  padding: 3px 20px;
+  padding: 4px 20px;
 }
 .lafke-snippet__number {
   flex: none;

@@ -9,8 +9,8 @@
 .lafke-stat__label {
   margin: 0;
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-stat__row {
   display: flex;
@@ -21,17 +21,17 @@
 }
 .lafke-stat__value {
   margin: 0;
-  font-size: 32px;
+  font-size: var(--lafke-text-3xl);
   font-weight: 500;
-  line-height: 40px;
+  line-height: var(--lafke-text-3xl--line-height);
 }
 .lafke-stat__change {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   margin: 0;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-stat[data-trend="up"] .lafke-stat__change {
   color: var(--lafke-success);
@@ -49,6 +49,6 @@
 .lafke-stat__caption {
   margin: 12px 0 0;
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }

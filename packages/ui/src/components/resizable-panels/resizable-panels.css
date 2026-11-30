@@ -7,7 +7,7 @@
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
   color: var(--lafke-text);
-  font: 400 13px/20px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
 }
 .lafke-panels[data-orientation="vertical"] {
   flex-direction: column;
@@ -44,7 +44,7 @@
   cursor: row-resize;
 }
 .lafke-panels__handle span {
-  border-radius: 2px;
+  border-radius: var(--lafke-radius-xs);
   background: var(--lafke-text-disabled);
 }
 .lafke-panels[data-orientation="horizontal"] .lafke-panels__handle span {

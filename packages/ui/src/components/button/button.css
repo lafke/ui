@@ -7,7 +7,7 @@
   padding: 0 16px;
   border: 1px solid transparent;
   border-radius: var(--lafke-radius-md);
-  font: 500 14px/20px var(--lafke-font-sans);
+  font: 500 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -19,7 +19,7 @@
 .lafke-button[data-size="small"] {
   height: 32px;
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--lafke-text-xs);
 }
 .lafke-button[data-size="medium"] {
   height: 44px;

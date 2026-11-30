@@ -15,7 +15,7 @@
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
-  box-shadow: 0 8px 24px rgb(14 34 72 / 0.12);
+  box-shadow: var(--lafke-shadow-lg);
   font-family: var(--lafke-font-sans);
 }
 .lafke-select__item {
@@ -25,8 +25,8 @@
   padding: 8px 12px 8px 8px;
   border-radius: var(--lafke-radius-md);
   color: var(--lafke-text);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
   cursor: pointer;
   outline: 0;
 }

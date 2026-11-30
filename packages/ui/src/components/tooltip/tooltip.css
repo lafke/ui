@@ -14,7 +14,7 @@
   border-radius: var(--lafke-radius-md);
   background-color: var(--tip-bg);
   color: #fff;
-  font: 400 13px/20px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   transform-origin: var(--transform-origin);
   transition:
     scale 150ms ease-out,

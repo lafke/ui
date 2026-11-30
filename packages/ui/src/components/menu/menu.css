@@ -5,7 +5,7 @@
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
-  box-shadow: 0 8px 24px rgb(14 34 72 / 0.12);
+  box-shadow: var(--lafke-shadow-lg);
   font-family: var(--lafke-font-sans);
   outline: 0;
 }
@@ -13,8 +13,8 @@
 .lafke-menu__footer {
   padding: 4px 8px;
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-menu__item {
   display: flex;
@@ -25,8 +25,8 @@
   padding: 0 12px;
   border-radius: var(--lafke-radius-md);
   color: var(--lafke-text);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
   cursor: pointer;
   outline: 0;
 }
@@ -45,7 +45,7 @@
 }
 .lafke-menu__shortcut {
   color: var(--lafke-text-muted);
-  font-size: 12px;
+  font-size: var(--lafke-text-xs);
 }
 .lafke-menu__check {
   display: inline-flex;

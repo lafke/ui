@@ -39,7 +39,7 @@
   border-radius: 50%;
   background: var(--lafke-primary);
   color: #fff;
-  font-size: 11px;
+  font-size: var(--lafke-text-xs);
   font-weight: 600;
 }
 .lafke-timeline__item[data-status="current"] .lafke-timeline__marker,
@@ -55,13 +55,13 @@
 }
 .lafke-timeline__title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 20px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-timeline__time {
   margin: 4px 0 0;
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }

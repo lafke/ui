@@ -7,7 +7,7 @@
   height: 26px;
   padding: 0 12px;
   border-radius: var(--lafke-radius-sm);
-  font: 500 12px/20px var(--lafke-font-sans);
+  font: 500 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
   white-space: nowrap;
 }
 

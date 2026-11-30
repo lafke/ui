@@ -8,8 +8,8 @@
 .lafke-field__message {
   margin: 0;
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 20px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-field[data-invalid] .lafke-field__message {
   color: var(--lafke-danger);
@@ -31,7 +31,7 @@
   border-radius: var(--lafke-radius-md);
   background: var(--lafke-surface);
   color: var(--lafke-text);
-  font: 400 14px/20px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   text-align: left;
   /* Drop the browser's own look so only the rules here draw the box. */
   appearance: none;

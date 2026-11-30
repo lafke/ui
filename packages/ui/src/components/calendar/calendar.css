@@ -16,9 +16,9 @@
   margin-bottom: 12px;
 }
 .lafke-calendar__title {
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 20px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-calendar__nav {
   display: flex;
@@ -49,8 +49,8 @@
 .lafke-calendar__weekday {
   padding: 6px 0;
   color: var(--lafke-text-muted);
-  font-size: 11px;
-  line-height: 16px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
   text-align: center;
 }
 .lafke-calendar__day {
@@ -59,7 +59,7 @@
   border: 0;
   background: transparent;
   color: var(--lafke-text);
-  font: 400 13px/20px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   cursor: pointer;
 }
 .lafke-calendar__day:hover {
@@ -94,5 +94,5 @@
 .lafke-calendar__footer button {
   padding: 2px 4px;
   color: var(--lafke-primary);
-  font-size: 12px;
+  font-size: var(--lafke-text-xs);
 }

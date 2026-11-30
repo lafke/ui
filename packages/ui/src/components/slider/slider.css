@@ -10,13 +10,13 @@
 }
 .lafke-slider__label {
   color: var(--lafke-text);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-slider__value {
   color: var(--lafke-text-muted);
-  font-size: 12px;
-  line-height: 20px;
+  font-size: var(--lafke-text-xs);
+  line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-slider__control {
   display: flex;
@@ -28,11 +28,11 @@
   position: relative;
   width: 100%;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--lafke-radius-xs);
   background: var(--lafke-surface-muted);
 }
 .lafke-slider__indicator {
-  border-radius: 2px;
+  border-radius: var(--lafke-radius-xs);
   background: var(--lafke-primary);
 }
 .lafke-slider__thumb {

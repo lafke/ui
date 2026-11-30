@@ -1,8 +1,8 @@
 .lafke-accordion {
-  --accordion-title-size: 14px;
-  --accordion-title-line: 20px;
-  --accordion-body-size: 14px;
-  --accordion-body-line: 20px;
+  --accordion-title-size: var(--lafke-text-sm);
+  --accordion-title-line: var(--lafke-text-sm--line-height);
+  --accordion-body-size: var(--lafke-text-sm);
+  --accordion-body-line: var(--lafke-text-sm--line-height);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -82,21 +82,21 @@
 }
 
 .lafke-accordion[data-size="medium"] {
-  --accordion-title-size: 16px;
-  --accordion-title-line: 24px;
-  --accordion-body-size: 14px;
-  --accordion-body-line: 22px;
+  --accordion-title-size: var(--lafke-text-base);
+  --accordion-title-line: var(--lafke-text-base--line-height);
+  --accordion-body-size: var(--lafke-text-sm);
+  --accordion-body-line: var(--lafke-text-sm--line-height);
 }
 .lafke-accordion[data-size="large"] {
-  --accordion-title-size: 18px;
-  --accordion-title-line: 27px;
-  --accordion-body-size: 16px;
-  --accordion-body-line: 27px;
+  --accordion-title-size: var(--lafke-text-lg);
+  --accordion-title-line: var(--lafke-text-lg--line-height);
+  --accordion-body-size: var(--lafke-text-base);
+  --accordion-body-line: var(--lafke-text-base--line-height);
 }
 @media (min-width: 64rem) {
   .lafke-accordion[data-size="large"] {
-    --accordion-title-size: 20px;
-    --accordion-title-line: 28px;
+    --accordion-title-size: var(--lafke-text-xl);
+    --accordion-title-line: var(--lafke-text-xl--line-height);
   }
 }
 

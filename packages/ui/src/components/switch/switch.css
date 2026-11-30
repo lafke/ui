@@ -6,7 +6,7 @@
   vertical-align: middle;
   gap: 10px;
   color: var(--lafke-text);
-  font: 400 14px/20px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   cursor: pointer;
 }
 .lafke-switch[data-disabled] {

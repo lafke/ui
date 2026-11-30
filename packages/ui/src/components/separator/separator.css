@@ -18,7 +18,7 @@
   align-items: center;
   gap: 12px;
   color: var(--lafke-text-muted);
-  font: 400 12px/16px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
 }
 .lafke-separator-label .lafke-separator {
   flex: 1;

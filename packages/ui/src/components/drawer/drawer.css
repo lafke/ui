@@ -47,7 +47,7 @@
   font-family: var(--lafke-font-sans);
   pointer-events: auto;
   outline: 0;
-  box-shadow: 0 8px 32px rgb(14 34 72 / 0.16);
+  box-shadow: var(--lafke-shadow-xl);
   transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
   transition: transform 450ms cubic-bezier(0.32, 0.72, 0, 1);
   will-change: transform;
@@ -123,7 +123,7 @@
 .lafke-drawer__handle {
   width: 40px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--lafke-radius-xs);
   background: var(--lafke-border);
   transition: background-color 150ms;
 }
@@ -140,17 +140,17 @@
 }
 .lafke-drawer__title {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--lafke-text-xl);
   font-weight: 500;
-  line-height: 28px;
+  line-height: var(--lafke-text-xl--line-height);
 }
 .lafke-drawer__description {
   margin: 8px 0 0;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--lafke-border);
   color: var(--lafke-text-muted);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-drawer__body {
   flex: 1;

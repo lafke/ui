@@ -13,9 +13,9 @@
 }
 .lafke-scan__title {
   margin: 0;
-  font-size: 28px;
+  font-size: var(--lafke-text-3xl);
   font-weight: 500;
-  line-height: 42px;
+  line-height: var(--lafke-text-3xl--line-height);
 }
 .lafke-scan__bar {
   display: flex;
@@ -29,14 +29,14 @@
 }
 .lafke-scan__detail {
   color: var(--lafke-text-muted);
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-scan__percent {
   color: var(--lafke-primary);
-  font-size: 16px;
+  font-size: var(--lafke-text-base);
   font-weight: 500;
-  line-height: 24px;
+  line-height: var(--lafke-text-base--line-height);
 }
 .lafke-scan__steps {
   display: flex;
@@ -53,9 +53,9 @@
   padding: 10px 12px;
   border-radius: var(--lafke-radius-md);
   color: var(--lafke-text);
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   font-weight: 500;
-  line-height: 21px;
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-scan__icon {
   flex: none;

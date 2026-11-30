@@ -12,7 +12,7 @@
   border: 0;
   background: transparent;
   color: var(--lafke-text);
-  font: 400 14px/20px var(--lafke-font-sans);
+  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   cursor: pointer;
 }
 .lafke-tabs__tab:hover:not([data-disabled]) {
@@ -45,8 +45,8 @@
 .lafke-tabs__panel {
   padding-top: 16px;
   color: var(--lafke-text);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-tabs__panel:focus-visible {
   outline: 2px solid var(--lafke-focus-ring);

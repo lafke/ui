@@ -22,7 +22,7 @@
   padding: 0 16px;
   background: var(--lafke-brand-50);
   color: var(--lafke-text);
-  font-size: 12px;
+  font-size: var(--lafke-text-xs);
   font-weight: 500;
   text-align: left;
 }
@@ -30,7 +30,7 @@
   height: 52px;
   padding: 0 16px;
   border-top: 1px solid var(--lafke-border);
-  font-size: 13px;
+  font-size: var(--lafke-text-sm);
 }
 .lafke-table tbody tr[data-selected] {
   background: var(--lafke-brand-50);
@@ -67,6 +67,6 @@
   padding: 48px 16px;
   border-top: 1px solid var(--lafke-border);
   color: var(--lafke-text-muted);
-  font-size: 14px;
+  font-size: var(--lafke-text-sm);
   text-align: center;
 }
