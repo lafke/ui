@@ -14,8 +14,11 @@ export interface ProgressProps extends Omit<
   status?: ReactNode;
   showValue?: boolean;
   error?: boolean;
-  /** `large` is an 8px bar on a pale track, for a main task. The default is 4px. */
-  size?: "small" | "large";
+  /**
+   * The bar thickness: `small` is 4px (the default), `medium` 6px, and `large` 8px on a pale track,
+   * for a main task.
+   */
+  size?: "small" | "medium" | "large";
   className?: string;
 }
 

@@ -5,6 +5,7 @@
 }
 .lafke-progress__header {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   margin-bottom: calc(var(--lafke-spacing) * 3);
 }
@@ -57,6 +58,13 @@
   }
 }
 
+.lafke-progress[data-size="medium"] .lafke-progress__track {
+  height: calc(var(--lafke-spacing) * 1.5);
+  border-radius: var(--lafke-radius-sm);
+}
+.lafke-progress[data-size="medium"] .lafke-progress__indicator {
+  border-radius: var(--lafke-radius-sm);
+}
 .lafke-progress[data-size="large"] .lafke-progress__track {
   height: calc(var(--lafke-spacing) * 2);
   border-radius: var(--lafke-radius-sm);

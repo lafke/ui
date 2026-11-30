@@ -17,16 +17,6 @@
   font-weight: 500;
   line-height: var(--lafke-text-3xl--line-height);
 }
-.lafke-scan__bar {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--lafke-spacing) * 2);
-}
-.lafke-scan__header {
-  display: flex;
-  justify-content: space-between;
-  gap: calc(var(--lafke-spacing) * 2);
-}
 .lafke-scan__detail {
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-sm);

@@ -1,5 +1,5 @@
 import { Check, Circle, CircleAlert, RefreshCw } from "lucide-react";
-import type { HTMLAttributes, ReactNode } from "react";
+import { useId, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "../../utils/cx";
 import { Button } from "../button";
 import { Progress } from "../progress";
@@ -44,24 +44,25 @@ export function ScanProgress({
   ...props
 }: ScanProgressProps) {
   const known = typeof value === "number";
+  const titleId = useId();
   return (
     <section
       className={cx("lafke-scan", className)}
       aria-busy={known ? value < 100 : true}
       {...props}
     >
-      <h2 className="lafke-scan__title">{title}</h2>
-      <div className="lafke-scan__bar">
-        <div className="lafke-scan__header">
-          <span className="lafke-scan__detail">{detail}</span>
-          {known ? <span className="lafke-scan__percent">{Math.round(value)}%</span> : null}
-        </div>
-        <Progress
-          aria-label={typeof title === "string" ? title : "Progress"}
-          value={known ? value : null}
-          size="large"
-        />
-      </div>
+      <h2 id={titleId} className="lafke-scan__title">
+        {title}
+      </h2>
+      <Progress
+        aria-labelledby={titleId}
+        label={detail ? <span className="lafke-scan__detail">{detail}</span> : undefined}
+        status={
+          known ? <span className="lafke-scan__percent">{Math.round(value)}%</span> : undefined
+        }
+        value={known ? value : null}
+        size="large"
+      />
       <ol className="lafke-scan__steps">
         {steps.map((step, index) => {
           const status = step.status ?? "pending";
