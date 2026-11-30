@@ -10,7 +10,7 @@
   left: 50%;
   box-sizing: border-box;
   width: min(420px, calc(100vw - 32px));
-  padding: 24px;
+  padding: calc(var(--lafke-spacing) * 6);
   transform: translate(-50%, -50%);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
@@ -20,14 +20,14 @@
 }
 
 .lafke-dialog__title {
-  margin: 0 32px 0 0;
+  margin: 0 calc(var(--lafke-spacing) * 8) 0 0;
   font-size: var(--lafke-text-xl);
   font-weight: 500;
   line-height: var(--lafke-text-xl--line-height);
 }
 
 .lafke-dialog__description {
-  margin: 16px 0 0;
+  margin: calc(var(--lafke-spacing) * 4) 0 0;
   font-size: var(--lafke-text-sm);
   line-height: var(--lafke-text-sm--line-height);
 }
@@ -56,6 +56,6 @@
 .lafke-dialog__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 32px;
+  gap: calc(var(--lafke-spacing) * 3);
+  margin-top: calc(var(--lafke-spacing) * 8);
 }

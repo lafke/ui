@@ -2,7 +2,7 @@
   box-sizing: border-box;
   width: 336px;
   max-width: 100%;
-  padding: 16px;
+  padding: calc(var(--lafke-spacing) * 4);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: calc(var(--lafke-spacing) * 3);
 }
 .lafke-calendar__title {
   font-size: var(--lafke-text-sm);
@@ -22,7 +22,7 @@
 }
 .lafke-calendar__nav {
   display: flex;
-  gap: 4px;
+  gap: var(--lafke-spacing);
 }
 .lafke-calendar__nav button,
 .lafke-calendar__footer button {
@@ -44,10 +44,10 @@
 .lafke-calendar__grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  row-gap: 4px;
+  row-gap: var(--lafke-spacing);
 }
 .lafke-calendar__weekday {
-  padding: 6px 0;
+  padding: calc(var(--lafke-spacing) * 1.5) 0;
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-xs);
   line-height: var(--lafke-text-xs--line-height);
@@ -87,12 +87,12 @@
 .lafke-calendar__footer {
   display: flex;
   justify-content: space-between;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: calc(var(--lafke-spacing) * 3);
+  padding-top: calc(var(--lafke-spacing) * 3);
   border-top: 1px solid var(--lafke-border);
 }
 .lafke-calendar__footer button {
-  padding: 2px 4px;
+  padding: calc(var(--lafke-spacing) * 0.5) var(--lafke-spacing);
   color: var(--lafke-primary);
   font-size: var(--lafke-text-xs);
 }

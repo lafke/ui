@@ -1,7 +1,7 @@
 .lafke-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
   font-family: var(--lafke-font-sans);
 }
 
@@ -22,11 +22,11 @@
 .lafke-control {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
   box-sizing: border-box;
   width: 100%;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 calc(var(--lafke-spacing) * 3);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-md);
   background: var(--lafke-surface);

@@ -1,6 +1,6 @@
 .lafke-otp {
   display: flex;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
 }
 .lafke-otp__cell {
   box-sizing: border-box;

@@ -4,7 +4,7 @@
   /* The label's baseline would come from the box, and an empty box and a checked one differ,
      so the text moved when toggled. Aligning by the middle removes that dependence. */
   vertical-align: middle;
-  gap: 10px;
+  gap: calc(var(--lafke-spacing) * 2.5);
   color: var(--lafke-text);
   font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
   cursor: pointer;

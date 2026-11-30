@@ -1,6 +1,6 @@
 .lafke-pagination {
   display: inline-flex;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
 }
 .lafke-pagination__button {
   display: inline-flex;

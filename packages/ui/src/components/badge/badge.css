@@ -5,7 +5,7 @@
   text-align: center;
   box-sizing: border-box;
   height: 26px;
-  padding: 0 12px;
+  padding: 0 calc(var(--lafke-spacing) * 3);
   border-radius: var(--lafke-radius-sm);
   font: 500 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
   white-space: nowrap;

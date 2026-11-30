@@ -11,8 +11,8 @@
   box-sizing: border-box;
   overflow: hidden;
   height: var(--toast-height, auto);
-  margin-top: 12px;
-  padding: 16px;
+  margin-top: calc(var(--lafke-spacing) * 3);
+  padding: calc(var(--lafke-spacing) * 4);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
@@ -62,7 +62,7 @@
 .lafke-toast__content {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
 }
 .lafke-toast__icon {
   flex: none;
@@ -80,7 +80,7 @@
   line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-toast__description {
-  margin: 4px 0 0;
+  margin: var(--lafke-spacing) 0 0;
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-xs);
   line-height: var(--lafke-text-xs--line-height);
@@ -96,7 +96,7 @@
 }
 .lafke-toast__close {
   display: inline-flex;
-  padding: 4px;
+  padding: var(--lafke-spacing);
   border: 0;
   border-radius: var(--lafke-radius-sm);
   background: transparent;

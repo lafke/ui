@@ -16,7 +16,7 @@
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
 }
 .lafke-stepper__step:last-child {
   flex: none;

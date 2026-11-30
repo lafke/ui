@@ -9,7 +9,7 @@
   position: relative;
   box-sizing: border-box;
   max-width: 280px;
-  padding: 6px 12px;
+  padding: calc(var(--lafke-spacing) * 1.5) calc(var(--lafke-spacing) * 3);
   border: 1px solid var(--tip-border);
   border-radius: var(--lafke-radius-md);
   background-color: var(--tip-bg);

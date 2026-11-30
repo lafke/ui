@@ -95,25 +95,25 @@
   border-radius: var(--lafke-radius-lg) var(--lafke-radius-lg) 0 0;
 }
 .lafke-drawer[data-side="right"] .lafke-drawer__content {
-  padding-right: calc(24px + var(--bleed));
+  padding-right: calc(var(--lafke-spacing) * 6 + var(--bleed));
 }
 .lafke-drawer[data-side="left"] .lafke-drawer__content {
-  padding-left: calc(24px + var(--bleed));
+  padding-left: calc(var(--lafke-spacing) * 6 + var(--bleed));
 }
 .lafke-drawer[data-side="bottom"] .lafke-drawer__content {
-  padding-bottom: calc(24px + var(--bleed));
+  padding-bottom: calc(var(--lafke-spacing) * 6 + var(--bleed));
 }
 .lafke-drawer__content {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 24px;
+  padding: calc(var(--lafke-spacing) * 6);
 }
 .lafke-drawer__grab {
   display: flex;
   flex: none;
   justify-content: center;
-  padding: 12px 0 8px;
+  padding: calc(var(--lafke-spacing) * 3) 0 calc(var(--lafke-spacing) * 2);
   cursor: grab;
   touch-action: none;
 }
@@ -131,7 +131,7 @@
   background: var(--lafke-text-disabled);
 }
 .lafke-drawer[data-side="bottom"] .lafke-drawer__content {
-  padding-top: 8px;
+  padding-top: calc(var(--lafke-spacing) * 2);
 }
 .lafke-drawer__header {
   display: flex;
@@ -145,8 +145,8 @@
   line-height: var(--lafke-text-xl--line-height);
 }
 .lafke-drawer__description {
-  margin: 8px 0 0;
-  padding-bottom: 16px;
+  margin: calc(var(--lafke-spacing) * 2) 0 0;
+  padding-bottom: calc(var(--lafke-spacing) * 4);
   border-bottom: 1px solid var(--lafke-border);
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-sm);
@@ -154,11 +154,11 @@
 }
 .lafke-drawer__body {
   flex: 1;
-  padding-top: 16px;
+  padding-top: calc(var(--lafke-spacing) * 4);
 }
 .lafke-drawer__close {
   display: inline-flex;
-  padding: 4px;
+  padding: var(--lafke-spacing);
   border: 0;
   border-radius: var(--lafke-radius-sm);
   background: transparent;
@@ -171,6 +171,6 @@
 .lafke-drawer__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  padding-top: 24px;
+  gap: calc(var(--lafke-spacing) * 3);
+  padding-top: calc(var(--lafke-spacing) * 6);
 }

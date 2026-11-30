@@ -1,9 +1,9 @@
 .lafke-segmented {
   position: relative;
   display: inline-flex;
-  gap: 4px;
+  gap: var(--lafke-spacing);
   box-sizing: border-box;
-  padding: 4px;
+  padding: var(--lafke-spacing);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-brand-50);
   font-family: var(--lafke-font-sans);
@@ -30,7 +30,7 @@
   z-index: 1;
   transition: color 200ms;
   height: 32px;
-  padding: 0 16px;
+  padding: 0 calc(var(--lafke-spacing) * 4);
   border: 1px solid transparent;
   border-radius: var(--lafke-radius-md);
   background: transparent;

@@ -2,9 +2,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: calc(var(--lafke-spacing) * 4);
   box-sizing: border-box;
-  padding: 8px 12px;
+  padding: calc(var(--lafke-spacing) * 2) calc(var(--lafke-spacing) * 3);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
@@ -20,11 +20,11 @@
 }
 .lafke-toolbar__actions {
   display: flex;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
 }
 .lafke-toolbar__button {
   height: 32px;
-  padding: 0 14px;
+  padding: 0 calc(var(--lafke-spacing) * 3.5);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-md);
   background: var(--lafke-surface);

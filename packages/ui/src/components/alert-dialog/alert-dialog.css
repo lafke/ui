@@ -13,5 +13,5 @@
   color: var(--lafke-danger);
 }
 .lafke-alert-dialog__title {
-  margin: 16px 0 0;
+  margin: calc(var(--lafke-spacing) * 4) 0 0;
 }

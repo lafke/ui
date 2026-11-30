@@ -9,7 +9,7 @@
   line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-form-label__hint {
-  margin: 8px 0 0;
+  margin: calc(var(--lafke-spacing) * 2) 0 0;
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-xs);
   line-height: var(--lafke-text-xs--line-height);

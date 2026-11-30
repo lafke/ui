@@ -1,6 +1,6 @@
 .lafke-rating {
   display: inline-flex;
-  gap: 4px;
+  gap: var(--lafke-spacing);
   color: var(--lafke-primary);
 }
 .lafke-rating:focus-visible {

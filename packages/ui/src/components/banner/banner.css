@@ -1,9 +1,9 @@
 .lafke-banner {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
   box-sizing: border-box;
-  padding: 14px 16px;
+  padding: calc(var(--lafke-spacing) * 3.5) calc(var(--lafke-spacing) * 4);
   border-radius: var(--lafke-radius-lg);
   font-family: var(--lafke-font-sans);
   --banner-color: var(--lafke-info);
@@ -36,7 +36,7 @@
   line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-banner__action {
-  margin-top: 4px;
+  margin-top: var(--lafke-spacing);
   font-size: var(--lafke-text-xs);
   line-height: var(--lafke-text-xs--line-height);
 }
@@ -52,7 +52,7 @@
 }
 .lafke-banner__close {
   display: inline-flex;
-  padding: 4px;
+  padding: var(--lafke-spacing);
   border: 0;
   border-radius: var(--lafke-radius-sm);
   background: transparent;

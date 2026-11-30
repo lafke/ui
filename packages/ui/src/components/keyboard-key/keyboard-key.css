@@ -5,7 +5,7 @@
   box-sizing: border-box;
   min-width: 28px;
   height: 28px;
-  padding: 0 8px;
+  padding: 0 calc(var(--lafke-spacing) * 2);
   /* Always 1px wide, transparent when the border is off, so the key keeps its size. */
   border: 1px solid transparent;
   border-radius: var(--lafke-radius-sm);
@@ -20,14 +20,14 @@
 .lafke-kbd[data-size="small"] {
   min-width: 20px;
   height: 20px;
-  padding: 0 6px;
+  padding: 0 calc(var(--lafke-spacing) * 1.5);
   font-size: var(--lafke-text-xs);
   line-height: var(--lafke-text-xs--line-height);
 }
 .lafke-kbd[data-size="large"] {
   min-width: 36px;
   height: 36px;
-  padding: 0 10px;
+  padding: 0 calc(var(--lafke-spacing) * 2.5);
   border-radius: var(--lafke-radius-md);
   font-size: var(--lafke-text-sm);
   line-height: var(--lafke-text-sm--line-height);

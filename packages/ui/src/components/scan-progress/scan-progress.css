@@ -2,9 +2,9 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 24px;
+  gap: calc(var(--lafke-spacing) * 6);
   box-sizing: border-box;
-  padding: 36px 40px;
+  padding: calc(var(--lafke-spacing) * 9) calc(var(--lafke-spacing) * 10);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
@@ -20,12 +20,12 @@
 .lafke-scan__bar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
 }
 .lafke-scan__header {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
 }
 .lafke-scan__detail {
   color: var(--lafke-text-muted);
@@ -41,7 +41,7 @@
 .lafke-scan__steps {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -49,8 +49,8 @@
 .lafke-scan__step {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
+  gap: calc(var(--lafke-spacing) * 3);
+  padding: calc(var(--lafke-spacing) * 2.5) calc(var(--lafke-spacing) * 3);
   border-radius: var(--lafke-radius-md);
   color: var(--lafke-text);
   font-size: var(--lafke-text-sm);
@@ -97,6 +97,6 @@
 }
 @media (max-width: 520px) {
   .lafke-scan {
-    padding: 24px 20px;
+    padding: calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 5);
   }
 }

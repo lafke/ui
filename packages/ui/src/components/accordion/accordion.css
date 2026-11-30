@@ -5,7 +5,7 @@
   --accordion-body-line: var(--lafke-text-sm--line-height);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
   font-family: var(--lafke-font-sans);
 }
 .lafke-accordion__item {
@@ -23,11 +23,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
   box-sizing: border-box;
   width: 100%;
   min-height: 56px;
-  padding: 0 20px;
+  padding: 0 calc(var(--lafke-spacing) * 5);
   border: 0;
   border-radius: var(--lafke-radius-lg);
   background: transparent;
@@ -75,7 +75,7 @@
   height: 0;
 }
 .lafke-accordion__content {
-  padding: 0 20px 20px;
+  padding: 0 calc(var(--lafke-spacing) * 5) calc(var(--lafke-spacing) * 5);
   color: var(--lafke-text-muted);
   font-size: var(--accordion-body-size);
   line-height: var(--accordion-body-line);
@@ -102,7 +102,7 @@
 
 /* minimal: no cards, plus and minus. Text size comes from data-size. */
 .lafke-accordion[data-variant="minimal"] {
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
 }
 .lafke-accordion[data-variant="minimal"] .lafke-accordion__item {
   border-radius: 0;
@@ -110,8 +110,8 @@
 .lafke-accordion[data-variant="minimal"] .lafke-accordion__trigger {
   border-radius: 0;
   min-height: 0;
-  gap: 20px;
-  padding: 14px 0;
+  gap: calc(var(--lafke-spacing) * 5);
+  padding: calc(var(--lafke-spacing) * 3.5) 0;
 }
 .lafke-accordion[data-variant="minimal"] .lafke-accordion__trigger:hover:not([data-disabled]) {
   background: transparent;
@@ -121,7 +121,7 @@
   border-radius: var(--lafke-radius-sm);
 }
 .lafke-accordion[data-variant="minimal"] .lafke-accordion__content {
-  padding: 0 0 24px;
+  padding: 0 0 calc(var(--lafke-spacing) * 6);
   color: var(--lafke-brand-900);
 }
 .lafke-accordion__toggle {

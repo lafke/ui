@@ -1,5 +1,5 @@
 .lafke-combobox {
-  padding-right: 8px;
+  padding-right: calc(var(--lafke-spacing) * 2);
 }
 .lafke-combobox__trigger {
   display: inline-flex;
@@ -16,7 +16,7 @@
   cursor: pointer;
 }
 .lafke-combobox__empty {
-  padding: 12px;
+  padding: calc(var(--lafke-spacing) * 3);
   color: var(--lafke-text-muted);
   font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
 }

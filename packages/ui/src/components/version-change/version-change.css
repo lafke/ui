@@ -6,7 +6,7 @@
 .lafke-version__visual {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
 }
 .lafke-version[data-variant="change"] {
   color: var(--lafke-text);
@@ -17,7 +17,7 @@
   line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-version[data-variant="fix"] .lafke-version__visual {
-  gap: 6px;
+  gap: calc(var(--lafke-spacing) * 1.5);
 }
 .lafke-version svg {
   flex: none;

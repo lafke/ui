@@ -16,7 +16,7 @@
   /* Fill the row. Inside a flex parent it would shrink to the text and leave the lines no room. */
   width: 100%;
   align-items: center;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
   color: var(--lafke-text-muted);
   font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
 }

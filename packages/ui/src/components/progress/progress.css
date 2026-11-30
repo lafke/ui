@@ -6,7 +6,7 @@
 .lafke-progress__header {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: calc(var(--lafke-spacing) * 3);
 }
 .lafke-progress__label {
   color: var(--lafke-text);

@@ -1,14 +1,15 @@
 .lafke-multi {
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px 8px 6px 8px;
+  gap: calc(var(--lafke-spacing) * 1.5);
+  padding: calc(var(--lafke-spacing) * 1.5) calc(var(--lafke-spacing) * 2)
+    calc(var(--lafke-spacing) * 1.5) calc(var(--lafke-spacing) * 2);
 }
 .lafke-multi__chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
   height: 28px;
-  padding: 0 8px 0 10px;
+  padding: 0 calc(var(--lafke-spacing) * 2) 0 calc(var(--lafke-spacing) * 2.5);
   border-radius: var(--lafke-radius-sm);
   background: var(--lafke-brand-50);
   color: var(--lafke-primary);

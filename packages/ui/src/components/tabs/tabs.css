@@ -4,11 +4,11 @@
 .lafke-tabs__list {
   position: relative;
   display: flex;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
   border-bottom: 1px solid var(--lafke-border);
 }
 .lafke-tabs__tab {
-  padding: 12px 8px;
+  padding: calc(var(--lafke-spacing) * 3) calc(var(--lafke-spacing) * 2);
   border: 0;
   background: transparent;
   color: var(--lafke-text);
@@ -43,7 +43,7 @@
     width 150ms;
 }
 .lafke-tabs__panel {
-  padding-top: 16px;
+  padding-top: calc(var(--lafke-spacing) * 4);
   color: var(--lafke-text);
   font-size: var(--lafke-text-sm);
   line-height: var(--lafke-text-sm--line-height);

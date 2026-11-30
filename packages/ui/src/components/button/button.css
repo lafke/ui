@@ -4,7 +4,7 @@
   justify-content: center;
   box-sizing: border-box;
   min-width: 0;
-  padding: 0 16px;
+  padding: 0 calc(var(--lafke-spacing) * 4);
   border: 1px solid transparent;
   border-radius: var(--lafke-radius-md);
   font: 500 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
@@ -18,7 +18,7 @@
 
 .lafke-button[data-size="small"] {
   height: 32px;
-  padding: 0 12px;
+  padding: 0 calc(var(--lafke-spacing) * 3);
   font-size: var(--lafke-text-xs);
 }
 .lafke-button[data-size="medium"] {
@@ -26,7 +26,7 @@
 }
 .lafke-button[data-size="large"] {
   height: 52px;
-  padding: 0 24px;
+  padding: 0 calc(var(--lafke-spacing) * 6);
 }
 
 .lafke-button:focus-visible {

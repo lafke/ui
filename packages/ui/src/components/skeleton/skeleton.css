@@ -11,7 +11,7 @@
 .lafke-skeleton-group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
 }
 .lafke-skeleton-group--table {
   gap: 0;
@@ -19,8 +19,8 @@
 .lafke-skeleton-row {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
-  padding: 12px 0;
+  gap: calc(var(--lafke-spacing) * 6);
+  padding: calc(var(--lafke-spacing) * 3) 0;
   border-bottom: 1px solid var(--lafke-border);
 }
 .lafke-skeleton-row .lafke-skeleton:first-child {

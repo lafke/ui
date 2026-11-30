@@ -43,6 +43,9 @@
   --lafke-danger-hover: #8a1828;
   --lafke-danger-subtle: #fff0f2;
 
+  /* Spacing: gap, padding and margin are multiples of this, like Tailwind's spacing scale */
+  --lafke-spacing: 4px;
+
   /* Radius */
   --lafke-radius-xs: 2px;
   --lafke-radius-sm: 4px;

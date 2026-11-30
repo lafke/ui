@@ -1,7 +1,7 @@
 .lafke-code {
   box-sizing: border-box;
   overflow: hidden;
-  padding: 20px 0 0;
+  padding: calc(var(--lafke-spacing) * 5) 0 0;
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-brand-950);
   color: #fff;
@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 24px 20px;
+  margin: 0 calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 5);
   color: var(--lafke-brand-200);
   font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
 }
@@ -21,7 +21,7 @@
 .lafke-code__pre {
   margin: 0;
   overflow-x: auto;
-  padding: 0 24px 24px;
+  padding: 0 calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 6);
   font: inherit;
 }
 .lafke-code__pre:focus-visible {
@@ -32,7 +32,7 @@
 .lafke-code__copy {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
   padding: 0;
   border: 0;
   background: none;
@@ -96,8 +96,9 @@
 .lafke-code[data-inline] {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 16px 14px 20px;
+  gap: calc(var(--lafke-spacing) * 4);
+  padding: calc(var(--lafke-spacing) * 3.5) calc(var(--lafke-spacing) * 4)
+    calc(var(--lafke-spacing) * 3.5) calc(var(--lafke-spacing) * 5);
 }
 .lafke-code[data-inline] .lafke-code__prompt {
   color: var(--lafke-brand-300);

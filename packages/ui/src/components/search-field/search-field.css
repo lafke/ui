@@ -1,6 +1,6 @@
 /* Figma: an 18px icon with 12px on both sides of it (the field padding, then the gap). */
 .lafke-search {
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
 }
 
 /* The palette opener: a button that looks like the field with its placeholder showing. */

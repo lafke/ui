@@ -8,7 +8,7 @@
   align-items: center;
   box-sizing: border-box;
   height: 32px;
-  padding: 0 14px;
+  padding: 0 calc(var(--lafke-spacing) * 3.5);
   border: 1px solid var(--lafke-border);
   border-radius: 16px;
   background: var(--lafke-surface);
@@ -17,7 +17,7 @@
   cursor: pointer;
 }
 .lafke-chip-wrap[data-removable] .lafke-chip {
-  padding-right: 34px;
+  padding-right: calc(var(--lafke-spacing) * 8.5);
 }
 .lafke-chip:hover:not(:disabled):not([data-selected]) {
   background: var(--lafke-brand-50);

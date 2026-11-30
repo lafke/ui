@@ -13,7 +13,7 @@
 .lafke-snippet pre {
   margin: 0;
   overflow-x: auto;
-  padding: 20px;
+  padding: calc(var(--lafke-spacing) * 5);
   font: inherit;
 }
 .lafke-snippet pre:focus-visible {
@@ -23,11 +23,11 @@
 /* With line numbers each line is a full-width row, so a marked line can be tinted edge to edge. */
 .lafke-snippet[data-numbered] pre {
   min-width: max-content;
-  padding: 12px 0;
+  padding: calc(var(--lafke-spacing) * 3) 0;
 }
 .lafke-snippet__line {
   display: flex;
-  gap: 20px;
+  gap: calc(var(--lafke-spacing) * 5);
   font: inherit;
   white-space: pre;
 }
@@ -35,7 +35,7 @@
   display: block;
 }
 .lafke-snippet[data-numbered] .lafke-snippet__line {
-  padding: 4px 20px;
+  padding: var(--lafke-spacing) calc(var(--lafke-spacing) * 5);
 }
 .lafke-snippet__number {
   flex: none;

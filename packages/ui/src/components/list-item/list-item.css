@@ -1,10 +1,10 @@
 .lafke-list-item {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: calc(var(--lafke-spacing) * 4);
   box-sizing: border-box;
   width: 100%;
-  padding: 16px;
+  padding: calc(var(--lafke-spacing) * 4);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
@@ -41,7 +41,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--lafke-spacing);
   min-width: 0;
 }
 .lafke-list-item__title {

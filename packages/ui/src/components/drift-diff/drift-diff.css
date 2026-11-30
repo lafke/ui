@@ -8,7 +8,7 @@
 }
 .lafke-drift__empty {
   margin: 0;
-  padding: 32px 16px;
+  padding: calc(var(--lafke-spacing) * 8) calc(var(--lafke-spacing) * 4);
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-sm);
   line-height: var(--lafke-text-sm--line-height);
@@ -25,8 +25,8 @@
 .lafke-drift__header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: calc(var(--lafke-spacing) * 3);
+  padding: calc(var(--lafke-spacing) * 3) calc(var(--lafke-spacing) * 4);
   background: var(--lafke-brand-50);
 }
 .lafke-drift__name {
@@ -42,18 +42,18 @@
 }
 .lafke-drift__badge {
   height: 22px;
-  padding: 0 10px;
+  padding: 0 calc(var(--lafke-spacing) * 2.5);
   line-height: 20px;
 }
 .lafke-drift__changes {
   margin: 0;
-  padding: 4px 0;
+  padding: var(--lafke-spacing) 0;
 }
 .lafke-drift__change {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
-  gap: 16px;
-  padding: 6px 16px;
+  gap: calc(var(--lafke-spacing) * 4);
+  padding: calc(var(--lafke-spacing) * 1.5) calc(var(--lafke-spacing) * 4);
 }
 .lafke-drift__change dt {
   color: var(--lafke-text-muted);
@@ -63,14 +63,14 @@
 .lafke-drift__change dd {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: calc(var(--lafke-spacing) * 0.5);
   min-width: 0;
   margin: 0;
 }
 .lafke-drift__value {
   display: flex;
-  gap: 10px;
-  padding: 0 8px;
+  gap: calc(var(--lafke-spacing) * 2.5);
+  padding: 0 calc(var(--lafke-spacing) * 2);
   border-radius: var(--lafke-radius-sm);
   font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-mono);
   text-decoration: none;
@@ -99,6 +99,6 @@
 @media (max-width: 560px) {
   .lafke-drift__change {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
+    gap: calc(var(--lafke-spacing) * 0.5);
   }
 }

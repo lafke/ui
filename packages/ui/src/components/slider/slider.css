@@ -6,7 +6,7 @@
 .lafke-slider__header {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: calc(var(--lafke-spacing) * 3.5);
 }
 .lafke-slider__label {
   color: var(--lafke-text);

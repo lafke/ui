@@ -1,6 +1,6 @@
 .lafke-card {
   box-sizing: border-box;
-  padding: 24px;
+  padding: calc(var(--lafke-spacing) * 6);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
@@ -32,7 +32,7 @@
   line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-card__description {
-  margin: 8px 0 0;
+  margin: calc(var(--lafke-spacing) * 2) 0 0;
   font-size: var(--lafke-text-sm);
   line-height: var(--lafke-text-sm--line-height);
 }
@@ -40,8 +40,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 16px;
-  padding-top: 16px;
+  margin-top: calc(var(--lafke-spacing) * 4);
+  padding-top: calc(var(--lafke-spacing) * 4);
   border-top: 1px solid var(--lafke-border);
   font-size: var(--lafke-text-sm);
 }

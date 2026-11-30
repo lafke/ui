@@ -7,22 +7,22 @@
 }
 .lafke-tree {
   box-sizing: border-box;
-  padding: 8px;
+  padding: calc(var(--lafke-spacing) * 2);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-lg);
   background: var(--lafke-surface);
 }
 .lafke-tree__group {
-  margin-left: 16px;
-  padding-left: 8px;
+  margin-left: calc(var(--lafke-spacing) * 4);
+  padding-left: calc(var(--lafke-spacing) * 2);
   border-left: 1px solid var(--lafke-border);
 }
 .lafke-tree__row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(var(--lafke-spacing) * 2);
   min-height: 32px;
-  padding: 0 8px;
+  padding: 0 calc(var(--lafke-spacing) * 2);
   border-radius: var(--lafke-radius-md);
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-sm);

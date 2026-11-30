@@ -8,8 +8,8 @@
 .lafke-timeline__item {
   position: relative;
   display: flex;
-  gap: 16px;
-  padding-bottom: 24px;
+  gap: calc(var(--lafke-spacing) * 4);
+  padding-bottom: calc(var(--lafke-spacing) * 6);
 }
 .lafke-timeline__item:last-child {
   padding-bottom: 0;
@@ -60,7 +60,7 @@
   line-height: var(--lafke-text-sm--line-height);
 }
 .lafke-timeline__time {
-  margin: 4px 0 0;
+  margin: var(--lafke-spacing) 0 0;
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-xs);
   line-height: var(--lafke-text-xs--line-height);

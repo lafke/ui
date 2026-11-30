@@ -7,9 +7,9 @@
 .lafke-command__search {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 8px;
-  padding: 0 12px;
+  gap: calc(var(--lafke-spacing) * 3);
+  margin: calc(var(--lafke-spacing) * 2);
+  padding: 0 calc(var(--lafke-spacing) * 3);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-md);
 }
@@ -27,7 +27,7 @@
 }
 .lafke-command__heading {
   margin: 0;
-  padding: 12px 20px 4px;
+  padding: calc(var(--lafke-spacing) * 3) calc(var(--lafke-spacing) * 5) var(--lafke-spacing);
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-xs);
   letter-spacing: 0.04em;
@@ -35,7 +35,7 @@
 }
 .lafke-command__list {
   margin: 0;
-  padding: 4px 8px 8px;
+  padding: var(--lafke-spacing) calc(var(--lafke-spacing) * 2) calc(var(--lafke-spacing) * 2);
   list-style: none;
 }
 .lafke-command__item {
@@ -43,7 +43,7 @@
   align-items: center;
   justify-content: space-between;
   height: 36px;
-  padding: 0 12px;
+  padding: 0 calc(var(--lafke-spacing) * 3);
   border-radius: var(--lafke-radius-md);
   color: var(--lafke-text);
   font-size: var(--lafke-text-sm);
@@ -56,7 +56,7 @@
   color: var(--lafke-primary);
 }
 .lafke-command__empty {
-  padding: 40px 16px;
+  padding: calc(var(--lafke-spacing) * 10) calc(var(--lafke-spacing) * 4);
   border-top: 1px solid var(--lafke-border);
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-sm);
@@ -66,15 +66,15 @@
   margin: 0;
 }
 .lafke-command__empty-title {
-  margin-bottom: 8px;
+  margin-bottom: calc(var(--lafke-spacing) * 2);
   color: var(--lafke-text);
   font-size: var(--lafke-text-sm);
   font-weight: 500;
 }
 .lafke-command__footer {
   display: flex;
-  gap: 16px;
-  padding: 10px 20px;
+  gap: calc(var(--lafke-spacing) * 4);
+  padding: calc(var(--lafke-spacing) * 2.5) calc(var(--lafke-spacing) * 5);
   border-top: 1px solid var(--lafke-border);
   color: var(--lafke-text-muted);
   font-size: var(--lafke-text-xs);
@@ -86,9 +86,9 @@
 }
 .lafke-command__item[data-detailed] {
   align-items: flex-start;
-  gap: 12px;
+  gap: calc(var(--lafke-spacing) * 3);
   height: auto;
-  padding: 14px;
+  padding: calc(var(--lafke-spacing) * 3.5);
 }
 .lafke-command__icon {
   display: inline-flex;
@@ -103,7 +103,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--lafke-spacing);
   min-width: 0;
 }
 .lafke-command__label {
@@ -122,7 +122,7 @@
 }
 .lafke-command__enter {
   flex: none;
-  margin-top: 4px;
+  margin-top: var(--lafke-spacing);
   visibility: hidden;
 }
 .lafke-command__item[aria-selected="true"] .lafke-command__enter {
