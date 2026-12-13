@@ -4,8 +4,8 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
 const boxClasses = cn(
-  "lafke-check__box inline-flex flex-none items-center justify-center box-border size-5 m-0 p-0 border border-solid border-lafke-control-line rounded-sm bg-lafke-surface text-lafke-on-primary",
-  "[cursor:inherit] [&:where(:hover[data-unchecked]:not(:focus,[data-disabled]))]:border-lafke-line-hover data-unchecked:not-data-disabled:hover:bg-lafke-surface-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
+  "lafke-check__box inline-flex flex-none items-center justify-center box-border size-4 m-0 p-0 border border-solid border-lafke-line-strong contrast-more:border-lafke-control-line rounded-sm bg-lafke-surface text-lafke-on-primary",
+  "[cursor:inherit] data-unchecked:not-data-disabled:hover:bg-lafke-surface-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
   "data-[disabled]:bg-lafke-surface-disabled data-[disabled]:border-lafke-line data-checked:border-lafke-primary data-checked:bg-lafke-primary",
   "data-indeterminate:border-lafke-primary data-indeterminate:bg-lafke-primary group-data-invalid/check:border-lafke-danger group-data-invalid/check:focus-visible:outline-lafke-danger",
   "data-disabled:data-checked:bg-lafke-disabled data-disabled:data-checked:border-lafke-disabled data-disabled:data-indeterminate:bg-lafke-disabled data-disabled:data-indeterminate:border-lafke-disabled",
@@ -20,7 +20,7 @@ export function Checkbox({ label, error, className, indeterminate, ...props }: C
   return (
     <label
       className={cn(
-        "lafke-check inline-flex items-center align-middle gap-2.5 text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed group/check",
+        "lafke-check inline-flex items-center align-middle min-h-6 pointer-coarse:min-h-11 gap-2 text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed group/check",
         typeof className === "string" ? className : undefined,
       )}
       data-invalid={error ? "" : undefined}
@@ -34,9 +34,9 @@ export function Checkbox({ label, error, className, indeterminate, ...props }: C
       >
         <BaseCheckbox.Indicator className="lafke-check__indicator inline-flex data-[unchecked]:hidden">
           {indeterminate ? (
-            <Minus size={14} strokeWidth={3} />
+            <Minus size={12} strokeWidth={2.5} />
           ) : (
-            <Check size={14} strokeWidth={3} />
+            <Check size={12} strokeWidth={2.5} />
           )}
         </BaseCheckbox.Indicator>
       </BaseCheckbox.Root>

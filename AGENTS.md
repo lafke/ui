@@ -101,9 +101,8 @@ and `shadow-(--lafke-shadow-lg)`. Extend the merge configuration and tests for n
   stay `1px`; larger layout widths stay in `px`.
 - Use neutral surfaces and separators for lists. Reserve blue for actions, links, selection
   and focus. Use `bg-lafke-surface-hover`, `bg-lafke-surface-selected` and
-  `bg-lafke-surface-disabled` for their respective states. Match field and radio borders to secondary buttons with
-  `border-lafke-line-strong`. Use `border-lafke-control-line` for checkboxes and for field and radio
-  borders in higher-contrast mode.
+  `bg-lafke-surface-disabled` for their respective states. Match field, checkbox and radio borders to secondary
+  buttons with `border-lafke-line-strong`. Use `border-lafke-control-line` in higher-contrast mode.
 - Match controls with `h-(--lafke-control-md)` or the sm and lg variants. Use `tabular-nums`
   for comparisons and `font-lafke-mono` for code. See Product → Workspace in Storybook.
 - Prefer square corners through `rounded-md` and reserve shadows for overlays. Shadows are `--lafke-shadow-md`, `-lg`
