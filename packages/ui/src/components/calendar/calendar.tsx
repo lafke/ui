@@ -3,12 +3,14 @@ import { useState } from "react";
 import { cn } from "../../utils/cn";
 
 const dayClasses = cn(
-  "lafke-calendar__day aspect-square w-full min-w-0 tabular-nums p-0 border-0 bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer",
-  "not-data-state:rounded-md not-data-state:hover:bg-lafke-surface-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
-  "data-[today]:font-semibold data-[today]:text-lafke-primary data-[state=between]:bg-lafke-surface-selected",
-  "data-[state=single]:rounded-md data-[state=start]:rounded-s-md data-[state=end]:rounded-e-md [&[data-state]:not([data-state=between])]:bg-lafke-primary [&[data-state]:not([data-state=between])]:text-lafke-on-primary",
-  "[&[data-state]:not([data-state=between])]:font-medium",
+  "lafke-calendar__day group/day relative isolate aspect-square w-full min-w-0 tabular-nums p-0 border-0 rounded-md bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer",
+  "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
+  "data-[today]:font-semibold data-[today]:text-lafke-primary",
 );
+
+// Connects adjacent dates, stopping at each week boundary. It stays behind the focus ring.
+const rangeClasses =
+  "before:absolute before:inset-y-0.5 before:-z-10 before:bg-lafke-surface-selected";
 
 export type CalendarValue = Date | { from: Date; to?: Date } | null;
 
@@ -142,25 +144,49 @@ export function Calendar({
             {name}
           </span>
         ))}
-        {cells.map((date, i) =>
-          date ? (
+        {cells.map((date, i) => {
+          if (!date) return <span key={i} />;
+          const selection = state(date);
+          const firstInRow = i % 7 === 0 || i === offset;
+          const lastInRow = i % 7 === 6 || i === cells.length - 1;
+          return (
             <button
               key={i}
               type="button"
               role="gridcell"
-              className={dayClasses}
-              data-state={state(date)}
+              className={cn(
+                dayClasses,
+                selection === "between" && [
+                  rangeClasses,
+                  "before:inset-x-0",
+                  firstInRow && "before:rounded-s-md",
+                  lastInRow && "before:rounded-e-md",
+                ],
+                selection === "start" &&
+                  !lastInRow && [rangeClasses, "before:start-1/2 before:end-0"],
+                selection === "end" &&
+                  !firstInRow && [rangeClasses, "before:start-0 before:end-1/2"],
+              )}
+              data-state={selection}
               data-today={sameDay(date, new Date()) ? "" : undefined}
-              aria-selected={state(date) ? true : undefined}
+              aria-selected={selection ? true : undefined}
               aria-label={new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(date)}
               onClick={() => pick(date)}
             >
-              {date.getDate()}
+              <span
+                className={cn(
+                  "lafke-calendar__number absolute inset-0.5 grid place-items-center rounded-md",
+                  !selection && "group-hover/day:bg-lafke-surface-hover",
+                  selection &&
+                    selection !== "between" &&
+                    "bg-lafke-primary text-lafke-on-primary font-medium",
+                )}
+              >
+                {date.getDate()}
+              </span>
             </button>
-          ) : (
-            <span key={i} />
-          ),
-        )}
+          );
+        })}
       </div>
       <div className="lafke-calendar__footer flex justify-between mt-2 pt-2 border-0 border-t border-solid border-t-lafke-line">
         <button

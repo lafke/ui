@@ -14,4 +14,7 @@ export const Single: Story = { args: { mode: "single", defaultValue: new Date(20
 export const Range: Story = {
   args: { mode: "range", defaultValue: { from: new Date(2026, 5, 15), to: new Date(2026, 5, 20) } },
 };
+export const AcrossWeeks: Story = {
+  args: { mode: "range", defaultValue: { from: new Date(2026, 5, 12), to: new Date(2026, 5, 23) } },
+};
 export const None: Story = { args: { mode: "none" } };
