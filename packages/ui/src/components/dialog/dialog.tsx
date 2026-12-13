@@ -1,7 +1,13 @@
+import {
+  dialogBackdropClasses,
+  dialogClasses,
+  dialogTitleClasses,
+  dialogDescriptionClasses,
+  dialogActionsClasses,
+} from "../../utils/slots";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
-import "./dialog.css";
 
 export interface DialogProps {
   open?: boolean;
@@ -34,19 +40,22 @@ export function Dialog({
         </BaseDialog.Trigger>
       ) : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="lafke-dialog__backdrop" />
-        <BaseDialog.Popup className="lafke-dialog">
-          <BaseDialog.Title className="lafke-dialog__title">{title}</BaseDialog.Title>
-          <BaseDialog.Close className="lafke-dialog__close" aria-label="Close">
+        <BaseDialog.Backdrop className={dialogBackdropClasses} />
+        <BaseDialog.Popup className={dialogClasses}>
+          <BaseDialog.Title className={dialogTitleClasses}>{title}</BaseDialog.Title>
+          <BaseDialog.Close
+            className="lafke-dialog__close absolute top-6.5 right-6 inline-flex items-center justify-center size-6 p-0 border-0 rounded-sm bg-transparent text-lafke-brand-900 cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1"
+            aria-label="Close"
+          >
             <X size={14} aria-hidden="true" />
           </BaseDialog.Close>
           {description ? (
-            <BaseDialog.Description className="lafke-dialog__description">
+            <BaseDialog.Description className={dialogDescriptionClasses}>
               {description}
             </BaseDialog.Description>
           ) : null}
           {children}
-          {actions ? <div className="lafke-dialog__actions">{actions}</div> : null}
+          {actions ? <div className={dialogActionsClasses}>{actions}</div> : null}
         </BaseDialog.Popup>
       </BaseDialog.Portal>
     </BaseDialog.Root>

@@ -1,7 +1,6 @@
 import { useId, type ReactNode } from "react";
-import { cx } from "../../utils/cx";
+import { cn } from "../../utils/cn";
 import { FormLabel } from "../form-label";
-import "./field.css";
 
 export interface FieldRenderProps {
   /** Id for the control, so the label points at it. */
@@ -43,7 +42,7 @@ export function Field({
   const invalid = Boolean(error);
   return (
     <div
-      className={cx("lafke-field", className)}
+      className={cn("lafke-field flex flex-col gap-2 font-lafke-sans", className)}
       data-invalid={invalid ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
     >
@@ -59,7 +58,7 @@ export function Field({
           })
         : children}
       {message ? (
-        <p id={messageId} className="lafke-field__message">
+        <p id={messageId} className="lafke-field__message m-0 text-lafke-muted text-xs">
           {message}
         </p>
       ) : null}

@@ -1,7 +1,7 @@
+import { cn } from "../../utils/cn";
+import { popupPositionerClasses, popoverClasses, previewMotion } from "../../utils/slots";
 import { PreviewCard as BasePreviewCard } from "@base-ui/react/preview-card";
 import type { ReactElement, ReactNode } from "react";
-import "../popover/popover.css";
-import "./hover-card.css";
 
 export interface HoverCardProps {
   /** The element that reveals the card on hover or focus. Usually a link. */
@@ -15,8 +15,14 @@ export function HoverCard({ trigger, children, side = "bottom" }: HoverCardProps
     <BasePreviewCard.Root>
       <BasePreviewCard.Trigger render={trigger} />
       <BasePreviewCard.Portal>
-        <BasePreviewCard.Positioner side={side} sideOffset={8} className="lafke-popup-positioner">
-          <BasePreviewCard.Popup className="lafke-popover lafke-hover-card">
+        <BasePreviewCard.Positioner side={side} sideOffset={8} className={popupPositionerClasses}>
+          <BasePreviewCard.Popup
+            className={cn(
+              popoverClasses,
+              previewMotion,
+              "lafke-hover-card w-[360px] duration-200 [--offset:calc(var(--spacing)*1.5)]",
+            )}
+          >
             {children}
           </BasePreviewCard.Popup>
         </BasePreviewCard.Positioner>

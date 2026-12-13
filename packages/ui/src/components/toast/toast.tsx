@@ -1,10 +1,16 @@
+import { cn } from "../../utils/cn";
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 import type { ReactNode } from "react";
-import "./toast.css";
 
 export type ToastTone = "info" | "success" | "warning" | "error";
 
+const colors = {
+  info: "text-lafke-info",
+  success: "text-lafke-success",
+  warning: "text-lafke-warning",
+  error: "text-lafke-danger",
+} satisfies Record<ToastTone, string>;
 const icons = {
   info: Info,
   success: CircleCheck,
@@ -20,15 +26,35 @@ function ToastList() {
         const tone = (toast.type as ToastTone | undefined) ?? "info";
         const Icon = icons[tone] ?? Info;
         return (
-          <BaseToast.Root key={toast.id} toast={toast} className="lafke-toast" data-tone={tone}>
-            <BaseToast.Content className="lafke-toast__content">
-              <Icon className="lafke-toast__icon" size={20} aria-hidden="true" />
-              <div className="lafke-toast__body">
-                <BaseToast.Title className="lafke-toast__title" />
-                <BaseToast.Description className="lafke-toast__description" />
+          <BaseToast.Root
+            key={toast.id}
+            toast={toast}
+            className={cn(
+              "lafke-toast box-border overflow-hidden h-[var(--toast-height,_auto)] mt-3 p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans",
+              "translate-y-[var(--toast-swipe-movement-y,0px)] transition-[opacity,translate,height,margin-top,padding,border-width] duration-200 ease-in-out",
+              "data-starting-style:opacity-0 motion-safe:data-starting-style:translate-y-4",
+              "data-ending-style:opacity-0 motion-safe:data-ending-style:translate-y-2 data-ending-style:h-0 data-ending-style:mt-0 data-ending-style:py-0 data-ending-style:border-0",
+              "motion-reduce:transition-opacity motion-reduce:duration-150",
+            )}
+            data-tone={tone}
+          >
+            <BaseToast.Content className="lafke-toast__content flex items-start gap-3">
+              <Icon
+                className={cn("lafke-toast__icon flex-none", colors[tone] ?? colors.info)}
+                size={20}
+                aria-hidden="true"
+              />
+              <div className="lafke-toast__body flex-1 min-w-0">
+                <BaseToast.Title className="lafke-toast__title m-0 text-lafke-default text-sm font-medium" />
+                <BaseToast.Description className="lafke-toast__description m-0 mt-1 text-lafke-muted text-xs" />
               </div>
-              {toast.actionProps ? <BaseToast.Action className="lafke-toast__action" /> : null}
-              <BaseToast.Close className="lafke-toast__close" aria-label="Dismiss">
+              {toast.actionProps ? (
+                <BaseToast.Action className="lafke-toast__action focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus self-end p-0 border-0 bg-transparent text-lafke-primary font-lafke-sans font-normal text-xs cursor-pointer" />
+              ) : null}
+              <BaseToast.Close
+                className="lafke-toast__close focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus inline-flex p-1 border-0 rounded-sm bg-transparent text-lafke-default cursor-pointer"
+                aria-label="Dismiss"
+              >
                 <X size={14} aria-hidden="true" />
               </BaseToast.Close>
             </BaseToast.Content>
@@ -51,7 +77,7 @@ export function ToastProvider({
     <BaseToast.Provider timeout={timeout}>
       {children}
       <BaseToast.Portal>
-        <BaseToast.Viewport className="lafke-toast-viewport">
+        <BaseToast.Viewport className="lafke-toast-viewport fixed right-4 bottom-4 z-50 flex flex-col w-[min(420px,_calc(100vw_-_32px))]">
           <ToastList />
         </BaseToast.Viewport>
       </BaseToast.Portal>

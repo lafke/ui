@@ -1,72 +1,46 @@
-/*
- * Lafke design tokens for Tailwind CSS 4: `@import "@lafke/tokens/theme.css";` after
- * `@import "tailwindcss";`. Generates utilities such as bg-brand-600 and text-danger.
- */
-@theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+@import "./variables.css";
 
-  --color-brand-50: #f3f7ff;
-  --color-brand-100: #e3edff;
-  --color-brand-200: #c7dbff;
-  --color-brand-300: #a1c2ff;
-  --color-brand-400: #70a1fd;
-  --color-brand-500: #3f7efa;
-  --color-brand-600: #0057f5;
-  --color-brand-700: #0e4cc7;
-  --color-brand-800: #13409b;
-  --color-brand-900: #143579;
-  --color-brand-950: #0e2248;
-
-  --color-muted: #e6ecf5;
-  --color-disabled: #61718b;
-  --color-success: #167047;
-  --color-success-subtle: #edf9f1;
-  --color-warning: #865000;
-  --color-warning-subtle: #fff6e5;
-  --color-warning-solid: #b36b00;
-  --color-code-highlight: #3f263d;
-  --color-code-highlight-text: #ffd5db;
-  --color-danger: #b42336;
-  --color-danger-hover: #8a1828;
-  --color-danger-subtle: #fff0f2;
-
-  --spacing: 4px;
-
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
-
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
-
-  --tracking-tight: -0.025em;
-  --tracking-wider: 0.05em;
-
-  /* Type scale: the Tailwind sizes and their paired line heights */
-  --text-xs: 12px;
-  --text-xs--line-height: 16px;
-  --text-sm: 14px;
-  --text-sm--line-height: 20px;
-  --text-base: 16px;
-  --text-base--line-height: 24px;
-  --text-lg: 18px;
-  --text-lg--line-height: 28px;
-  --text-xl: 20px;
-  --text-xl--line-height: 28px;
-  --text-2xl: 24px;
-  --text-2xl--line-height: 32px;
-  --text-3xl: 30px;
-  --text-3xl--line-height: 36px;
-  --text-4xl: 36px;
-  --text-4xl--line-height: 40px;
-
-  --shadow-md: 0 4px 16px rgb(14 34 72 / 0.08);
-  --shadow-lg: 0 8px 24px rgb(14 34 72 / 0.12);
-  --shadow-xl: 0 8px 32px rgb(14 34 72 / 0.16);
+@theme inline {
+  --color-lafke-divider-inverse: var(--lafke-divider-inverse);
+  --font-lafke-sans: var(--lafke-font-sans);
+  --font-lafke-mono: var(--lafke-font-mono);
+  --color-lafke-brand-50: var(--lafke-brand-50);
+  --color-lafke-brand-100: var(--lafke-brand-100);
+  --color-lafke-brand-200: var(--lafke-brand-200);
+  --color-lafke-brand-300: var(--lafke-brand-300);
+  --color-lafke-brand-400: var(--lafke-brand-400);
+  --color-lafke-brand-500: var(--lafke-brand-500);
+  --color-lafke-brand-600: var(--lafke-brand-600);
+  --color-lafke-brand-700: var(--lafke-brand-700);
+  --color-lafke-brand-800: var(--lafke-brand-800);
+  --color-lafke-brand-900: var(--lafke-brand-900);
+  --color-lafke-brand-950: var(--lafke-brand-950);
+  --color-lafke-surface: var(--lafke-surface);
+  --color-lafke-surface-muted: var(--lafke-surface-muted);
+  --color-lafke-default: var(--lafke-text);
+  --color-lafke-muted: var(--lafke-text-muted);
+  --color-lafke-disabled: var(--lafke-text-disabled);
+  --color-lafke-line: var(--lafke-border);
+  --color-lafke-on-primary: var(--lafke-on-primary);
+  --color-lafke-backdrop: var(--lafke-backdrop);
+  --color-lafke-badge-navy: var(--lafke-badge-navy);
+  --color-lafke-badge-flat: var(--lafke-badge-flat);
+  --color-lafke-badge-flat-dark: var(--lafke-badge-flat-dark);
+  --animate-lafke-progress: var(--lafke-animate-progress);
+  --color-lafke-primary: var(--lafke-primary);
+  --color-lafke-primary-hover: var(--lafke-primary-hover);
+  --color-lafke-focus: var(--lafke-focus-ring);
+  --color-lafke-info: var(--lafke-info);
+  --color-lafke-info-subtle: var(--lafke-info-subtle);
+  --color-lafke-success: var(--lafke-success);
+  --color-lafke-success-subtle: var(--lafke-success-subtle);
+  --color-lafke-warning: var(--lafke-warning);
+  --color-lafke-warning-subtle: var(--lafke-warning-subtle);
+  --color-lafke-warning-solid: var(--lafke-warning-solid);
+  --color-lafke-danger: var(--lafke-danger);
+  --color-lafke-danger-hover: var(--lafke-danger-hover);
+  --color-lafke-danger-subtle: var(--lafke-danger-subtle);
+  --color-lafke-code-highlight: var(--lafke-code-highlight);
+  --color-lafke-code-highlight-text: var(--lafke-code-highlight-text);
+  --ease-lafke-sheet: var(--lafke-ease-sheet);
 }

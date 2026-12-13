@@ -1,7 +1,6 @@
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import type { ComponentProps, ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./progress.css";
+import { cn } from "../../utils/cn";
 
 export interface ProgressProps extends Omit<
   ComponentProps<typeof BaseProgress.Root>,
@@ -22,6 +21,11 @@ export interface ProgressProps extends Omit<
   className?: string;
 }
 
+const sizes = {
+  small: { height: "h-1", radius: "rounded-xs" },
+  medium: { height: "h-1.5", radius: "rounded-sm" },
+  large: { height: "h-2", radius: "rounded-sm" },
+} satisfies Record<NonNullable<ProgressProps["size"]>, { height: string; radius: string }>;
 export function Progress({
   value,
   label,
@@ -36,23 +40,48 @@ export function Progress({
   return (
     <BaseProgress.Root
       value={value}
-      className={cx("lafke-progress", className)}
+      className={cn("lafke-progress block w-full font-lafke-sans", className)}
       data-invalid={error ? "" : undefined}
       data-size={size}
       {...props}
     >
       {label || trailing ? (
-        <div className="lafke-progress__header">
+        <div className="lafke-progress__header flex items-baseline justify-between mb-3">
           {label ? (
-            <BaseProgress.Label className="lafke-progress__label">{label}</BaseProgress.Label>
+            <BaseProgress.Label className="lafke-progress__label text-lafke-default text-sm">
+              {label}
+            </BaseProgress.Label>
           ) : (
             <span />
           )}
-          {trailing ? <span className="lafke-progress__status">{trailing}</span> : null}
+          {trailing ? (
+            <span
+              className={cn(
+                "lafke-progress__status text-xs",
+                error ? "text-lafke-danger" : "text-lafke-muted",
+              )}
+            >
+              {trailing}
+            </span>
+          ) : null}
         </div>
       ) : null}
-      <BaseProgress.Track className="lafke-progress__track">
-        <BaseProgress.Indicator className="lafke-progress__indicator" />
+      <BaseProgress.Track
+        className={cn(
+          "lafke-progress__track relative overflow-hidden bg-lafke-surface-muted",
+          sizes[size].height,
+          sizes[size].radius,
+        )}
+      >
+        <BaseProgress.Indicator
+          className={cn(
+            "lafke-progress__indicator h-full transition-[width] duration-200 ease-in-out motion-reduce:transition-none",
+            value === null &&
+              "absolute w-[30%] motion-safe:animate-lafke-progress motion-reduce:left-[35%]",
+            sizes[size].radius,
+            error ? "bg-lafke-danger" : "bg-lafke-primary",
+          )}
+        />
       </BaseProgress.Track>
     </BaseProgress.Root>
   );

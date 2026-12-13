@@ -1,6 +1,7 @@
+import { cn } from "../../utils/cn";
+import { controlClasses } from "../../utils/slots";
 import type { ReactNode, TextareaHTMLAttributes } from "react";
 import { Field } from "../field";
-import "./textarea.css";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: ReactNode;
@@ -31,7 +32,10 @@ export function Textarea({
       {({ id: textareaId, describedBy, invalid }) => (
         <textarea
           id={textareaId}
-          className="lafke-control lafke-textarea"
+          className={cn(
+            controlClasses,
+            "lafke-textarea block min-h-[96px] p-3 resize-y font-lafke-sans font-normal text-sm placeholder:text-lafke-muted",
+          )}
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           required={required}

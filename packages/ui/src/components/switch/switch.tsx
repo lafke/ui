@@ -1,7 +1,6 @@
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import type { ComponentProps, ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./switch.css";
+import { cn } from "../../utils/cn";
 
 export interface SwitchProps extends Omit<ComponentProps<typeof BaseSwitch.Root>, "children"> {
   label: ReactNode;
@@ -11,12 +10,19 @@ export interface SwitchProps extends Omit<ComponentProps<typeof BaseSwitch.Root>
 export function Switch({ label, error, className, ...props }: SwitchProps) {
   return (
     <label
-      className={cx("lafke-switch", typeof className === "string" ? className : undefined)}
+      className={cn(
+        "lafke-switch inline-flex items-center align-middle gap-2.5 text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed",
+        typeof className === "string" ? className : undefined,
+      )}
       data-invalid={error ? "" : undefined}
       data-disabled={props.disabled ? "" : undefined}
     >
-      <BaseSwitch.Root className="lafke-switch__track" aria-invalid={error || undefined} {...props}>
-        <BaseSwitch.Thumb className="lafke-switch__thumb" />
+      <BaseSwitch.Root
+        className="lafke-switch__track inline-flex flex-none items-center box-border w-10 h-6 m-0 p-[3px] border border-solid border-transparent rounded-xl bg-lafke-line [cursor:inherit] transition-[background-color] duration-150 ease-in-out hover:bg-lafke-disabled focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1 data-[checked]:bg-lafke-primary data-[disabled]:bg-lafke-surface-muted"
+        aria-invalid={error || undefined}
+        {...props}
+      >
+        <BaseSwitch.Thumb className="lafke-switch__thumb size-4 rounded-full bg-lafke-on-primary shadow-(--lafke-shadow-thumb) data-checked:translate-x-4 transition-[translate] motion-reduce:transition-none duration-150 ease-in-out" />
       </BaseSwitch.Root>
       <span>{label}</span>
     </label>

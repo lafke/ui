@@ -27,6 +27,14 @@
   --lafke-text-disabled: #61718b;
   --lafke-border: #c7dbff;
 
+  --lafke-divider-inverse: rgb(255 255 255 / 0.4);
+  --lafke-shadow-thumb: 0 0 0 1px rgb(14 34 72 / 0.08);
+  --lafke-on-primary: #fff;
+  --lafke-backdrop: rgb(14 34 72 / 0.4);
+  --lafke-badge-navy: #0f172a;
+  --lafke-badge-flat: #475569;
+  --lafke-badge-flat-dark: #cbd5e1;
+
   /* Interactive */
   --lafke-primary: #0057f5;
   --lafke-primary-hover: #0044c7;
@@ -65,6 +73,18 @@
   --lafke-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --lafke-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
+  /* Motion */
+  --lafke-duration-75: 75ms;
+  --lafke-duration-100: 100ms;
+  --lafke-duration-150: 150ms;
+  --lafke-duration-200: 200ms;
+  --lafke-duration-300: 300ms;
+  --lafke-duration-500: 500ms;
+  --lafke-duration-700: 700ms;
+  --lafke-duration-1000: 1000ms;
+  --lafke-animate-progress: lafke-progress-slide var(--lafke-duration-1000) var(--lafke-ease-in-out)
+    infinite;
+
   /* Letter spacing */
   --lafke-tracking-tight: -0.025em;
   --lafke-tracking-wider: 0.05em;
@@ -91,4 +111,13 @@
   --lafke-shadow-md: 0 4px 16px rgb(14 34 72 / 0.08);
   --lafke-shadow-lg: 0 8px 24px rgb(14 34 72 / 0.12);
   --lafke-shadow-xl: 0 8px 32px rgb(14 34 72 / 0.16);
+}
+
+@keyframes lafke-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
 }

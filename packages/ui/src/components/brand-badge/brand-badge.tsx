@@ -1,7 +1,6 @@
 import type { SVGAttributes } from "react";
-import { cx } from "../../utils/cx";
+import { cn } from "../../utils/cn";
 import { badgeShapes, type BadgeKind, type BadgeLayout } from "./badge-data";
-import "./brand-badge.css";
 
 export type { BadgeKind };
 
@@ -32,6 +31,21 @@ export interface BrandBadgeProps extends Omit<
   label?: string;
 }
 
+const palettes = {
+  default: {
+    background: "fill-lafke-brand-600 stroke-none",
+    text: "fill-white",
+    mark: "fill-white",
+  },
+  navy: { background: "fill-lafke-badge-navy stroke-none", text: "fill-white", mark: "fill-white" },
+  outline: {
+    background: "fill-white stroke-lafke-brand-600",
+    text: "fill-lafke-brand-600",
+    mark: "fill-lafke-brand-600",
+  },
+  flat: { background: "", text: "fill-lafke-badge-flat", mark: "fill-lafke-brand-600" },
+  "flat-dark": { background: "", text: "fill-lafke-badge-flat-dark", mark: "fill-white" },
+} as const;
 const layouts: Record<BrandBadgeVariant, BadgeLayout> = {
   default: "wide",
   dark: "wide",
@@ -65,6 +79,8 @@ export function BrandBadge({
   const shape = badgeShapes[kind][layout];
   const flat = variant === "inline" || variant === "stacked" || variant === "stacked-tight";
   const palette = flat ? (onDark ? "flat-dark" : "flat") : variant === "dark" ? "navy" : variant;
+  const colors = palettes[palette];
+  const background = cn("lafke-brand-badge__background stroke-[1.5]", colors.background);
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -79,14 +95,14 @@ export function BrandBadge({
       fill="none"
       role="img"
       aria-label={label}
-      className={cx("lafke-brand-badge", className)}
+      className={cn("lafke-brand-badge", className)}
       data-variant={variant}
       data-palette={palette}
       {...props}
     >
       {palette === "outline" ? (
         <rect
-          className="lafke-brand-badge__background"
+          className={background}
           x={0.75}
           y={0.75}
           width={shape.width - 1.5}
@@ -94,16 +110,11 @@ export function BrandBadge({
           rx={7.25}
         />
       ) : flat ? null : (
-        <rect
-          className="lafke-brand-badge__background"
-          width={shape.width}
-          height={shape.height}
-          rx={8}
-        />
+        <rect className={background} width={shape.width} height={shape.height} rx={8} />
       )}
-      <path className="lafke-brand-badge__text" d={shape.message} />
+      <path className={cn("lafke-brand-badge__text", colors.text)} d={shape.message} />
       {shape.mark.map((d, index) => (
-        <path key={index} className="lafke-brand-badge__mark" d={d} />
+        <path key={index} className={cn("lafke-brand-badge__mark", colors.mark)} d={d} />
       ))}
     </svg>
   );

@@ -1,8 +1,12 @@
+import { cn } from "../../utils/cn";
+import { controlClasses, controlInputClasses } from "../../utils/slots";
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { Minus, Plus } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Field } from "../field";
-import "./number-input.css";
+
+const numberButtonClasses =
+  "lafke-number__button inline-flex flex-1 items-center justify-center w-9 p-0 border-0 bg-transparent text-lafke-primary cursor-pointer enabled:hover:bg-lafke-brand-50 disabled:text-lafke-disabled disabled:cursor-not-allowed";
 
 export interface NumberInputProps extends Omit<
   ComponentProps<typeof BaseNumberField.Root>,
@@ -37,18 +41,20 @@ export function NumberInput({
     >
       {({ id: inputId, describedBy, invalid }) => (
         <BaseNumberField.Root required={required} disabled={disabled} {...props}>
-          <BaseNumberField.Group className="lafke-control lafke-number">
+          <BaseNumberField.Group
+            className={cn(controlClasses, "lafke-number overflow-hidden pr-0")}
+          >
             <BaseNumberField.Input
               id={inputId}
-              className="lafke-control__input"
+              className={controlInputClasses}
               aria-invalid={invalid || undefined}
               aria-describedby={describedBy}
             />
-            <div className="lafke-number__steppers">
-              <BaseNumberField.Increment className="lafke-number__button" aria-label="Increase">
+            <div className="lafke-number__steppers flex flex-none flex-col self-stretch border-0 border-l border-solid border-l-lafke-line">
+              <BaseNumberField.Increment className={numberButtonClasses} aria-label="Increase">
                 <Plus size={12} aria-hidden="true" />
               </BaseNumberField.Increment>
-              <BaseNumberField.Decrement className="lafke-number__button" aria-label="Decrease">
+              <BaseNumberField.Decrement className={numberButtonClasses} aria-label="Decrease">
                 <Minus size={12} aria-hidden="true" />
               </BaseNumberField.Decrement>
             </div>

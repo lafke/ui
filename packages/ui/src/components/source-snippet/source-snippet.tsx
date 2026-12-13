@@ -1,6 +1,5 @@
 import type { HTMLAttributes } from "react";
-import { cx } from "../../utils/cx";
-import "./source-snippet.css";
+import { cn } from "../../utils/cn";
 
 export interface SourceSnippetProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   /** The source. Lines are split on line breaks. */
@@ -36,28 +35,47 @@ export function SourceSnippet({
   const lines = code.replace(/\n$/, "").split("\n");
   return (
     <div
-      className={cx("lafke-snippet", className)}
+      className={cn(
+        "lafke-snippet box-border w-full overflow-hidden rounded-md bg-lafke-brand-950 text-lafke-on-primary font-lafke-mono text-sm",
+        className,
+      )}
       data-numbered={lineNumbers ? "" : undefined}
       role="group"
       {...props}
     >
-      <pre tabIndex={0}>
+      <pre
+        className={cn(
+          "lafke-snippet__pre m-0 overflow-x-auto [font:inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-brand-300 focus-visible:-outline-offset-4",
+          lineNumbers ? "min-w-max py-3 px-0" : "p-5",
+        )}
+        tabIndex={0}
+      >
         {lines.map((text, index) => {
           const number = startLine + index;
           const marked = isHighlighted(number, highlight);
           return (
             <code
               key={index}
-              className="lafke-snippet__line"
+              className={cn(
+                "lafke-snippet__line gap-5 [font:inherit] whitespace-pre data-[highlighted]:bg-lafke-code-highlight data-[highlighted]:text-lafke-code-highlight-text",
+                lineNumbers ? "flex py-1 px-5" : "block",
+              )}
               data-highlighted={marked ? "" : undefined}
             >
               {lineNumbers ? (
-                <span className="lafke-snippet__number" aria-hidden="true">
+                <span
+                  className="lafke-snippet__number flex-none w-6 text-lafke-brand-300 select-none"
+                  aria-hidden="true"
+                >
                   {number}
                 </span>
               ) : null}
-              <span className="lafke-snippet__text">{text || "​"}</span>
-              {marked ? <span className="lafke-snippet__sr">(flagged line {number})</span> : null}
+              <span className="lafke-snippet__text flex-1">{text || "​"}</span>
+              {marked ? (
+                <span className="lafke-snippet__sr absolute size-px overflow-hidden [clip-path:inset(50%)]">
+                  (flagged line {number})
+                </span>
+              ) : null}
             </code>
           );
         })}

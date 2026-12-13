@@ -1,5 +1,6 @@
+import { controlClasses, controlInputClasses } from "../../utils/slots";
 import type { InputHTMLAttributes, ReactNode } from "react";
-import { cx } from "../../utils/cx";
+import { cn } from "../../utils/cn";
 import { Field } from "../field";
 
 export interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
@@ -34,11 +35,11 @@ export function TextField({
       className={className}
     >
       {({ id: inputId, describedBy, invalid }) => (
-        <div className="lafke-control">
+        <div className={controlClasses}>
           {startAdornment}
           <input
             id={inputId}
-            className={cx("lafke-control__input")}
+            className={cn(controlInputClasses)}
             aria-invalid={invalid || undefined}
             aria-describedby={describedBy}
             required={required}

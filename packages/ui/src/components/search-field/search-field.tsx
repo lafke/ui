@@ -1,11 +1,10 @@
+import { controlClasses, controlIconClasses, controlInputClasses } from "../../utils/slots";
 import { Search } from "lucide-react";
 import type { InputHTMLAttributes, ReactNode } from "react";
-import { cx } from "../../utils/cx";
+import { cn } from "../../utils/cn";
 import { formatHotkey } from "../../utils/hotkey";
 import { CommandPalette, type CommandPaletteProps } from "../command-palette";
 import { KeyboardKey } from "../keyboard-key";
-import "../field/field.css";
-import "./search-field.css";
 
 export interface SearchFieldProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -38,12 +37,19 @@ export function SearchField({ shortcut, palette, className, ...props }: SearchFi
         trigger={
           <button
             type="button"
-            className={cx("lafke-control lafke-search lafke-search--trigger", className)}
+            className={cn(
+              controlClasses,
+              "lafke-search gap-3",
+              "lafke-search--trigger cursor-pointer disabled:cursor-not-allowed",
+              className,
+            )}
             aria-label={label}
             disabled={disabled}
           >
-            <Search size={18} className="lafke-control__icon" aria-hidden="true" />
-            <span className="lafke-search__placeholder">{placeholder}</span>
+            <Search size={18} className={controlIconClasses} aria-hidden="true" />
+            <span className="lafke-search__placeholder flex-1 min-w-0 overflow-hidden text-lafke-muted text-left text-ellipsis whitespace-nowrap">
+              {placeholder}
+            </span>
             {key}
           </button>
         }
@@ -52,9 +58,9 @@ export function SearchField({ shortcut, palette, className, ...props }: SearchFi
   }
 
   return (
-    <div className={cx("lafke-control lafke-search", className)} role="search">
-      <Search size={18} className="lafke-control__icon" aria-hidden="true" />
-      <input type="search" className="lafke-control__input" {...props} />
+    <div className={cn(controlClasses, "lafke-search gap-3", className)} role="search">
+      <Search size={18} className={controlIconClasses} aria-hidden="true" />
+      <input type="search" className={controlInputClasses} {...props} />
       {key}
     </div>
   );

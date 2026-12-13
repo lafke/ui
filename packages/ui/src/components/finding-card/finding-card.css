@@ -1,24 +1,4 @@
 /* A row in a list of findings: package, severity, what is wrong, and the fixed version. */
-.lafke-finding-row {
-  display: grid;
-  grid-template-columns:
-    calc(var(--lafke-spacing) * 55) calc(var(--lafke-spacing) * 35) minmax(0, 1fr)
-    auto;
-  align-items: start;
-  gap: calc(var(--lafke-spacing) * 6);
-  box-sizing: border-box;
-  width: 100%;
-  padding: calc(var(--lafke-spacing) * 4);
-  border: 1px solid var(--lafke-border);
-  border-radius: var(--lafke-radius-md);
-  background: var(--lafke-brand-50);
-  color: var(--lafke-text);
-  font-family: var(--lafke-font-sans);
-  text-align: left;
-}
-.lafke-finding-row[data-clickable] {
-  cursor: pointer;
-}
 .lafke-finding-row[data-clickable]:hover {
   border-color: var(--lafke-primary);
 }
@@ -26,40 +6,10 @@
   outline: 2px solid var(--lafke-focus-ring);
   outline-offset: 1px;
 }
-.lafke-finding-row[data-selected] {
-  border-color: var(--lafke-primary);
-  background: var(--lafke-surface);
-}
-.lafke-finding-row__package {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--lafke-spacing) * 0.5);
-  min-width: 0;
-}
-.lafke-finding-row__title {
-  overflow: hidden;
-  font-size: var(--lafke-text-base);
-  font-weight: 500;
-  line-height: var(--lafke-text-base--line-height);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.lafke-finding-row__meta {
-  color: var(--lafke-text-muted);
-  font-size: var(--lafke-text-xs);
-  line-height: var(--lafke-text-xs--line-height);
-}
-.lafke-finding-row__summary {
-  font-size: var(--lafke-text-sm);
-  line-height: var(--lafke-text-sm--line-height);
-}
-.lafke-finding-row__severity {
-  display: flex;
-}
 @media (max-width: 48rem) {
   .lafke-finding-row {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: calc(var(--lafke-spacing) * 2) calc(var(--lafke-spacing) * 4);
+    gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
   }
   .lafke-finding-row__package {
     grid-column: 1;
@@ -77,83 +27,15 @@
 }
 
 /* The detail of one finding. */
-.lafke-finding {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: calc(var(--lafke-spacing) * 4);
-  box-sizing: border-box;
-  padding: calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 7);
-  border-radius: var(--lafke-radius-lg);
-  background: var(--lafke-brand-50);
-  color: var(--lafke-text);
-  font-family: var(--lafke-font-sans);
-}
 .lafke-finding > * {
   max-width: 100%;
-}
-.lafke-finding__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: calc(var(--lafke-spacing) * 3);
-  width: 100%;
-}
-.lafke-finding__title {
-  margin: 0;
-  font-size: var(--lafke-text-2xl);
-  font-weight: 500;
-  line-height: var(--lafke-text-2xl--line-height);
-}
-.lafke-finding__reference {
-  margin: 0;
-  color: var(--lafke-text-muted);
-  font-size: var(--lafke-text-xs);
-  line-height: var(--lafke-text-xs--line-height);
-}
-.lafke-finding__location {
-  margin: 0;
-  color: var(--lafke-text-muted);
-  font-size: var(--lafke-text-sm);
-  font-weight: 500;
-  line-height: var(--lafke-text-sm--line-height);
-}
-.lafke-finding__section {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--lafke-spacing) * 4);
-  width: 100%;
-}
-.lafke-finding__section-title {
-  margin: 0;
-  font-size: var(--lafke-text-sm);
-  font-weight: 500;
-  line-height: var(--lafke-text-sm--line-height);
-}
-.lafke-finding__link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--lafke-spacing);
-  color: var(--lafke-primary);
-  font-size: var(--lafke-text-sm);
-  font-weight: 500;
-  line-height: var(--lafke-text-sm--line-height);
-  text-decoration: none;
-}
-.lafke-finding__link:hover {
-  text-decoration: underline;
-}
-.lafke-finding__link:focus-visible {
-  outline: 2px solid var(--lafke-focus-ring);
-  outline-offset: 2px;
-  border-radius: var(--lafke-radius-sm);
 }
 /* The shared CodeBlock, sized for a card: 14px text and 16px of padding. */
 .lafke-finding__command.lafke-code[data-inline] {
   width: 100%;
-  padding: calc(var(--lafke-spacing) * 4);
+  padding: calc(var(--spacing) * 4);
 }
 .lafke-finding__command.lafke-code[data-inline] .lafke-code__pre {
-  font-size: var(--lafke-text-sm);
-  line-height: var(--lafke-text-sm--line-height);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
 }

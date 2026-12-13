@@ -10,7 +10,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const link = <a href="#">@lafke</a>;
+const link = (
+  <a href="#" style={{ color: "LinkText", textDecoration: "underline" }}>
+    @lafke
+  </a>
+);
 
 export const Project: Story = {
   args: {
@@ -34,7 +38,11 @@ export const Project: Story = {
 };
 export const Member: Story = {
   args: {
-    trigger: <a href="#">Aki Kato</a>,
+    trigger: (
+      <a href="#" style={{ color: "LinkText", textDecoration: "underline" }}>
+        Aki Kato
+      </a>
+    ),
     children: (
       <div style={{ display: "grid", gap: 12 }}>
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>

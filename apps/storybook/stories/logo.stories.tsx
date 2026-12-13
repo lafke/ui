@@ -37,6 +37,7 @@ export const Compare: Story = {
             style={{
               display: "grid",
               placeItems: "center",
+              boxSizing: "content-box",
               width: 280,
               height: 200,
               border: "1px dashed var(--lafke-border)",

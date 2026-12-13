@@ -1,35 +1,3 @@
-.lafke-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--lafke-spacing) * 2);
-  box-sizing: border-box;
-  padding: calc(var(--lafke-spacing) * 8) calc(var(--lafke-spacing) * 6);
-  border-radius: var(--lafke-radius-lg);
-  background: var(--lafke-brand-50);
-  color: var(--lafke-text);
-  font-family: var(--lafke-font-sans);
-  text-align: center;
-}
-.lafke-empty__icon {
-  display: inline-flex;
-  color: var(--lafke-primary);
-}
 .lafke-empty[data-tone="error"] .lafke-empty__icon {
   color: var(--lafke-danger);
-}
-.lafke-empty__title {
-  margin: calc(var(--lafke-spacing) * 2) 0 0;
-  font-size: var(--lafke-text-base);
-  font-weight: 500;
-  line-height: var(--lafke-text-base--line-height);
-}
-.lafke-empty__description {
-  margin: 0;
-  color: var(--lafke-text-muted);
-  font-size: var(--lafke-text-sm);
-  line-height: var(--lafke-text-sm--line-height);
-}
-.lafke-empty__action {
-  margin-top: calc(var(--lafke-spacing) * 3);
 }

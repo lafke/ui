@@ -1,3 +1,5 @@
+import { cn } from "../../utils/cn";
+import { dialogBackdropClasses, dialogClasses } from "../../utils/slots";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { CornerDownLeft, FileCode } from "lucide-react";
 import {
@@ -11,8 +13,6 @@ import {
 } from "react";
 import { hasCommandModifier, matchesHotkey, parseHotkey } from "../../utils/hotkey";
 import { KeyboardKey } from "../keyboard-key";
-import "../dialog/dialog.css";
-import "./command-palette.css";
 
 export interface Command {
   id: string;
@@ -137,15 +137,18 @@ export function CommandPalette({
         </BaseDialog.Trigger>
       ) : null}
       <BaseDialog.Portal>
-        <BaseDialog.Backdrop className="lafke-dialog__backdrop" />
+        <BaseDialog.Backdrop className={dialogBackdropClasses} />
         <BaseDialog.Popup
-          className="lafke-dialog lafke-command"
+          className={cn(
+            dialogClasses,
+            "lafke-command translate-y-0 top-1/5 p-0 w-[min(480px,calc(100vw_-_32px))] data-[detailed]:w-[min(640px,_calc(100vw_-_32px))]",
+          )}
           aria-label="Command palette"
           data-detailed={detailed ? "" : undefined}
         >
-          <div className="lafke-command__search">
+          <div className="lafke-command__search flex items-center gap-3 m-2 py-0 px-3 border border-solid border-lafke-line rounded-md focus-within:border-lafke-primary">
             <input
-              className="lafke-command__input"
+              className="lafke-command__input box-content placeholder:[color:GrayText] py-px px-0.5 flex-1 h-10 border-0 outline-none bg-transparent text-lafke-default font-lafke-sans font-normal text-sm"
               role="combobox"
               aria-expanded="true"
               aria-controls={listId}
@@ -169,37 +172,52 @@ export function CommandPalette({
             <KeyboardKey bordered={false}>Esc</KeyboardKey>
           </div>
           {results.length === 0 ? (
-            <div className="lafke-command__empty">
-              <p className="lafke-command__empty-title">No commands found</p>
+            <div className="lafke-command__empty py-10 px-4 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-sm leading-[normal] text-center">
+              <p className="lafke-command__empty-title mb-2 text-lafke-default text-sm leading-[normal] font-medium">
+                No commands found
+              </p>
               <p>Try a different search term.</p>
             </div>
           ) : (
             <div className="lafke-command__group">
-              <p className="lafke-command__heading">{heading}</p>
-              <ul role="listbox" id={listId} className="lafke-command__list">
+              <p className="lafke-command__heading m-0 pt-3 pb-1 px-5 text-lafke-muted text-xs leading-[normal] tracking-wider uppercase">
+                {heading}
+              </p>
+              <ul
+                role="listbox"
+                id={listId}
+                className="lafke-command__list m-0 pt-1 pb-2 px-2 list-none"
+              >
                 {results.map((command, index) => (
                   <li
                     key={command.id}
                     id={`${listId}-${index}`}
                     role="option"
                     aria-selected={index === current}
-                    className="lafke-command__item"
+                    className="lafke-command__item flex items-center justify-between h-9 py-0 px-3 rounded-md text-lafke-default text-sm leading-[normal] cursor-pointer data-[detailed]:items-start data-[detailed]:gap-3 data-[detailed]:h-auto data-[detailed]:p-3.5"
                     data-detailed={command.description ? "" : undefined}
                     onPointerMove={() => setActive(index)}
                     onClick={() => choose(command)}
                   >
                     {command.description ? (
                       <>
-                        <span className="lafke-command__icon" aria-hidden="true">
+                        <span
+                          className="lafke-command__icon inline-flex flex-none items-center justify-center size-6 text-lafke-default"
+                          aria-hidden="true"
+                        >
                           {command.icon ?? <FileCode size={16} />}
                         </span>
-                        <span className="lafke-command__text">
-                          <span className="lafke-command__label">{command.label}</span>
-                          <span className="lafke-command__description">{command.description}</span>
+                        <span className="lafke-command__text flex flex-1 flex-col gap-1 min-w-0">
+                          <span className="lafke-command__label text-lafke-default text-base font-medium">
+                            {command.label}
+                          </span>
+                          <span className="lafke-command__description text-lafke-muted text-sm">
+                            {command.description}
+                          </span>
                         </span>
                         <CornerDownLeft
                           size={16}
-                          className="lafke-command__enter"
+                          className="lafke-command__enter flex-none mt-1 invisible"
                           aria-hidden="true"
                         />
                       </>
@@ -214,7 +232,10 @@ export function CommandPalette({
               </ul>
             </div>
           )}
-          <div className="lafke-command__footer" aria-hidden="true">
+          <div
+            className="lafke-command__footer flex gap-4 py-2.5 px-5 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-xs leading-[normal]"
+            aria-hidden="true"
+          >
             <span>↑ ↓ Navigate</span>
             <span>{detailed ? "↵ Open" : "↵ Select"}</span>
             <span>Esc Close</span>

@@ -1,8 +1,16 @@
+import { cn } from "../../utils/cn";
+import {
+  controlClasses,
+  controlIconClasses,
+  popupPositionerClasses,
+  selectPopupClasses,
+  selectItemClasses,
+  selectCheckClasses,
+} from "../../utils/slots";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { Check, ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { Field } from "../field";
-import "./select.css";
 
 export interface Option {
   value: string;
@@ -57,27 +65,30 @@ export function Select({
         >
           <BaseSelect.Trigger
             id={triggerId}
-            className="lafke-control lafke-select__trigger"
+            className={cn(controlClasses, "lafke-select__trigger justify-between cursor-pointer")}
             aria-labelledby={labelId}
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
           >
-            <BaseSelect.Value className="lafke-select__value" placeholder={placeholder} />
-            <BaseSelect.Icon className="lafke-control__icon">
+            <BaseSelect.Value
+              className="lafke-select__value data-[placeholder]:text-lafke-muted"
+              placeholder={placeholder}
+            />
+            <BaseSelect.Icon className={controlIconClasses}>
               <ChevronDown size={16} aria-hidden="true" />
             </BaseSelect.Icon>
           </BaseSelect.Trigger>
           <BaseSelect.Portal>
-            <BaseSelect.Positioner sideOffset={4} className="lafke-popup-positioner">
-              <BaseSelect.Popup className="lafke-select__popup">
+            <BaseSelect.Positioner sideOffset={4} className={popupPositionerClasses}>
+              <BaseSelect.Popup className={selectPopupClasses}>
                 <BaseSelect.List>
                   {options.map((option) => (
                     <BaseSelect.Item
                       key={option.value}
                       value={option.value}
-                      className="lafke-select__item"
+                      className={selectItemClasses}
                     >
-                      <BaseSelect.ItemIndicator className="lafke-select__check">
+                      <BaseSelect.ItemIndicator className={selectCheckClasses}>
                         <Check size={14} aria-hidden="true" />
                       </BaseSelect.ItemIndicator>
                       <BaseSelect.ItemText>{option.label}</BaseSelect.ItemText>

@@ -1,9 +1,8 @@
 import { ChevronRight } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { cx } from "../../utils/cx";
+import { cn } from "../../utils/cn";
 import { Skeleton } from "../skeleton";
 import { initials } from "../avatar/avatar";
-import "./list-item.css";
 
 export interface ListItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "title"> {
   title: ReactNode;
@@ -28,16 +27,22 @@ export function ListItem({
   return (
     <button
       type={type}
-      className={cx("lafke-list-item", className)}
+      className={cn(
+        "lafke-list-item flex items-center gap-4 box-border w-full p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans text-left cursor-pointer enabled:hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1 data-[selected]:border-lafke-primary data-[selected]:bg-lafke-brand-50 disabled:text-lafke-disabled disabled:cursor-not-allowed",
+        className,
+      )}
       aria-current={selected || undefined}
       aria-busy={loading || undefined}
       data-selected={selected ? "" : undefined}
       {...props}
     >
-      <span className="lafke-list-item__leading" aria-hidden="true">
+      <span
+        className="lafke-list-item__leading inline-flex flex-none items-center justify-center size-8 rounded-md bg-lafke-brand-50 text-lafke-primary text-xs leading-[normal] font-medium"
+        aria-hidden="true"
+      >
         {lead}
       </span>
-      <span className="lafke-list-item__text">
+      <span className="lafke-list-item__text flex flex-1 flex-col gap-1 min-w-0">
         {loading ? (
           <>
             <Skeleton width="55%" />
@@ -45,14 +50,20 @@ export function ListItem({
           </>
         ) : (
           <>
-            <span className="lafke-list-item__title">{title}</span>
+            <span className="lafke-list-item__title text-sm font-medium">{title}</span>
             {description ? (
-              <span className="lafke-list-item__description">{description}</span>
+              <span className="lafke-list-item__description text-lafke-muted text-xs">
+                {description}
+              </span>
             ) : null}
           </>
         )}
       </span>
-      <ChevronRight className="lafke-list-item__chevron" size={16} aria-hidden="true" />
+      <ChevronRight
+        className="lafke-list-item__chevron flex-none text-lafke-primary"
+        size={16}
+        aria-hidden="true"
+      />
     </button>
   );
 }

@@ -1,105 +1,4 @@
-.lafke-code {
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: calc(var(--lafke-spacing) * 5) 0 0;
-  border-radius: var(--lafke-radius-lg);
-  background: var(--lafke-brand-950);
-  color: #fff;
-  font-family: var(--lafke-font-mono);
-  font-size: var(--lafke-text-sm);
-  line-height: var(--lafke-text-sm--line-height);
-}
-.lafke-code__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 5);
-  color: var(--lafke-brand-200);
-  font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
-}
-/* Only the code scrolls sideways, so the language and the copy button stay put. */
-.lafke-code__pre {
-  margin: 0;
-  overflow-x: auto;
-  padding: 0 calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 6);
-  font: inherit;
-}
-.lafke-code__pre:focus-visible {
-  outline: 2px solid var(--lafke-brand-300);
-  outline-offset: -4px;
-}
-
-.lafke-code__copy {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(var(--lafke-spacing) * 2);
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #fff;
-  font: 400 var(--lafke-text-xs)/var(--lafke-text-xs--line-height) var(--lafke-font-sans);
-  cursor: pointer;
-  transition: color 150ms var(--lafke-ease-in-out);
-}
-.lafke-code__copy:hover {
-  color: var(--lafke-brand-300);
-}
-.lafke-code__copy:focus-visible {
-  outline: 2px solid var(--lafke-brand-300);
-  outline-offset: 2px;
-  border-radius: var(--lafke-radius-sm);
-}
-.lafke-code__icons {
-  position: relative;
-  flex: none;
-  width: calc(var(--lafke-spacing) * 4.5);
-  height: calc(var(--lafke-spacing) * 4.5);
-}
-.lafke-code__icon {
-  position: absolute;
-  inset: 0;
-  transition:
-    opacity 200ms var(--lafke-ease-out),
-    transform 200ms var(--lafke-ease-out);
-}
-.lafke-code__icon--check {
-  opacity: 0;
-  transform: scale(0.5);
-}
-.lafke-code[data-copied] .lafke-code__icon--copy {
-  opacity: 0;
-  transform: scale(0.5);
-}
-.lafke-code[data-copied] .lafke-code__icon--check {
-  opacity: 1;
-  transform: none;
-}
-/* Both words share one grid cell, so the button is as wide as the longer one and the first
-   letter stays in the same place whichever word shows. */
-.lafke-code__label {
-  display: inline-grid;
-  text-align: left;
-}
-.lafke-code__word {
-  grid-area: 1 / 1;
-  transition: opacity 200ms var(--lafke-ease-out);
-}
-.lafke-code__word--copied,
-.lafke-code[data-copied] .lafke-code__word--copy {
-  opacity: 0;
-}
-.lafke-code[data-copied] .lafke-code__word--copied {
-  opacity: 1;
-}
-
 /* One command: a prompt, the command, and an icon-only button. */
-.lafke-code[data-inline] {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--lafke-spacing) * 4);
-  padding: calc(var(--lafke-spacing) * 3.5) calc(var(--lafke-spacing) * 4)
-    calc(var(--lafke-spacing) * 3.5) calc(var(--lafke-spacing) * 5);
-}
 .lafke-code[data-inline] .lafke-code__prompt {
   color: var(--lafke-brand-300);
   user-select: none;
@@ -108,19 +7,11 @@
   flex: 1;
   min-width: 0;
   padding: 0;
-  font-size: var(--lafke-text-base);
-  line-height: var(--lafke-text-base--line-height);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
 }
 .lafke-code[data-inline] .lafke-code__copy--icon {
-  width: calc(var(--lafke-spacing) * 6);
-  height: calc(var(--lafke-spacing) * 6);
+  width: calc(var(--spacing) * 6);
+  height: calc(var(--spacing) * 6);
   justify-content: center;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lafke-code__icon,
-  .lafke-code__word,
-  .lafke-code__copy {
-    transition: none;
-  }
 }

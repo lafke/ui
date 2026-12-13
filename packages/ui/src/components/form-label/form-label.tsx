@@ -1,6 +1,5 @@
 import type { LabelHTMLAttributes, ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./form-label.css";
+import { cn } from "../../utils/cn";
 
 export interface FormLabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
   required?: boolean;
@@ -26,11 +25,14 @@ export function FormLabel({
   const hint = error ?? description ?? (optional ? "Optional" : null);
   return (
     <div
-      className={cx("lafke-form-label", className)}
+      className={cn("lafke-form-label font-lafke-sans", className)}
       data-disabled={disabled ? "" : undefined}
       data-invalid={error ? "" : undefined}
     >
-      <label className="lafke-form-label__text" {...props}>
+      <label
+        className="lafke-form-label__text block text-lafke-default text-sm font-medium"
+        {...props}
+      >
         {children}
         {required ? (
           <span className="lafke-form-label__required" aria-hidden="true">
@@ -39,7 +41,9 @@ export function FormLabel({
           </span>
         ) : null}
       </label>
-      {hint ? <p className="lafke-form-label__hint">{hint}</p> : null}
+      {hint ? (
+        <p className="lafke-form-label__hint m-0 mt-2 text-lafke-muted text-xs">{hint}</p>
+      ) : null}
     </div>
   );
 }

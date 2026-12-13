@@ -36,7 +36,7 @@ export const Variants: Story = {
     <div style={{ display: "grid", gap: 24, justifyItems: "start" }}>
       {variants.map((variant) => (
         <div key={variant} style={{ display: "flex", gap: 32, alignItems: "center" }}>
-          <code style={{ width: 120, fontSize: 12 }}>{variant}</code>
+          <code style={{ fontFamily: "monospace", width: 120, fontSize: 12 }}>{variant}</code>
           <BrandBadge {...args} kind="powered-by" variant={variant} />
           <BrandBadge {...args} kind="scanned-by" variant={variant} />
         </div>

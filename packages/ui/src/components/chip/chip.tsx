@@ -1,7 +1,6 @@
 import { X } from "lucide-react";
 import type { ButtonHTMLAttributes } from "react";
-import { cx } from "../../utils/cx";
-import "./chip.css";
+import { cn } from "../../utils/cn";
 
 export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   selected?: boolean;
@@ -18,10 +17,16 @@ export function Chip({
   ...props
 }: ChipProps) {
   return (
-    <span className="lafke-chip-wrap" data-removable={onRemove ? "" : undefined}>
+    <span
+      className="lafke-chip-wrap relative inline-flex items-center"
+      data-removable={onRemove ? "" : undefined}
+    >
       <button
         type={type}
-        className={cx("lafke-chip", className)}
+        className={cn(
+          "lafke-chip inline-flex items-center box-border h-8 py-0 px-3.5 border border-solid border-lafke-line rounded-2xl bg-lafke-surface text-lafke-primary font-lafke-sans font-normal text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1 data-[selected]:border-lafke-primary data-[selected]:bg-lafke-primary data-[selected]:text-lafke-on-primary disabled:bg-lafke-surface-muted disabled:text-lafke-disabled disabled:cursor-not-allowed",
+          className,
+        )}
         aria-pressed={selected}
         data-selected={selected ? "" : undefined}
         {...props}
@@ -31,7 +36,7 @@ export function Chip({
       {onRemove ? (
         <button
           type="button"
-          className="lafke-chip__remove"
+          className="lafke-chip__remove absolute right-2.5 inline-flex p-0 border-0 bg-transparent text-lafke-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:rounded-full"
           aria-label={`Remove ${typeof children === "string" ? children : "chip"}`}
           disabled={props.disabled}
           onClick={onRemove}

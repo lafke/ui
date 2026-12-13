@@ -1,45 +1,3 @@
-.lafke-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: calc(var(--lafke-spacing) * 3);
-  box-sizing: border-box;
-  padding: calc(var(--lafke-spacing) * 3.5) calc(var(--lafke-spacing) * 4);
-  border-radius: var(--lafke-radius-lg);
-  font-family: var(--lafke-font-sans);
-  --banner-color: var(--lafke-info);
-  --banner-bg: var(--lafke-info-subtle);
-  background: var(--banner-bg);
-  color: var(--banner-color);
-}
-.lafke-banner[data-tone="success"] {
-  --banner-color: var(--lafke-success);
-  --banner-bg: var(--lafke-success-subtle);
-}
-.lafke-banner[data-tone="warning"] {
-  --banner-color: var(--lafke-warning);
-  --banner-bg: var(--lafke-warning-subtle);
-}
-.lafke-banner[data-tone="error"] {
-  --banner-color: var(--lafke-danger);
-  --banner-bg: var(--lafke-danger-subtle);
-}
-.lafke-banner__icon {
-  flex: none;
-}
-.lafke-banner__body {
-  flex: 1;
-  min-width: 0;
-}
-.lafke-banner__title {
-  margin: 0;
-  font-size: var(--lafke-text-sm);
-  line-height: var(--lafke-text-sm--line-height);
-}
-.lafke-banner__action {
-  margin-top: var(--lafke-spacing);
-  font-size: var(--lafke-text-xs);
-  line-height: var(--lafke-text-xs--line-height);
-}
 .lafke-banner__action a,
 .lafke-banner__action button {
   padding: 0;
@@ -49,16 +7,4 @@
   font: inherit;
   text-decoration: none;
   cursor: pointer;
-}
-.lafke-banner__close {
-  display: inline-flex;
-  padding: var(--lafke-spacing);
-  border: 0;
-  border-radius: var(--lafke-radius-sm);
-  background: transparent;
-  color: var(--lafke-text);
-  cursor: pointer;
-}
-.lafke-banner__close:focus-visible {
-  outline: 2px solid var(--lafke-focus-ring);
 }

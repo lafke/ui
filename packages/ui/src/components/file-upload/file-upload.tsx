@@ -1,9 +1,8 @@
 import { ArrowUp } from "lucide-react";
 import { useRef, useState, type DragEvent } from "react";
-import { cx } from "../../utils/cx";
+import { cn } from "../../utils/cn";
 import { Button } from "../button";
 import { Progress } from "../progress";
-import "./file-upload.css";
 
 export interface FileUploadProps {
   title?: string;
@@ -46,7 +45,10 @@ export function FileUpload({
 
   return (
     <div
-      className={cx("lafke-upload", className)}
+      className={cn(
+        "lafke-upload flex flex-col items-center gap-2 box-border p-6 border border-solid border-lafke-line rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans text-center data-[dragging]:border-lafke-primary data-[invalid]:border-lafke-danger data-[disabled]:bg-lafke-surface-muted data-[disabled]:text-lafke-disabled",
+        className,
+      )}
       data-dragging={dragging ? "" : undefined}
       data-invalid={error ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
@@ -57,14 +59,16 @@ export function FileUpload({
       onDragLeave={() => setDragging(false)}
       onDrop={drop}
     >
-      <ArrowUp size={20} className="lafke-upload__icon" aria-hidden="true" />
-      <p className="lafke-upload__title">{uploading ? `Uploading ${uploading.name}…` : title}</p>
-      {hint ? <p className="lafke-upload__hint">{hint}</p> : null}
+      <ArrowUp size={20} className="lafke-upload__icon text-lafke-primary" aria-hidden="true" />
+      <p className="lafke-upload__title m-0 mt-1 text-sm font-medium">
+        {uploading ? `Uploading ${uploading.name}…` : title}
+      </p>
+      {hint ? <p className="lafke-upload__hint m-0 mb-2 text-lafke-muted text-xs">{hint}</p> : null}
       {uploading ? (
         <Progress
           aria-label={`Uploading ${uploading.name}`}
           value={uploading.percent}
-          className="lafke-upload__progress"
+          className="lafke-upload__progress w-full"
           showValue
         />
       ) : (
@@ -78,7 +82,7 @@ export function FileUpload({
         </Button>
       )}
       {error ? (
-        <p className="lafke-upload__error" role="alert">
+        <p className="lafke-upload__error m-0 text-lafke-danger text-xs" role="alert">
           {error}
         </p>
       ) : null}

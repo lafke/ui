@@ -1,6 +1,5 @@
 import type { HTMLAttributes } from "react";
-import { cx } from "../../utils/cx";
-import "./button-group.css";
+import { cn } from "../../utils/cn";
 
 export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** Lay the buttons out in a row (the default) or a column. */
@@ -25,7 +24,10 @@ export function ButtonGroup({
   return (
     <div
       role="group"
-      className={cx("lafke-button-group", className)}
+      className={cn(
+        "lafke-button-group inline-flex items-center gap-2 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[attached]:gap-0",
+        className,
+      )}
       data-orientation={orientation}
       data-attached={attached ? "" : undefined}
       {...props}

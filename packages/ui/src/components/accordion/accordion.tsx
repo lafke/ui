@@ -1,13 +1,24 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { ChevronDown, Minus, Plus } from "lucide-react";
 import { createContext, useContext, type ComponentProps, type ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./accordion.css";
+import { cn } from "../../utils/cn";
 
 export type AccordionVariant = "default" | "minimal";
 export type AccordionSize = "small" | "medium" | "large";
 
-const VariantContext = createContext<AccordionVariant>("default");
+const toggleIcon =
+  "absolute inset-0 transition-[scale,rotate,opacity] duration-200 ease-out motion-reduce:transition-none";
+
+const sizes = {
+  small: { title: "text-sm", body: "text-sm" },
+  medium: { title: "text-base", body: "text-sm" },
+  large: { title: "text-lg lg:text-xl", body: "text-base" },
+} satisfies Record<AccordionSize, { title: string; body: string }>;
+
+const AccordionContext = createContext<{ variant: AccordionVariant; size: AccordionSize }>({
+  variant: "default",
+  size: "small",
+});
 
 export interface AccordionProps extends Omit<
   ComponentProps<typeof BaseAccordion.Root>,
@@ -33,22 +44,25 @@ export interface AccordionProps extends Omit<
 export function Accordion({
   variant = "default",
   bordered = true,
-  size,
+  size = variant === "minimal" ? "medium" : "small",
   multiple = false,
   className,
   ...props
 }: AccordionProps) {
   return (
-    <VariantContext.Provider value={variant}>
+    <AccordionContext.Provider value={{ variant, size }}>
       <BaseAccordion.Root
         multiple={multiple}
-        className={cx("lafke-accordion", className)}
+        className={cn(
+          "lafke-accordion flex flex-col gap-3 font-lafke-sans data-[variant=minimal]:gap-2",
+          className,
+        )}
         data-variant={variant}
-        data-size={size ?? (variant === "minimal" ? "medium" : "small")}
+        data-size={size}
         data-bordered={bordered && variant === "default" ? "" : undefined}
         {...props}
       />
-    </VariantContext.Provider>
+    </AccordionContext.Provider>
   );
 }
 
@@ -62,24 +76,60 @@ export interface AccordionItemProps extends Omit<
 }
 
 export function AccordionItem({ title, children, className, ...props }: AccordionItemProps) {
-  const variant = useContext(VariantContext);
+  const { variant, size } = useContext(AccordionContext);
   return (
-    <BaseAccordion.Item className={cx("lafke-accordion__item", className)} {...props}>
-      <BaseAccordion.Header className="lafke-accordion__header">
-        <BaseAccordion.Trigger className="lafke-accordion__trigger">
-          <span className="lafke-accordion__title">{title}</span>
+    <BaseAccordion.Item
+      className={cn("lafke-accordion__item overflow-hidden rounded-lg bg-lafke-surface", className)}
+      {...props}
+    >
+      <BaseAccordion.Header className="lafke-accordion__header m-0">
+        <BaseAccordion.Trigger
+          className={cn(
+            "lafke-accordion__trigger group/trigger flex items-center justify-between gap-3 box-border w-full min-h-14 py-0 px-5 border-0 rounded-lg bg-transparent text-lafke-default font-lafke-sans font-medium text-left cursor-pointer transition-[background-color] duration-150 ease-in-out focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
+            sizes[size].title,
+          )}
+        >
+          <span className="lafke-accordion__title flex-1">{title}</span>
           {variant === "minimal" ? (
-            <span className="lafke-accordion__toggle" aria-hidden="true">
-              <Plus size={20} className="lafke-accordion__plus" />
-              <Minus size={20} className="lafke-accordion__minus" />
+            <span
+              className="lafke-accordion__toggle relative flex-none size-5 text-lafke-primary"
+              aria-hidden="true"
+            >
+              <Plus
+                size={20}
+                className={cn(
+                  "lafke-accordion__plus",
+                  toggleIcon,
+                  "group-data-panel-open/trigger:scale-50 group-data-panel-open/trigger:rotate-90 group-data-panel-open/trigger:opacity-0",
+                )}
+              />
+              <Minus
+                size={20}
+                className={cn(
+                  "lafke-accordion__minus",
+                  toggleIcon,
+                  "opacity-0 scale-50 -rotate-90 group-data-panel-open/trigger:scale-100 group-data-panel-open/trigger:rotate-0 group-data-panel-open/trigger:opacity-100",
+                )}
+              />
             </span>
           ) : (
-            <ChevronDown className="lafke-accordion__chevron" size={16} aria-hidden="true" />
+            <ChevronDown
+              className="lafke-accordion__chevron flex-none text-lafke-primary transition-[rotate] group-data-panel-open/trigger:rotate-180 motion-reduce:transition-none duration-150 ease-in-out"
+              size={16}
+              aria-hidden="true"
+            />
           )}
         </BaseAccordion.Trigger>
       </BaseAccordion.Header>
-      <BaseAccordion.Panel className="lafke-accordion__panel">
-        <div className="lafke-accordion__content">{children}</div>
+      <BaseAccordion.Panel className="lafke-accordion__panel overflow-hidden h-(--accordion-panel-height) data-starting-style:h-0 data-ending-style:h-0 transition-[height] motion-reduce:transition-none duration-150 ease-in-out">
+        <div
+          className={cn(
+            "lafke-accordion__content pt-0 pb-5 px-5 text-lafke-muted",
+            sizes[size].body,
+          )}
+        >
+          {children}
+        </div>
       </BaseAccordion.Panel>
     </BaseAccordion.Item>
   );

@@ -1,10 +1,18 @@
+import { cn } from "../../utils/cn";
+import {
+  controlClasses,
+  controlInputClasses,
+  comboboxTriggerClasses,
+  popupPositionerClasses,
+  selectPopupClasses,
+  selectItemClasses,
+  selectCheckClasses,
+} from "../../utils/slots";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Check, ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { Field } from "../field";
 import type { Option } from "../select";
-import "../select/select.css";
-import "./combobox.css";
 
 export interface ComboboxProps {
   label: ReactNode;
@@ -53,28 +61,28 @@ export function Combobox({
           onValueChange={(next) => onValueChange?.((next as Option | null) ?? null)}
           {...state}
         >
-          <div className="lafke-control lafke-combobox">
+          <div className={cn(controlClasses, "lafke-combobox pr-2")}>
             <BaseCombobox.Input
               id={inputId}
-              className="lafke-control__input"
+              className={controlInputClasses}
               placeholder={placeholder}
               aria-invalid={invalid || undefined}
               aria-describedby={describedBy}
             />
-            <BaseCombobox.Trigger className="lafke-combobox__trigger" aria-label="Show options">
+            <BaseCombobox.Trigger className={comboboxTriggerClasses} aria-label="Show options">
               <ChevronDown size={16} aria-hidden="true" />
             </BaseCombobox.Trigger>
           </div>
           <BaseCombobox.Portal>
-            <BaseCombobox.Positioner sideOffset={4} className="lafke-popup-positioner">
-              <BaseCombobox.Popup className="lafke-select__popup">
-                <BaseCombobox.Empty className="lafke-combobox__empty">
+            <BaseCombobox.Positioner sideOffset={4} className={popupPositionerClasses}>
+              <BaseCombobox.Popup className={selectPopupClasses}>
+                <BaseCombobox.Empty className="lafke-combobox__empty p-3 text-lafke-muted font-lafke-sans font-normal text-sm">
                   No results found.
                 </BaseCombobox.Empty>
                 <BaseCombobox.List>
                   {(item: Option) => (
-                    <BaseCombobox.Item key={item.value} value={item} className="lafke-select__item">
-                      <BaseCombobox.ItemIndicator className="lafke-select__check">
+                    <BaseCombobox.Item key={item.value} value={item} className={selectItemClasses}>
+                      <BaseCombobox.ItemIndicator className={selectCheckClasses}>
                         <Check size={14} aria-hidden="true" />
                       </BaseCombobox.ItemIndicator>
                       {item.label}

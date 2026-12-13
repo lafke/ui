@@ -1,7 +1,12 @@
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../utils/cx";
+import { cn } from "../../utils/cn";
 import { Badge, type BadgeTone } from "../badge";
-import "./drift-diff.css";
+
+const driftClasses =
+  "lafke-drift overflow-hidden border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans";
+const driftValueClasses =
+  "lafke-drift__value flex gap-2.5 py-0 px-2 rounded-sm font-lafke-mono font-normal text-sm no-underline [overflow-wrap:anywhere] data-[kind=before]:bg-lafke-danger-subtle data-[kind=before]:text-lafke-danger data-[kind=after]:bg-lafke-success-subtle data-[kind=after]:text-lafke-success";
+const driftSrClasses = "lafke-drift__sr absolute size-px overflow-hidden [clip-path:inset(50%)]";
 
 export type DriftStatus = "added" | "removed" | "changed";
 
@@ -47,48 +52,61 @@ export function DriftDiff({
 }: DriftDiffProps) {
   if (entries.length === 0) {
     return (
-      <section className={cx("lafke-drift", className)} data-empty="" {...props}>
-        <p className="lafke-drift__empty">{emptyMessage}</p>
+      <section className={cn(driftClasses, className)} data-empty="" {...props}>
+        <p className="lafke-drift__empty m-0 py-8 px-4 text-lafke-muted text-sm text-center">
+          {emptyMessage}
+        </p>
       </section>
     );
   }
   return (
-    <section className={cx("lafke-drift", className)} {...props}>
-      <ul className="lafke-drift__list">
+    <section className={cn(driftClasses, className)} {...props}>
+      <ul className="lafke-drift__list m-0 p-0 list-none">
         {entries.map((entry, index) => {
           const { tone, label } = statusTone[entry.status];
           return (
             <li key={index} className="lafke-drift__entry">
-              <div className="lafke-drift__header">
-                <span className="lafke-drift__name">{entry.name}</span>
+              <div className="lafke-drift__header flex items-center gap-3 py-3 px-4 bg-lafke-brand-50">
+                <span className="lafke-drift__name text-sm font-medium">{entry.name}</span>
                 {entry.ecosystem ? (
-                  <span className="lafke-drift__ecosystem">{entry.ecosystem}</span>
+                  <span className="lafke-drift__ecosystem flex-1 text-lafke-muted text-xs">
+                    {entry.ecosystem}
+                  </span>
                 ) : null}
-                <Badge tone={tone} className="lafke-drift__badge">
+                <Badge tone={tone} className="lafke-drift__badge h-5.5 py-0 px-2.5 leading-5">
                   {label}
                 </Badge>
               </div>
               {entry.changes?.length ? (
-                <dl className="lafke-drift__changes">
+                <dl className="lafke-drift__changes m-0 py-1 px-0">
                   {entry.changes.map((change, i) => (
-                    <div key={i} className="lafke-drift__change">
+                    <div
+                      key={i}
+                      className="lafke-drift__change grid [grid-template-columns:calc(var(--spacing)_*_40)_minmax(0,_1fr)] gap-4 py-1.5 px-4"
+                    >
                       <dt>{change.field}</dt>
                       <dd>
                         {change.before !== undefined ? (
-                          <del className="lafke-drift__value" data-kind="before">
-                            <span className="lafke-drift__mark" aria-hidden="true">
+                          <del className={driftValueClasses} data-kind="before">
+                            <span
+                              className="lafke-drift__mark flex-none w-2.5 select-none"
+                              aria-hidden="true"
+                            >
                               −
                             </span>
-                            <span className="lafke-drift__sr">was </span>
+                            <span className={driftSrClasses}>was </span>
                             {change.before}
                           </del>
                         ) : null}
                         {change.after !== undefined ? (
-                          <ins className="lafke-drift__value" data-kind="after">
-                            <span className="lafke-drift__mark" aria-hidden="true">
+                          <ins className={driftValueClasses} data-kind="after">
+                            <span
+                              className="lafke-drift__mark flex-none w-2.5 select-none"
+                              aria-hidden="true"
+                            >
                               +
                             </span>
-                            <span className="lafke-drift__sr">now </span>
+                            <span className={driftSrClasses}>now </span>
                             {change.after}
                           </ins>
                         ) : null}

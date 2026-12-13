@@ -1,7 +1,7 @@
+import { controlIconClasses } from "../../utils/slots";
 import { Clock } from "lucide-react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { TextField } from "../text-field";
-import "./time-picker-field.css";
 
 export interface TimePickerFieldProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -19,7 +19,7 @@ export function TimePickerField(props: TimePickerFieldProps) {
       {...props}
       type="time"
       className={props.className}
-      endAdornment={<Clock size={16} className="lafke-control__icon" aria-hidden="true" />}
+      endAdornment={<Clock size={16} className={controlIconClasses} aria-hidden="true" />}
     />
   );
 }

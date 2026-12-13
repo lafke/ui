@@ -1,6 +1,6 @@
+import { skeletonClasses } from "../../utils/slots";
 import type { CSSProperties, HTMLAttributes } from "react";
-import { cx } from "../../utils/cx";
-import "./skeleton.css";
+import { cn } from "../../utils/cn";
 
 export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   /** One bar, or a preset: three lines of text, a card, or table rows. */
@@ -9,6 +9,11 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
   height?: CSSProperties["height"];
 }
 
+const groupTypes = {
+  text: "lafke-skeleton-group--text",
+  card: "lafke-skeleton-group--card",
+  table: "lafke-skeleton-group--table gap-0",
+} as const;
 const textWidths = ["100%", "85%", "60%"];
 
 export function Skeleton({
@@ -19,31 +24,39 @@ export function Skeleton({
   style,
   ...props
 }: SkeletonProps) {
-  const shared = { className: cx("lafke-skeleton", className), "aria-hidden": true } as const;
+  const shared = { className: cn(skeletonClasses, className), "aria-hidden": true } as const;
   if (type === "line") {
     return <div {...shared} style={{ width, height, ...style }} {...props} />;
   }
   return (
     <div
-      className={`lafke-skeleton-group lafke-skeleton-group--${type}`}
+      className={cn("lafke-skeleton-group flex flex-col gap-3", groupTypes[type], className)}
       aria-busy="true"
       style={style}
       {...props}
     >
       {type === "text" &&
-        textWidths.map((w) => <div key={w} className="lafke-skeleton" style={{ width: w }} />)}
+        textWidths.map((w) => <div key={w} className={skeletonClasses} style={{ width: w }} />)}
       {type === "card" && (
         <>
-          <div className="lafke-skeleton lafke-skeleton--block" />
-          <div className="lafke-skeleton" style={{ width: "66%" }} />
-          <div className="lafke-skeleton" style={{ width: "88%" }} />
+          <div
+            className={cn(
+              skeletonClasses,
+              "lafke-skeleton--block h-[80px] rounded-md bg-lafke-brand-50",
+            )}
+          />
+          <div className={skeletonClasses} style={{ width: "66%" }} />
+          <div className={skeletonClasses} style={{ width: "88%" }} />
         </>
       )}
       {type === "table" &&
         [0, 1, 2, 3].map((row) => (
-          <div key={row} className="lafke-skeleton-row">
-            <div className="lafke-skeleton" style={{ width: "60%" }} />
-            <div className="lafke-skeleton" style={{ width: "30%" }} />
+          <div
+            key={row}
+            className="lafke-skeleton-row flex justify-between gap-6 py-3 px-0 border-0 border-b border-solid border-b-lafke-line"
+          >
+            <div className={cn(skeletonClasses, "flex-1")} style={{ width: "60%" }} />
+            <div className={skeletonClasses} style={{ width: "30%" }} />
           </div>
         ))}
     </div>

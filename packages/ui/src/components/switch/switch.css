@@ -1,59 +1,5 @@
-.lafke-switch {
-  display: inline-flex;
-  align-items: center;
-  /* The label's baseline would come from the box, and an empty box and a checked one differ,
-     so the text moved when toggled. Aligning by the middle removes that dependence. */
-  vertical-align: middle;
-  gap: calc(var(--lafke-spacing) * 2.5);
-  color: var(--lafke-text);
-  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
-  cursor: pointer;
-}
-.lafke-switch[data-disabled] {
-  color: var(--lafke-text-disabled);
-  cursor: not-allowed;
-}
-.lafke-switch__track {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  box-sizing: border-box;
-  width: calc(var(--lafke-spacing) * 10);
-  height: calc(var(--lafke-spacing) * 6);
-  margin: 0;
-  padding: 3px;
-  border: 1px solid transparent;
-  border-radius: var(--lafke-radius-xl);
-  background: var(--lafke-border);
-  cursor: inherit;
-  transition: background-color 150ms var(--lafke-ease-in-out);
-}
-.lafke-switch__track:hover {
-  background: var(--lafke-text-disabled);
-}
-.lafke-switch__track:focus-visible {
-  outline: 2px solid var(--lafke-focus-ring);
-  outline-offset: 1px;
-}
-.lafke-switch__track[data-checked] {
-  background: var(--lafke-primary);
-}
 .lafke-switch[data-invalid] .lafke-switch__track {
   border-color: var(--lafke-danger);
-}
-.lafke-switch__track[data-disabled] {
-  background: var(--lafke-surface-muted);
-}
-.lafke-switch__thumb {
-  width: calc(var(--lafke-spacing) * 4);
-  height: calc(var(--lafke-spacing) * 4);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgb(14 34 72 / 0.08);
-  transition: transform 150ms var(--lafke-ease-in-out);
-}
-.lafke-switch__thumb[data-checked] {
-  transform: translateX(calc(var(--lafke-spacing) * 4));
 }
 .lafke-switch__track[data-disabled] .lafke-switch__thumb {
   background: var(--lafke-text-disabled);

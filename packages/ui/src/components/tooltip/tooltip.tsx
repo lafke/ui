@@ -1,6 +1,7 @@
+import { cn } from "../../utils/cn";
+import { popupMotion, previewMotion, popupPositionerClasses } from "../../utils/slots";
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { ReactElement, ReactNode } from "react";
-import "./tooltip.css";
 
 export interface TooltipProps {
   content: ReactNode;
@@ -24,10 +25,17 @@ export function Tooltip({
       <BaseTooltip.Root {...state}>
         <BaseTooltip.Trigger render={children} />
         <BaseTooltip.Portal>
-          <BaseTooltip.Positioner side={side} sideOffset={8} className="lafke-popup-positioner">
-            <BaseTooltip.Popup className="lafke-tooltip" data-tone={tone}>
+          <BaseTooltip.Positioner side={side} sideOffset={8} className={popupPositionerClasses}>
+            <BaseTooltip.Popup
+              className={cn(
+                "lafke-tooltip [--offset:var(--spacing)] relative box-border max-w-[280px] py-1.5 px-3 border border-solid border-(--tip-border) rounded-md bg-(--tip-bg) text-lafke-on-primary font-lafke-sans font-normal text-sm data-[tone=light]:text-lafke-default",
+                popupMotion,
+                previewMotion,
+              )}
+              data-tone={tone}
+            >
               {content}
-              <BaseTooltip.Arrow className="lafke-tooltip__arrow" />
+              <BaseTooltip.Arrow className="lafke-tooltip__arrow block relative w-3 h-1.5 overflow-clip pointer-events-none" />
             </BaseTooltip.Popup>
           </BaseTooltip.Positioner>
         </BaseTooltip.Portal>

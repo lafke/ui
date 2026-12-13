@@ -1,6 +1,6 @@
+import { popupPositionerClasses, popoverClasses } from "../../utils/slots";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import type { ReactElement, ReactNode } from "react";
-import "./popover.css";
 
 export interface PopoverProps {
   /** The element that opens the popover. It must accept a ref and props. */
@@ -26,13 +26,15 @@ export function Popover({
     <BasePopover.Root {...state}>
       <BasePopover.Trigger render={trigger} />
       <BasePopover.Portal>
-        <BasePopover.Positioner side={side} sideOffset={8} className="lafke-popup-positioner">
-          <BasePopover.Popup className="lafke-popover">
+        <BasePopover.Positioner side={side} sideOffset={8} className={popupPositionerClasses}>
+          <BasePopover.Popup className={popoverClasses}>
             {title ? (
-              <BasePopover.Title className="lafke-popover__title">{title}</BasePopover.Title>
+              <BasePopover.Title className="lafke-popover__title m-0 text-sm font-medium">
+                {title}
+              </BasePopover.Title>
             ) : null}
             {description ? (
-              <BasePopover.Description className="lafke-popover__description">
+              <BasePopover.Description className="lafke-popover__description m-0 mt-1 text-lafke-muted text-sm">
                 {description}
               </BasePopover.Description>
             ) : null}

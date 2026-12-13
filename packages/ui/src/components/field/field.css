@@ -1,46 +1,8 @@
-.lafke-field {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--lafke-spacing) * 2);
-  font-family: var(--lafke-font-sans);
-}
-
-.lafke-field__message {
-  margin: 0;
-  color: var(--lafke-text-muted);
-  font-size: var(--lafke-text-xs);
-  line-height: var(--lafke-text-xs--line-height);
-}
 .lafke-field[data-invalid] .lafke-field__message {
   color: var(--lafke-danger);
 }
 .lafke-field[data-disabled] .lafke-field__message {
   color: var(--lafke-text-disabled);
-}
-
-/* The bordered box every text-like control shares. */
-.lafke-control {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--lafke-spacing) * 2);
-  box-sizing: border-box;
-  width: 100%;
-  min-height: calc(var(--lafke-spacing) * 11);
-  padding: 0 calc(var(--lafke-spacing) * 3);
-  border: 1px solid var(--lafke-border);
-  border-radius: var(--lafke-radius-md);
-  background: var(--lafke-surface);
-  color: var(--lafke-text);
-  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
-  text-align: left;
-  /* Drop the browser's own look so only the rules here draw the box. */
-  appearance: none;
-  -webkit-appearance: none;
-  box-shadow: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.lafke-control:hover {
-  border-color: var(--lafke-primary);
 }
 /* Focus is a 2px ring with a 1px gap. The 1px border keeps its normal
    color, so the field reads as a light box inside a blue ring, not as two blue lines. */
@@ -65,39 +27,12 @@
   color: var(--lafke-text-disabled);
   cursor: not-allowed;
 }
-
-.lafke-control__input {
-  flex: 1;
-  min-width: 0;
-  height: calc(var(--lafke-spacing) * 10.5);
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-.lafke-control__input {
-  appearance: none;
-  -webkit-appearance: none;
-  box-shadow: none;
-}
 .lafke-control__input::-webkit-search-cancel-button,
 .lafke-control__input::-webkit-search-decoration,
 .lafke-control__input::-webkit-inner-spin-button,
 .lafke-control__input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   appearance: none;
-}
-.lafke-control__input::placeholder {
-  color: var(--lafke-text-muted);
-}
-.lafke-control__input:disabled {
-  cursor: not-allowed;
-}
-.lafke-control__icon {
-  flex: none;
-  color: var(--lafke-text);
 }
 /* A wrapper around an icon is a flex box, so the svg centers instead of sitting on a text baseline. */
 .lafke-control__icon:not(svg) {

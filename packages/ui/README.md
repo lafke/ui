@@ -1,0 +1,72 @@
+# @lafke/ui
+
+Lafke components for React 19. Install `@lafke/ui`, `react` and `react-dom`. Choose one CSS entry for the application.
+
+## Tailwind CSS v4
+
+Use the Tailwind Vite or PostCSS plugin with this stylesheet.
+
+```css
+@import "tailwindcss";
+@import "@lafke/ui/styles/tailwind";
+```
+
+The second import includes [tokens](https://github.com/lafke/ui/tree/main/packages/tokens),
+Markdown styles, and an explicit source path relative to the installed package.
+No application `@source` entry is needed for Lafke. The scan includes all components so Portal
+content and conditionally rendered states work. Use unprefixed Tailwind v4 utilities.
+The first import includes Tailwind Preflight. For an existing reset, import
+`tailwindcss/theme.css` and `tailwindcss/utilities.css` in their respective layers instead.
+
+## Standalone
+
+```tsx
+import "@lafke/ui/styles/standalone";
+import { Button, buttonVariants } from "@lafke/ui/components/button";
+import { SeverityBadge, cn } from "@lafke/ui";
+
+export function Scan({ pending }: { pending: boolean }) {
+  return (
+    <div className={cn("scan", pending && "scan-pending")}>
+      <SeverityBadge severity="high" />
+      <Button loading={pending}>{pending ? "Scanning…" : "Run scan"}</Button>
+      <a href="/history" className={buttonVariants({ tone: "secondary" })}>
+        History
+      </a>
+    </div>
+  );
+}
+```
+
+`@lafke/ui/styles.css` resolves to the same compiled file. Standalone omits Preflight and scopes
+generated utilities to elements carrying a Lafke class. It includes the classes used by the
+library. Supply your own CSS for custom classes. Both modes need Inter Variable and IBM Plex Mono
+from the host if you want the Storybook fonts.
+
+## Composition
+
+- Import from the root or use the component folder name, for example
+  `@lafke/ui/components/finding-card` for FindingCard and FindingRow. ESM entries share code.
+  JavaScript tree shaking and the complete stylesheet are independent.
+- Pass a string to `className`. `cn` accepts clsx inputs and resolves conflicting Tailwind classes
+  in order, including Tailwind spacing, text sizes and radii and Lafke colors, fonts and shadows. Match the state
+  modifier when changing a state. Prefer component props for tone, size and interaction.
+- `buttonVariants` returns styling only. Use Button for an action. A link must still have an
+  href and an accessible name. On Button, `loading` skips the supplied `onClick` handler and sets `aria-busy`. It does not disable native form submission. Use `disabled` to block it.
+- Preserve `lafke-*` hooks and data attributes. Select hooks by class membership, since a class
+  attribute also contains utilities. Keep application overrides in a later stylesheet.
+- Set theme variables on the document root for overlays rendered through portals. The package
+  supplies the original light theme. Applications can override semantic colors at runtime.
+
+## Shadows and motion
+
+Use `shadow-(--lafke-shadow-md)` for interactive card hover, `shadow-(--lafke-shadow-lg)`
+for floating panels and toasts, and `shadow-(--lafke-shadow-xl)` for drawers.
+The switch thumb uses `shadow-(--lafke-shadow-thumb)`. These values keep the Lafke
+shadow colors and geometry without changing the host's Tailwind shadow scale.
+
+Anchored popups use the origin supplied by Base UI. Dialogs, menus and popovers
+fade and scale over 150ms. Tooltip and HoverCard also move toward the trigger.
+Instant transitions skip the animation. Reduced motion removes scaling and sliding from
+previews, leaving a short fade. Keep custom animations such as indeterminate
+progress in the token package and use the corresponding `animate-*` utility.

@@ -1,10 +1,15 @@
+import { cn } from "../../utils/cn";
+import {
+  popupMotion,
+  controlClasses,
+  controlIconClasses,
+  popupPositionerClasses,
+} from "../../utils/slots";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { CalendarDays } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Calendar } from "../calendar";
 import { Field } from "../field";
-import "../select/select.css";
-import "./date-picker-field.css";
 
 export interface DatePickerFieldProps {
   label: ReactNode;
@@ -52,22 +57,30 @@ export function DatePickerField({
         <BasePopover.Root open={open} onOpenChange={setOpen}>
           <BasePopover.Trigger
             id={triggerId}
-            className="lafke-control lafke-date__trigger"
+            className={cn(controlClasses, "lafke-date__trigger justify-between cursor-pointer")}
             disabled={disabled}
             aria-labelledby={labelId}
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
           >
-            <span className="lafke-date__text" data-placeholder={current ? undefined : ""}>
+            <span
+              className="lafke-date__text data-[placeholder]:text-lafke-muted"
+              data-placeholder={current ? undefined : ""}
+            >
               {current
                 ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(current)
                 : placeholder}
             </span>
-            <CalendarDays size={16} className="lafke-control__icon" aria-hidden="true" />
+            <CalendarDays size={16} className={controlIconClasses} aria-hidden="true" />
           </BasePopover.Trigger>
           <BasePopover.Portal>
-            <BasePopover.Positioner sideOffset={4} align="start" className="lafke-popup-positioner">
-              <BasePopover.Popup className="lafke-date__popup">
+            <BasePopover.Positioner sideOffset={4} align="start" className={popupPositionerClasses}>
+              <BasePopover.Popup
+                className={cn(
+                  "lafke-date__popup shadow-(--lafke-shadow-lg) rounded-lg outline-none",
+                  popupMotion,
+                )}
+              >
                 <Calendar
                   value={current}
                   locale={locale}

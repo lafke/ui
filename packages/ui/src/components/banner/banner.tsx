@@ -1,7 +1,7 @@
+import { feedbackTones } from "../../utils/slots";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./banner.css";
+import { cn } from "../../utils/cn";
 
 export type BannerTone = "info" | "success" | "warning" | "error";
 
@@ -33,19 +33,23 @@ export function Banner({
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className={cx("lafke-banner", className)}
+      className={cn(
+        "lafke-banner flex items-start gap-3 box-border py-3.5 px-4 rounded-lg font-lafke-sans",
+        feedbackTones[tone],
+        className,
+      )}
       data-tone={tone}
       {...props}
     >
-      <Icon className="lafke-banner__icon" size={20} aria-hidden="true" />
-      <div className="lafke-banner__body">
-        <p className="lafke-banner__title">{title}</p>
-        {action ? <div className="lafke-banner__action">{action}</div> : null}
+      <Icon className="lafke-banner__icon flex-none" size={20} aria-hidden="true" />
+      <div className="lafke-banner__body flex-1 min-w-0">
+        <p className="lafke-banner__title m-0 text-sm">{title}</p>
+        {action ? <div className="lafke-banner__action mt-1 text-xs">{action}</div> : null}
       </div>
       {onDismiss ? (
         <button
           type="button"
-          className="lafke-banner__close"
+          className="lafke-banner__close inline-flex p-1 border-0 rounded-sm bg-transparent text-lafke-default cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus"
           aria-label="Dismiss"
           onClick={onDismiss}
         >

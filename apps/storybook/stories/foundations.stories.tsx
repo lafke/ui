@@ -3,48 +3,38 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 const meta = { title: "Foundations/Colors" } satisfies Meta;
 export default meta;
 
-type Swatch = { name: string; token: string; hex: string };
+type Swatch = { name: string; token: string };
 
 const groups: Array<{ title: string; swatches: Swatch[] }> = [
   {
     title: "Brand",
-    swatches: [
-      ["50", "#f3f7ff"],
-      ["100", "#e3edff"],
-      ["200", "#c7dbff"],
-      ["300", "#a1c2ff"],
-      ["400", "#70a1fd"],
-      ["500", "#3f7efa"],
-      ["600", "#0057f5"],
-      ["700", "#0e4cc7"],
-      ["800", "#13409b"],
-      ["900", "#143579"],
-      ["950", "#0e2248"],
-    ].map(([step, hex]) => ({ name: step!, token: `--lafke-brand-${step}`, hex: hex! })),
+    swatches: ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].map(
+      (step) => ({ name: step, token: `--lafke-brand-${step}` }),
+    ),
   },
   {
     title: "Surface and text",
     swatches: [
-      { name: "Surface", token: "--lafke-surface", hex: "#ffffff" },
-      { name: "Surface muted", token: "--lafke-surface-muted", hex: "#e6ecf5" },
-      { name: "Border", token: "--lafke-border", hex: "#c7dbff" },
-      { name: "Text", token: "--lafke-text", hex: "#0e2248" },
-      { name: "Text muted", token: "--lafke-text-muted", hex: "#143579" },
-      { name: "Text disabled", token: "--lafke-text-disabled", hex: "#61718b" },
+      { name: "Surface", token: "--lafke-surface" },
+      { name: "Surface muted", token: "--lafke-surface-muted" },
+      { name: "Border", token: "--lafke-border" },
+      { name: "Text", token: "--lafke-text" },
+      { name: "Text muted", token: "--lafke-text-muted" },
+      { name: "Text disabled", token: "--lafke-text-disabled" },
     ],
   },
   {
     title: "Feedback",
     swatches: [
-      { name: "Info", token: "--lafke-info", hex: "#0057f5" },
-      { name: "Info subtle", token: "--lafke-info-subtle", hex: "#f3f7ff" },
-      { name: "Success", token: "--lafke-success", hex: "#167047" },
-      { name: "Success subtle", token: "--lafke-success-subtle", hex: "#edf9f1" },
-      { name: "Warning", token: "--lafke-warning", hex: "#865000" },
-      { name: "Warning subtle", token: "--lafke-warning-subtle", hex: "#fff6e5" },
-      { name: "Danger", token: "--lafke-danger", hex: "#b42336" },
-      { name: "Danger hover", token: "--lafke-danger-hover", hex: "#8a1828" },
-      { name: "Danger subtle", token: "--lafke-danger-subtle", hex: "#fff0f2" },
+      { name: "Info", token: "--lafke-info" },
+      { name: "Info subtle", token: "--lafke-info-subtle" },
+      { name: "Success", token: "--lafke-success" },
+      { name: "Success subtle", token: "--lafke-success-subtle" },
+      { name: "Warning", token: "--lafke-warning" },
+      { name: "Warning subtle", token: "--lafke-warning-subtle" },
+      { name: "Danger", token: "--lafke-danger" },
+      { name: "Danger hover", token: "--lafke-danger-hover" },
+      { name: "Danger subtle", token: "--lafke-danger-subtle" },
     ],
   },
 ];
@@ -85,6 +75,7 @@ export const Palette: StoryObj = {
                 <div
                   style={{
                     height: 72,
+                    boxSizing: "content-box",
                     background: `var(${s.token})`,
                     borderBottom: "1px solid var(--lafke-border)",
                   }}
@@ -96,7 +87,7 @@ export const Palette: StoryObj = {
                   <span
                     style={{ fontSize: 12, lineHeight: "16px", color: "var(--lafke-text-muted)" }}
                   >
-                    {s.hex}
+                    {getComputedStyle(document.documentElement).getPropertyValue(s.token).trim()}
                   </span>
                   <code
                     style={{

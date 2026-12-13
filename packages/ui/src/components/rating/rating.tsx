@@ -1,7 +1,6 @@
 import { Heart, Star } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
-import { cx } from "../../utils/cx";
-import "./rating.css";
+import { cn } from "../../utils/cn";
 
 export interface RatingProps {
   value?: number;
@@ -57,7 +56,10 @@ export function Rating({
       aria-disabled={disabled || undefined}
       aria-readonly={readOnly || undefined}
       tabIndex={interactive ? 0 : -1}
-      className={cx("lafke-rating", className)}
+      className={cn(
+        "lafke-rating inline-flex gap-1 text-lafke-primary focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-2 focus-visible:rounded-sm data-[disabled]:text-lafke-disabled",
+        className,
+      )}
       data-disabled={disabled ? "" : undefined}
       data-icon={icon}
       onKeyDown={onKeyDown}
@@ -69,7 +71,7 @@ export function Rating({
           tabIndex={-1}
           aria-label={`${index + 1} of ${max}`}
           disabled={!interactive}
-          className="lafke-rating__star"
+          className="lafke-rating__star inline-flex p-0 border-0 bg-transparent text-inherit cursor-pointer disabled:cursor-default"
           data-filled={index < current ? "" : undefined}
           onClick={() => set(index + 1 === current ? 0 : index + 1)}
         >

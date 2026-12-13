@@ -1,7 +1,6 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import type { ComponentProps, ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./slider.css";
+import { cn } from "../../utils/cn";
 
 export interface SliderProps extends Omit<
   ComponentProps<typeof BaseSlider.Root>,
@@ -18,19 +17,25 @@ export function Slider({ label, error, className, ...props }: SliderProps) {
   const thumbs = Array.isArray(value) ? value.length : 1;
   return (
     <BaseSlider.Root
-      className={cx("lafke-slider", className)}
+      className={cn("lafke-slider block w-full font-lafke-sans", className)}
       data-invalid={error ? "" : undefined}
       {...props}
     >
-      <div className="lafke-slider__header">
-        <BaseSlider.Label className="lafke-slider__label">{label}</BaseSlider.Label>
-        <BaseSlider.Value className="lafke-slider__value" />
+      <div className="lafke-slider__header flex justify-between mb-3.5">
+        <BaseSlider.Label className="lafke-slider__label text-lafke-default text-sm">
+          {label}
+        </BaseSlider.Label>
+        <BaseSlider.Value className="lafke-slider__value text-lafke-muted text-xs" />
       </div>
-      <BaseSlider.Control className="lafke-slider__control">
-        <BaseSlider.Track className="lafke-slider__track">
-          <BaseSlider.Indicator className="lafke-slider__indicator" />
+      <BaseSlider.Control className="lafke-slider__control flex items-center h-4.5 touch-none">
+        <BaseSlider.Track className="lafke-slider__track relative w-full h-1 rounded-xs bg-lafke-surface-muted">
+          <BaseSlider.Indicator className="lafke-slider__indicator rounded-xs bg-lafke-primary" />
           {Array.from({ length: thumbs }, (_, index) => (
-            <BaseSlider.Thumb key={index} index={index} className="lafke-slider__thumb" />
+            <BaseSlider.Thumb
+              key={index}
+              index={index}
+              className="lafke-slider__thumb box-border size-4.5 border border-solid border-lafke-primary rounded-full bg-lafke-surface has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-lafke-focus has-focus-visible:outline-offset-2"
+            />
           ))}
         </BaseSlider.Track>
       </BaseSlider.Control>

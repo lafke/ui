@@ -19,11 +19,12 @@ them from here.
 ## Layout
 
 - `packages/tokens/src`: `variables.css` (plain `--lafke-*` custom properties), `theme.css`
-  (the same values for Tailwind 4 `@theme`), `prose.css` (the `.lafke-prose` Markdown styles) and
+  (namespaced aliases in Tailwind 4 `@theme inline`), `prose.css` (the `.lafke-prose` Markdown styles) and
   `index.css`.
-- `packages/ui/src/components/<name>/`: `<name>.tsx`, `<name>.css`, `<name>.test.tsx` and
-  `index.ts`. Export new components from `src/index.ts`. `src/utils/` holds `cx`, `hotkey` and
-  `use-copy`; `src/styles.css` pulls in the tokens and is what consumers import.
+- `packages/ui/src/components/<name>/`: `<name>.tsx`, optional `<name>.css`, `<name>.test.tsx` and
+  `index.ts`. Export new components from `src/index.ts`. `src/utils/` holds `cn`, shared slot classes, `hotkey` and
+  `use-copy`; `src/styles.css` lists the remaining component CSS. `scripts/styles.mjs` in the UI
+  package builds the Tailwind and standalone entries after Vite emits the ESM files.
 - `apps/storybook`: `stories/` has one story file per component. `.storybook/preview.ts` sets
   the fonts, the stylesheet and the viewports. `public/_headers` holds the cache headers that
   Cloudflare Workers serves with the built Storybook.
@@ -66,32 +67,43 @@ tool), say so in your final message instead of committing as if it passed.
   do not mention Figma in the README, package docs or code comments.
 - Icons come from `lucide-react`. Do not hand-draw SVG icons. The wordmark and the badges come
   from the brand repositories through the generated data files above.
-- Style with the `--lafke-*` custom properties and plain CSS. No Tailwind inside `@lafke/ui`, so
-  consumers need none. Prose styles and component styles never depend on a consumer's reset.
+- Use Tailwind v4 utilities. Start with Button, Field, Dialog, Select, SeverityBadge, FindingCard,
+  SourceSnippet and DriftDiff for the corresponding tasks. Preserve their roles and keyboard behavior.
+- Use `bg-lafke-surface text-lafke-default border-lafke-line` on containers, `text-lafke-muted`
+  for supporting text, `bg-lafke-primary text-lafke-on-primary` for actions and
+  `bg-lafke-danger-subtle text-lafke-danger` for errors. See packages/tokens/README.md for the scale.
+- Write complete class strings in typed maps with `satisfies Record<Variant, string>`.
+  Pass consumer className last to `cn`. Use `buttonVariants` for button-styled links.
+  Keep a stable `lafke-*` class on every element using utilities for standalone scoping.
+- Retain CSS for complex selectors, animations and prose. Register component CSS in
+  packages/ui/src/styles.css. Check both style entries with and without Preflight.
+  Never rely on a global reset. Do not import CSS from JavaScript entries.
 - State goes in `data-*` attributes (`data-tone`, `data-size`), styled from CSS.
 - Simple components are hand-written. Dialogs, selects, comboboxes and the like wrap Base UI.
 - A component takes a `className` for its root element. Every interactive one needs a visible
   `:focus-visible` ring and a test for its accessible name or role.
 - Popups animate with the separate `scale`, `translate` and `opacity` properties and Base UI's
-  `data-starting-style` and `data-ending-style`, not with `transform`.
+  `data-starting-style` and `data-ending-style`, not with `transform`. Reuse `popupMotion` for anchored panels, respect `data-instant` and provide reduced-motion styles.
 
 ## Tailwind scales
 
 The tokens follow Tailwind's scales, so a page built with Tailwind and this library agree.
-`variables.css` and `theme.css` must hold the same values.
+Use standard Tailwind classes for matching scales, including `tracking-wider`, `duration-150`, `ease-in-out` and `animate-spin`. Define Lafke-specific values in `variables.css` and reference them from namespaced aliases in `theme.css`.
+Use `gap-3`, `p-4`, `rounded-md`, `font-lafke-sans`, `text-sm`
+and `shadow-(--lafke-shadow-lg)`. Extend the merge configuration and tests for new ambiguous names.
 
-- Font size and line height come in pairs: `--lafke-text-xs` to `--lafke-text-4xl` and
+- Use paired Tailwind text sizes such as `text-sm`, or `text-xs/5` for a different line height. Plain CSS and prose use `--lafke-text-xs` to `--lafke-text-4xl` and
   `--lafke-text-<size>--line-height`. No `px` font sizes. A leading of 24px or 28px for reading
   text is written as `calc(var(--lafke-spacing) * 6)` or `* 7`.
-- Spacing is a multiple of `--lafke-spacing` (4px): `calc(var(--lafke-spacing) * 3)`. This holds
+- Use standard Tailwind spacing classes such as `gap-3`, `px-1.5` and `h-11`. Component CSS uses `var(--spacing)`. Plain tokens and prose retain `--lafke-spacing`. This holds
   for `gap`, `padding`, `margin`, and for widths, heights and offsets up to 64px. 1px hairlines
   stay `1px`; larger layout widths stay in `px`.
-- Radii are `--lafke-radius-xs` to `--lafke-radius-2xl`, shadows are `--lafke-shadow-md`, `-lg`
-  and `-xl`, and easing is `--lafke-ease-in`, `-out`, `-in-out`, plus `-sheet` for the drawer
+- Use `rounded-xs` through `rounded-2xl` for radii, shadows are `--lafke-shadow-md`, `-lg`
+  and `-xl`, and use the Tailwind utilities `ease-in`, `ease-out`, `ease-in-out`, plus `ease-lafke-sheet` for the drawer
   curve. Never use the CSS keywords `ease` or `ease-out`: they are different curves.
 - Durations are 75, 100, 150, 200, 300, 500, 700 or 1000ms.
 - Breakpoints are 40rem, 48rem, 64rem, 80rem and 96rem. `z-index` stays between 0 and 50.
-- Colors come from tokens. A new color gets a token in both files, not a hex value in a
+- Colors come from tokens. A new color gets a variable and a theme alias, not a hex value in a
   component. `#fff` is allowed.
 - A change to a token value is a visible change in every product. Use `refactor` or `feat`, never
   `chore`, and name what changed in the subject.

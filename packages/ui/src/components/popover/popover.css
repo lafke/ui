@@ -1,29 +1,4 @@
-.lafke-popover {
-  box-sizing: border-box;
-  width: 320px;
-  max-width: calc(100vw - 32px);
-  padding: calc(var(--lafke-spacing) * 4);
-  border: 1px solid var(--lafke-border);
-  border-radius: var(--lafke-radius-lg);
-  background: var(--lafke-surface);
-  box-shadow: var(--lafke-shadow-lg);
-  color: var(--lafke-text);
-  font-family: var(--lafke-font-sans);
-  outline: 0;
-}
-.lafke-popover__title {
-  margin: 0;
-  font-size: var(--lafke-text-sm);
-  font-weight: 500;
-  line-height: var(--lafke-text-sm--line-height);
-}
-.lafke-popover__description {
-  margin: var(--lafke-spacing) 0 0;
-  color: var(--lafke-text-muted);
-  font-size: var(--lafke-text-sm);
-  line-height: var(--lafke-text-sm--line-height);
-}
 .lafke-popover__title + *,
 .lafke-popover__description + * {
-  margin-top: calc(var(--lafke-spacing) * 3);
+  margin-top: calc(var(--spacing) * 3);
 }

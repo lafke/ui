@@ -1,24 +1,11 @@
-.lafke-color__swatch {
-  flex: none;
-  width: calc(var(--lafke-spacing) * 6);
-  height: calc(var(--lafke-spacing) * 6);
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
 .lafke-color__swatch::-webkit-color-swatch-wrapper {
   padding: 0;
 }
 .lafke-color__swatch::-webkit-color-swatch {
   border: 0;
-  border-radius: var(--lafke-radius-sm);
+  border-radius: var(--radius-sm);
 }
 .lafke-color__swatch::-moz-color-swatch {
   border: 0;
-  border-radius: var(--lafke-radius-sm);
-}
-.lafke-color__swatch:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+  border-radius: var(--radius-sm);
 }

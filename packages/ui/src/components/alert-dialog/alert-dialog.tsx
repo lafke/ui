@@ -1,9 +1,16 @@
+import { cn } from "../../utils/cn";
+import {
+  feedbackTones,
+  dialogBackdropClasses,
+  dialogClasses,
+  dialogTitleClasses,
+  dialogDescriptionClasses,
+  dialogActionsClasses,
+} from "../../utils/slots";
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
 import { TriangleAlert } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 import { Button } from "../button";
-import "../dialog/dialog.css";
-import "./alert-dialog.css";
 
 export interface AlertDialogProps {
   tone?: "warning" | "danger";
@@ -33,20 +40,28 @@ export function AlertDialog({
     <BaseAlertDialog.Root {...state}>
       {trigger ? <BaseAlertDialog.Trigger render={trigger} /> : null}
       <BaseAlertDialog.Portal>
-        <BaseAlertDialog.Backdrop className="lafke-dialog__backdrop" />
-        <BaseAlertDialog.Popup className="lafke-dialog lafke-alert-dialog" data-tone={tone}>
-          <span className="lafke-alert-dialog__icon" aria-hidden="true">
+        <BaseAlertDialog.Backdrop className={dialogBackdropClasses} />
+        <BaseAlertDialog.Popup className={cn(dialogClasses, "lafke-alert-dialog")} data-tone={tone}>
+          <span
+            className={cn(
+              "lafke-alert-dialog__icon inline-flex items-center justify-center size-10 rounded-full",
+              feedbackTones[tone === "danger" ? "error" : "warning"],
+            )}
+            aria-hidden="true"
+          >
             <TriangleAlert size={18} />
           </span>
-          <BaseAlertDialog.Title className="lafke-dialog__title lafke-alert-dialog__title">
+          <BaseAlertDialog.Title
+            className={cn(dialogTitleClasses, "lafke-alert-dialog__title m-0 mt-4")}
+          >
             {title}
           </BaseAlertDialog.Title>
           {description ? (
-            <BaseAlertDialog.Description className="lafke-dialog__description">
+            <BaseAlertDialog.Description className={dialogDescriptionClasses}>
               {description}
             </BaseAlertDialog.Description>
           ) : null}
-          <div className="lafke-dialog__actions">
+          <div className={dialogActionsClasses}>
             <BaseAlertDialog.Close render={<Button tone="secondary" />}>
               {cancelLabel}
             </BaseAlertDialog.Close>

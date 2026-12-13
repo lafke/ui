@@ -1,7 +1,6 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./segmented-control.css";
+import { cn } from "../../utils/cn";
 
 export interface SegmentedOption {
   value: string;
@@ -37,7 +36,10 @@ export function SegmentedControl({
     >
       <BaseTabs.List
         aria-label={label}
-        className={cx("lafke-segmented", className)}
+        className={cn(
+          "lafke-segmented relative inline-flex gap-1 box-border p-1 rounded-lg bg-lafke-brand-50 font-lafke-sans",
+          className,
+        )}
         data-disabled={disabled ? "" : undefined}
       >
         {options.map((option) => (
@@ -45,12 +47,12 @@ export function SegmentedControl({
             key={option.value}
             value={option.value}
             disabled={disabled || option.disabled}
-            className="lafke-segmented__option"
+            className="lafke-segmented__option motion-reduce:transition-none relative z-1 transition-[color] duration-200 ease-in-out h-8 py-0 px-4 border border-solid border-transparent rounded-md bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1 data-[active]:text-lafke-primary data-[active]:font-medium data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed"
           >
             {option.label}
           </BaseTabs.Tab>
         ))}
-        <BaseTabs.Indicator className="lafke-segmented__indicator" />
+        <BaseTabs.Indicator className="lafke-segmented__indicator transition-[left,width] duration-300 ease-lafke-sheet motion-reduce:transition-none absolute top-[var(--active-tab-top)] left-[var(--active-tab-left)] w-[var(--active-tab-width)] h-[var(--active-tab-height)] box-border border border-solid border-lafke-line rounded-md bg-lafke-surface pointer-events-none" />
       </BaseTabs.List>
     </BaseTabs.Root>
   );

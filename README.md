@@ -2,21 +2,22 @@
 
 A shared design system and reusable UI components for Lafke products.
 
-| Package                            | What it is                                                         |
-| ---------------------------------- | ------------------------------------------------------------------ |
-| [`@lafke/tokens`](packages/tokens) | Colors, typography and radius as CSS. No JavaScript, no framework. |
-| [`@lafke/ui`](packages/ui)         | React 19 components. Ships one prebuilt stylesheet.                |
-| [`apps/storybook`](apps/storybook) | Component catalog and visual reference.                            |
+| Package                            | What it is                                                |
+| ---------------------------------- | --------------------------------------------------------- |
+| [`@lafke/tokens`](packages/tokens) | CSS design tokens, Tailwind v4 theme and Markdown styles. |
+| [`@lafke/ui`](packages/ui)         | React 19 components. Tailwind v4 and standalone CSS.      |
+| [`apps/storybook`](apps/storybook) | Component catalog and visual reference.                   |
 
 ## Use
 
 ```bash
-npm install @lafke/ui react react-dom
+npm install @lafke/ui react react-dom @fontsource-variable/inter @fontsource/ibm-plex-mono
 ```
 
 ```tsx
 import "@fontsource-variable/inter";
-import "@lafke/ui/styles.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@lafke/ui/styles/standalone";
 import { Button, SeverityBadge } from "@lafke/ui";
 
 export function App() {
@@ -29,10 +30,25 @@ export function App() {
 }
 ```
 
-`@lafke/ui/styles.css` is plain CSS built from the tokens, so the app does not need Tailwind.
-Load Inter Variable yourself; the library only names the font family. Icons come from [Lucide](https://lucide.dev) (`lucide-react`), which is a dependency of `@lafke/ui`.
+The standalone import includes the tokens and compiled utilities without Preflight.
+The existing `@lafke/ui/styles.css` path loads the same file.
 
-Projects without React, such as the Astro website, use the tokens alone:
+For Tailwind CSS v4, omit the standalone import and add these lines to the application stylesheet.
+
+```css
+@import "tailwindcss";
+@import "@lafke/ui/styles/tailwind";
+```
+
+Lafke registers the installed JavaScript as a source. Import React components from
+`@lafke/ui` or directly from `@lafke/ui/components/button` and other component folders.
+See the [React guide](packages/ui/README.md) for `cn`, `buttonVariants` and class overrides.
+The [token reference](packages/tokens/README.md) covers semantic utilities and migration from
+the previous unprefixed theme. Tailwind defaults now belong to the application.
+
+The example loads Inter Variable and IBM Plex Mono to match Storybook. You can also host the fonts yourself. Icons come from [Lucide](https://lucide.dev) (`lucide-react`), which is a dependency of `@lafke/ui`.
+
+For projects without React, install `@lafke/tokens` directly. In an Astro project with Tailwind v4, use the following stylesheet.
 
 ```css
 @import "tailwindcss";
@@ -41,20 +57,20 @@ Projects without React, such as the Astro website, use the tokens alone:
 
 ## Components
 
-68 component folders, every one shown in Storybook.
+70 component folders, every one shown in Storybook.
 
-| Group        | Components                                                                                                                                                                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Actions      | Button, ButtonGroup, IconButton, ToggleButton                                                                                                                                                                                                    |
-| Forms        | TextField, PasswordField, Textarea, NumberInput, Select, Combobox, MultiSelect, DatePickerField, TimePickerField, ColorPickerField, OtpInput, Checkbox, Radio, Switch, Slider, RangeSlider, Rating, Calendar, FileUpload, FormLabel, SearchField |
-| Navigation   | Tabs, SegmentedControl, Breadcrumb, Pagination, Stepper, DropdownMenu, Toolbar, TreeView                                                                                                                                                         |
-| Feedback     | Alert, Banner, Toast, Progress, Spinner, Skeleton, EmptyState                                                                                                                                                                                    |
-| Overlay      | Dialog, AlertDialog, Drawer, Popover, Tooltip, HoverCard, CommandPalette                                                                                                                                                                         |
-| Data display | Badge, SeverityBadge, Chip, Avatar, AvatarGroup, Card, ListItem, DataTable, Timeline, Statistic, Accordion, CodeBlock, KeyboardKey                                                                                                               |
-| Security     | FindingCard, FindingRow, FixCommand, SourceSnippet, VersionChange, ScanProgress, DriftDiff                                                                                                                                                       |
-| Typography   | Prose, ProsePre                                                                                                                                                                                                                                  |
-| Brand        | Logo, BrandBadge                                                                                                                                                                                                                                 |
-| Layout       | Separator, ScrollArea, ResizablePanels                                                                                                                                                                                                           |
+| Group        | Components                                                                                                                                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actions      | Button, ButtonGroup, IconButton, ToggleButton                                                                                                                                                                                                           |
+| Forms        | Field, TextField, PasswordField, Textarea, NumberInput, Select, Combobox, MultiSelect, DatePickerField, TimePickerField, ColorPickerField, OtpInput, Checkbox, Radio, Switch, Slider, RangeSlider, Rating, Calendar, FileUpload, FormLabel, SearchField |
+| Navigation   | Tabs, SegmentedControl, Breadcrumb, Pagination, Stepper, DropdownMenu, Toolbar, TreeView                                                                                                                                                                |
+| Feedback     | Alert, Banner, Toast, Progress, Spinner, Skeleton, EmptyState                                                                                                                                                                                           |
+| Overlay      | Dialog, AlertDialog, Drawer, Popover, Tooltip, HoverCard, CommandPalette                                                                                                                                                                                |
+| Data display | Badge, SeverityBadge, Chip, Avatar, AvatarGroup, Card, ListItem, DataTable, Timeline, Statistic, Accordion, CodeBlock, KeyboardKey                                                                                                                      |
+| Security     | FindingCard, FindingRow, FixCommand, SourceSnippet, VersionChange, ScanProgress, DriftDiff                                                                                                                                                              |
+| Typography   | Prose, ProsePre                                                                                                                                                                                                                                         |
+| Brand        | Logo, BrandBadge                                                                                                                                                                                                                                        |
+| Layout       | Separator, ScrollArea, ResizablePanels                                                                                                                                                                                                                  |
 
 Simple ones are written here; anything with focus handling, popups or keyboard behavior builds on
 [Base UI](https://base-ui.com). Icons are [Lucide](https://lucide.dev).
@@ -71,7 +87,7 @@ The script fails if a style's artwork or colors no longer match.
 
 ### Markdown styles
 
-The Markdown styles (headings, lists, quotes, code blocks, tables) is available two ways.
+Both UI style entries include the Markdown styles. For HTML without the UI package, import the prose stylesheet directly.
 
 ```css
 /* Any page, with or without React */
@@ -100,8 +116,9 @@ from `data-language` on the `<pre>`.
 
 ```bash
 pnpm install
+pnpm build          # Storybook imports the built UI package
 pnpm storybook      # http://localhost:6006
-pnpm build && pnpm typecheck && pnpm test && pnpm format:check
+pnpm typecheck && pnpm test && pnpm format:check && pnpm build-storybook
 ```
 
 ## Storybook
@@ -123,21 +140,18 @@ To deploy from your machine: `pnpm deploy`. To look at the built site locally: `
 ## Release
 
 Both packages share one version. Bump `version` in `packages/*/package.json`, merge to `main`,
-then push a matching tag:
+then wait for CI to pass before tagging the release commit.
 
 ```bash
-git tag v0.1.1 && git push origin v0.1.1
+version=$(node -p "require('./packages/ui/package.json').version")
+git tag "v$version" && git push origin "v$version"
 ```
 
 `.github/workflows/release.yml` verifies the tag, builds, and publishes to npm through
 [trusted publishing](https://docs.npmjs.com/trusted-publishers) (GitHub OIDC). No npm token is
 stored. One-time setup on npmjs.com, for **each** package: _Settings → Trusted Publisher →
 GitHub Actions_ with organization `lafke`, repository `ui`, workflow `release.yml` and
-environment `npm`. A package must exist before it can have a trusted publisher, so publish
-`0.1.0` of each once from a maintainer's machine (`npm publish --access public`).
-
-npm attaches provenance automatically only for public repositories. While this repository is
-private, packages publish without it.
+environment `npm`. npm attaches provenance automatically for this public repository.
 
 ## License
 

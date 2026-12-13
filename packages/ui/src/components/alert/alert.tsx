@@ -1,7 +1,7 @@
+import { feedbackTones } from "../../utils/slots";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./alert.css";
+import { cn } from "../../utils/cn";
 
 export type AlertTone = "info" | "success" | "warning" | "error";
 
@@ -31,19 +31,25 @@ export function Alert({
   return (
     <div
       role={tone === "error" || tone === "warning" ? "alert" : "status"}
-      className={cx("lafke-alert", className)}
+      className={cn(
+        "lafke-alert flex items-start gap-3 box-border p-4 rounded-lg font-lafke-sans",
+        feedbackTones[tone],
+        className,
+      )}
       data-tone={tone}
       {...props}
     >
-      <Icon className="lafke-alert__icon" size={20} aria-hidden="true" />
-      <div className="lafke-alert__body">
-        <p className="lafke-alert__title">{title}</p>
-        {children ? <div className="lafke-alert__text">{children}</div> : null}
+      <Icon className="lafke-alert__icon flex-none mt-0" size={20} aria-hidden="true" />
+      <div className="lafke-alert__body flex-1 min-w-0">
+        <p className="lafke-alert__title m-0 text-sm font-medium">{title}</p>
+        {children ? (
+          <div className="lafke-alert__text mt-2 text-lafke-default text-sm">{children}</div>
+        ) : null}
       </div>
       {onDismiss ? (
         <button
           type="button"
-          className="lafke-alert__close"
+          className="lafke-alert__close inline-flex flex-none items-center justify-center size-6 p-0 border-0 rounded-sm bg-transparent text-lafke-default cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1"
           aria-label="Dismiss"
           onClick={onDismiss}
         >

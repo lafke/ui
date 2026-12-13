@@ -6,7 +6,7 @@ import {
   type HTMLAttributes,
   type ReactElement,
 } from "react";
-import { cx } from "../../utils/cx";
+import { cn } from "../../utils/cn";
 import { useCopy } from "../../utils/use-copy";
 
 /**
@@ -21,7 +21,7 @@ import { useCopy } from "../../utils/use-copy";
  * and `class="lafke-prose"`.
  */
 export function Prose({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cx("lafke-prose", className)} {...props} />;
+  return <div className={cn("lafke-prose", className)} {...props} />;
 }
 
 /** The language of a fenced code block, from the `language-xxx` class its <code> carries. */

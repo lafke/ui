@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { HTMLAttributes } from "react";
-import { cx } from "../../utils/cx";
-import "./version-change.css";
+import { cn } from "../../utils/cn";
 
 export interface VersionChangeProps extends HTMLAttributes<HTMLSpanElement> {
   /** The affected version. Leave it out to show only the version to move to. */
@@ -17,14 +16,25 @@ export interface VersionChangeProps extends HTMLAttributes<HTMLSpanElement> {
 export function VersionChange({ from, to, className, ...props }: VersionChangeProps) {
   return (
     <span
-      className={cx("lafke-version", className)}
+      className={cn(
+        "lafke-version inline-flex font-lafke-sans font-medium text-sm whitespace-nowrap data-[variant=change]:text-lafke-default data-[variant=fix]:text-lafke-primary data-[variant=fix]:text-sm",
+        className,
+      )}
       data-variant={from ? "change" : "fix"}
       {...props}
     >
       {/* One sentence for screen readers, and the visible parts hidden from them, so nothing is
           read twice. */}
-      <span className="lafke-version__sr">{from ? `from ${from} to ${to}` : `fixed in ${to}`}</span>
-      <span className="lafke-version__visual" aria-hidden="true">
+      <span className="lafke-version__sr absolute size-px overflow-hidden [clip-path:inset(50%)]">
+        {from ? `from ${from} to ${to}` : `fixed in ${to}`}
+      </span>
+      <span
+        className={cn(
+          "lafke-version__visual inline-flex items-center [&_svg]:flex-none",
+          from ? "gap-2" : "gap-1.5",
+        )}
+        aria-hidden="true"
+      >
         {from ? (
           <>
             <span className="lafke-version__from">{from}</span>

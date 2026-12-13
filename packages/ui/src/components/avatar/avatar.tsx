@@ -1,7 +1,6 @@
 import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
 import type { HTMLAttributes } from "react";
-import { cx } from "../../utils/cx";
-import "./avatar.css";
+import { cn } from "../../utils/cn";
 
 export type AvatarStatus = "none" | "online" | "away" | "offline";
 
@@ -21,6 +20,11 @@ export function initials(name: string): string {
   return (first.charAt(0) + (last ? last.charAt(0) : first.charAt(1))).toUpperCase();
 }
 
+export const avatarSizes = {
+  small: "size-5",
+  medium: "size-7",
+  large: "size-10",
+} satisfies Record<NonNullable<AvatarProps["size"]>, string>;
 export function Avatar({
   name,
   src,
@@ -30,16 +34,38 @@ export function Avatar({
   ...props
 }: AvatarProps) {
   return (
-    <span className={cx("lafke-avatar-wrap", className)} data-size={size} {...props}>
-      <BaseAvatar.Root className="lafke-avatar" role="img" aria-label={name}>
-        {src ? <BaseAvatar.Image className="lafke-avatar__image" src={src} alt="" /> : null}
+    <span
+      className={cn("lafke-avatar-wrap relative inline-flex flex-none", className)}
+      data-size={size}
+      {...props}
+    >
+      <BaseAvatar.Root
+        className={cn(
+          "lafke-avatar inline-flex items-center justify-center overflow-hidden box-border border border-solid border-lafke-line rounded-full bg-lafke-brand-50 text-lafke-primary font-lafke-sans font-medium align-middle",
+          avatarSizes[size],
+          size === "large" ? "text-sm" : "text-xs",
+          "leading-[normal]",
+        )}
+        role="img"
+        aria-label={name}
+      >
+        {src ? (
+          <BaseAvatar.Image
+            className="lafke-avatar__image size-full object-cover"
+            src={src}
+            alt=""
+          />
+        ) : null}
         <BaseAvatar.Fallback className="lafke-avatar__fallback">
           {initials(name)}
         </BaseAvatar.Fallback>
       </BaseAvatar.Root>
       {status !== "none" ? (
         <span
-          className="lafke-avatar__status"
+          className={cn(
+            "lafke-avatar__status box-content absolute -right-0.5 -bottom-0.5 size-2 border border-solid border-lafke-surface rounded-full data-[status=online]:bg-lafke-success data-[status=away]:bg-lafke-warning-solid data-[status=offline]:bg-lafke-disabled",
+            size === "large" && "size-2.5",
+          )}
           data-status={status}
           role="img"
           aria-label={status}

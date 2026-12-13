@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./resizable-panels.css";
+import { cn } from "../../utils/cn";
+
+const panelsPanelClasses = "lafke-panels__panel flex items-center justify-center min-w-0 min-h-0";
 
 export interface ResizablePanelsProps {
   orientation?: "horizontal" | "vertical";
@@ -44,9 +45,16 @@ export function ResizablePanels({
   }
 
   return (
-    <div ref={root} className={cx("lafke-panels", className)} data-orientation={orientation}>
+    <div
+      ref={root}
+      className={cn(
+        "lafke-panels flex overflow-hidden box-border h-[200px] border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm data-[orientation=vertical]:flex-col",
+        className,
+      )}
+      data-orientation={orientation}
+    >
       <div
-        className="lafke-panels__panel lafke-panels__panel--first"
+        className={cn(panelsPanelClasses, "lafke-panels__panel--first flex-none bg-lafke-brand-50")}
         style={{ flexBasis: `${size}%` }}
       >
         {first}
@@ -58,14 +66,14 @@ export function ResizablePanels({
         aria-valuemin={minSize}
         aria-valuemax={100 - minSize}
         tabIndex={0}
-        className="lafke-panels__handle"
+        className="lafke-panels__handle relative flex flex-none items-center justify-center bg-lafke-line touch-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus"
         onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
         onPointerMove={onPointerMove}
         onKeyDown={onKeyDown}
       >
         <span />
       </div>
-      <div className="lafke-panels__panel lafke-panels__panel--second">{second}</div>
+      <div className={cn(panelsPanelClasses, "lafke-panels__panel--second flex-1")}>{second}</div>
     </div>
   );
 }

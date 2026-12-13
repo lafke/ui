@@ -1,6 +1,5 @@
 import type { HTMLAttributes } from "react";
-import { cx } from "../../utils/cx";
-import "./keyboard-key.css";
+import { cn } from "../../utils/cn";
 
 export type KeyboardKeySize = "small" | "medium" | "large";
 
@@ -10,6 +9,11 @@ export interface KeyboardKeyProps extends HTMLAttributes<HTMLElement> {
   bordered?: boolean;
 }
 
+const sizes = {
+  small: "min-w-5 h-5 px-1.5 text-xs",
+  medium: "min-w-7 h-7 px-2 text-xs",
+  large: "min-w-9 h-9 px-2.5 rounded-md text-sm",
+} satisfies Record<KeyboardKeySize, string>;
 export function KeyboardKey({
   size = "medium",
   bordered = true,
@@ -18,7 +22,11 @@ export function KeyboardKey({
 }: KeyboardKeyProps) {
   return (
     <kbd
-      className={cx("lafke-kbd", className)}
+      className={cn(
+        "lafke-kbd inline-flex items-center justify-center box-border py-0 border border-solid border-transparent rounded-sm bg-lafke-brand-50 text-lafke-default font-lafke-sans font-normal whitespace-nowrap data-[bordered]:border-lafke-line",
+        sizes[size],
+        className,
+      )}
       data-size={size}
       data-bordered={bordered ? "" : undefined}
       {...props}

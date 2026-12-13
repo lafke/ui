@@ -1,7 +1,6 @@
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import type { ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./scroll-area.css";
+import { cn } from "../../utils/cn";
 
 export interface ScrollAreaProps {
   orientation?: "vertical" | "horizontal";
@@ -11,12 +10,20 @@ export interface ScrollAreaProps {
 
 export function ScrollArea({ orientation = "vertical", children, className }: ScrollAreaProps) {
   return (
-    <BaseScrollArea.Root className={cx("lafke-scroll-area", className)}>
-      <BaseScrollArea.Viewport className="lafke-scroll-area__viewport">
+    <BaseScrollArea.Root
+      className={cn(
+        "lafke-scroll-area relative overflow-hidden box-border h-[200px] border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-muted font-lafke-sans",
+        className,
+      )}
+    >
+      <BaseScrollArea.Viewport className="lafke-scroll-area__viewport box-border size-full py-3 px-4 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2">
         <BaseScrollArea.Content>{children}</BaseScrollArea.Content>
       </BaseScrollArea.Viewport>
-      <BaseScrollArea.Scrollbar orientation={orientation} className="lafke-scroll-area__scrollbar">
-        <BaseScrollArea.Thumb className="lafke-scroll-area__thumb" />
+      <BaseScrollArea.Scrollbar
+        orientation={orientation}
+        className="lafke-scroll-area__scrollbar flex m-1 rounded-sm bg-lafke-brand-50 opacity-0 transition-opacity motion-reduce:transition-none duration-150 ease-in-out data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:h-1.5"
+      >
+        <BaseScrollArea.Thumb className="lafke-scroll-area__thumb rounded-sm bg-lafke-line" />
       </BaseScrollArea.Scrollbar>
     </BaseScrollArea.Root>
   );

@@ -1,25 +1,3 @@
-.lafke-combobox {
-  padding-right: calc(var(--lafke-spacing) * 2);
-}
-.lafke-combobox__trigger {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: calc(var(--lafke-spacing) * 7);
-  height: calc(var(--lafke-spacing) * 7);
-  padding: 0;
-  border: 0;
-  border-radius: var(--lafke-radius-sm);
-  background: transparent;
-  color: var(--lafke-text);
-  cursor: pointer;
-}
-.lafke-combobox__empty {
-  padding: calc(var(--lafke-spacing) * 3);
-  color: var(--lafke-text-muted);
-  font: 400 var(--lafke-text-sm)/var(--lafke-text-sm--line-height) var(--lafke-font-sans);
-}
 .lafke-combobox__empty:not(:empty) + * {
   display: none;
 }

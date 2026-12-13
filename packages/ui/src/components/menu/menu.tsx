@@ -1,9 +1,11 @@
+import { popupMotion, popupPositionerClasses } from "../../utils/slots";
 import { Menu as BaseMenu } from "@base-ui/react/menu";
 import { Check, ChevronRight } from "lucide-react";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "../select/select.css";
-import "./menu.css";
+import { cn } from "../../utils/cn";
+
+const menuItemClasses =
+  "lafke-menu__item flex items-center gap-3 box-border min-h-10 py-0 px-3 rounded-md text-lafke-default text-sm cursor-pointer outline-none data-[highlighted]:bg-lafke-brand-50 data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed data-[danger]:text-lafke-danger";
 
 type WithClass<T extends { className?: unknown }> = Omit<T, "className"> & { className?: string };
 
@@ -35,12 +37,21 @@ export function DropdownMenu({
           side={side}
           align={align}
           sideOffset={6}
-          className="lafke-popup-positioner"
+          className={popupPositionerClasses}
         >
-          <BaseMenu.Popup className="lafke-menu">
-            {label ? <div className="lafke-menu__label">{label}</div> : null}
+          <BaseMenu.Popup
+            className={cn(
+              "lafke-menu box-border min-w-[260px] p-2 border border-solid border-lafke-line rounded-lg bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans outline-none",
+              popupMotion,
+            )}
+          >
+            {label ? (
+              <div className="lafke-menu__label py-1 px-2 text-lafke-muted text-xs">{label}</div>
+            ) : null}
             {children}
-            {footer ? <div className="lafke-menu__footer">{footer}</div> : null}
+            {footer ? (
+              <div className="lafke-menu__footer py-1 px-2 text-lafke-muted text-xs">{footer}</div>
+            ) : null}
           </BaseMenu.Popup>
         </BaseMenu.Positioner>
       </BaseMenu.Portal>
@@ -66,12 +77,14 @@ export function MenuItem({
 }: MenuItemProps) {
   return (
     <BaseMenu.Item
-      className={cx("lafke-menu__item", className)}
+      className={cn(menuItemClasses, className)}
       data-danger={danger ? "" : undefined}
       {...props}
     >
-      <span className="lafke-menu__text">{children}</span>
-      {shortcut ? <span className="lafke-menu__shortcut">{shortcut}</span> : null}
+      <span className="lafke-menu__text flex-1">{children}</span>
+      {shortcut ? (
+        <span className="lafke-menu__shortcut text-lafke-muted text-xs/5">{shortcut}</span>
+      ) : null}
       {submenu ? <ChevronRight size={14} aria-hidden="true" /> : null}
     </BaseMenu.Item>
   );
@@ -83,15 +96,18 @@ export function MenuCheckboxItem({
   ...props
 }: WithClass<ComponentProps<typeof BaseMenu.CheckboxItem>>) {
   return (
-    <BaseMenu.CheckboxItem className={cx("lafke-menu__item", className)} {...props}>
-      <BaseMenu.CheckboxItemIndicator className="lafke-menu__check" keepMounted>
+    <BaseMenu.CheckboxItem className={cn(menuItemClasses, className)} {...props}>
+      <BaseMenu.CheckboxItemIndicator
+        className="lafke-menu__check inline-flex w-3.5 text-lafke-primary data-[unchecked]:invisible"
+        keepMounted
+      >
         <Check size={14} aria-hidden="true" />
       </BaseMenu.CheckboxItemIndicator>
-      <span className="lafke-menu__text">{children}</span>
+      <span className="lafke-menu__text flex-1">{children}</span>
     </BaseMenu.CheckboxItem>
   );
 }
 
 export function MenuSeparator() {
-  return <div role="separator" className="lafke-menu__separator" />;
+  return <div role="separator" className="lafke-menu__separator h-px my-2 mx-0 bg-lafke-line" />;
 }

@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
-import { cx } from "../../utils/cx";
-import "./calendar.css";
+import { cn } from "../../utils/cn";
 
 export type CalendarValue = Date | { from: Date; to?: Date } | null;
 
@@ -80,12 +79,17 @@ export function Calendar({
   }
 
   return (
-    <div className={cx("lafke-calendar", className)}>
-      <div className="lafke-calendar__header">
-        <span className="lafke-calendar__title" aria-live="polite">
+    <div
+      className={cn(
+        "lafke-calendar leading-[normal] box-border w-[336px] max-w-full p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans",
+        className,
+      )}
+    >
+      <div className="lafke-calendar__header flex items-center justify-between mb-3">
+        <span className="lafke-calendar__title text-sm font-medium" aria-live="polite">
           {new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(month)}
         </span>
-        <div className="lafke-calendar__nav">
+        <div className="lafke-calendar__nav flex gap-1">
           <button type="button" aria-label="Previous month" onClick={() => shift(-1)}>
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
@@ -94,9 +98,17 @@ export function Calendar({
           </button>
         </div>
       </div>
-      <div className="lafke-calendar__grid" role="grid" aria-label="Calendar">
+      <div
+        className="lafke-calendar__grid grid [grid-template-columns:repeat(7,_1fr)] gap-y-1"
+        role="grid"
+        aria-label="Calendar"
+      >
         {weekdays.map((name, i) => (
-          <span key={i} className="lafke-calendar__weekday" role="columnheader">
+          <span
+            key={i}
+            className="lafke-calendar__weekday py-1.5 px-0 text-lafke-muted text-xs text-center"
+            role="columnheader"
+          >
             {name}
           </span>
         ))}
@@ -106,7 +118,7 @@ export function Calendar({
               key={i}
               type="button"
               role="gridcell"
-              className="lafke-calendar__day"
+              className="lafke-calendar__day h-8 p-0 border-0 bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2 data-[today]:font-semibold data-[today]:text-lafke-primary data-[state=between]:bg-lafke-brand-50"
               data-state={state(date)}
               data-today={sameDay(date, new Date()) ? "" : undefined}
               aria-selected={state(date) ? true : undefined}
@@ -120,7 +132,7 @@ export function Calendar({
           ),
         )}
       </div>
-      <div className="lafke-calendar__footer">
+      <div className="lafke-calendar__footer flex justify-between mt-3 pt-3 border-0 border-t border-solid border-t-lafke-line">
         <button
           type="button"
           onClick={() => {

@@ -26,3 +26,18 @@ it("defaults to type=button so it never submits a form by accident", () => {
   render(<Button>Save</Button>);
   expect(screen.getByRole("button").getAttribute("type")).toBe("button");
 });
+
+it("preserves the public hooks when a consumer overrides a utility", () => {
+  render(
+    <Button tone="danger" size="large" className="custom px-2" disabled>
+      Remove
+    </Button>,
+  );
+  const button = screen.getByRole("button", { name: "Remove" });
+  expect(button.dataset.tone).toBe("danger");
+  expect(button.dataset.size).toBe("large");
+  expect([...button.classList]).toEqual(
+    expect.arrayContaining(["lafke-button", "custom", "px-2", "bg-lafke-danger"]),
+  );
+  expect(button.classList.contains("px-6")).toBe(false);
+});

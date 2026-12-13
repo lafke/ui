@@ -1,49 +1,6 @@
-.lafke-scroll-area {
-  position: relative;
-  /* Nothing may paint outside the rounded box, whatever the content does. */
-  overflow: hidden;
-  box-sizing: border-box;
-  height: 200px;
-  border: 1px solid var(--lafke-border);
-  border-radius: var(--lafke-radius-lg);
-  background: var(--lafke-surface);
-  color: var(--lafke-text-muted);
-  font-family: var(--lafke-font-sans);
-}
-.lafke-scroll-area__viewport {
-  /* border-box, so the padding is part of the 100% and not added on top of it. */
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  padding: calc(var(--lafke-spacing) * 3) calc(var(--lafke-spacing) * 4);
-  border-radius: inherit;
-}
-.lafke-scroll-area__viewport:focus-visible {
-  outline: 2px solid var(--lafke-focus-ring);
-  outline-offset: -2px;
-}
-.lafke-scroll-area__scrollbar {
-  display: flex;
-  margin: var(--lafke-spacing);
-  border-radius: var(--lafke-radius-sm);
-  background: var(--lafke-brand-50);
-  opacity: 0;
-  transition: opacity 150ms var(--lafke-ease-in-out);
-}
 .lafke-scroll-area:hover .lafke-scroll-area__scrollbar,
 .lafke-scroll-area__scrollbar[data-scrolling] {
   opacity: 1;
-}
-.lafke-scroll-area__scrollbar[data-orientation="vertical"] {
-  width: calc(var(--lafke-spacing) * 1.5);
-}
-.lafke-scroll-area__scrollbar[data-orientation="horizontal"] {
-  height: calc(var(--lafke-spacing) * 1.5);
-}
-.lafke-scroll-area__thumb {
-  /* Its length comes from the library (--scroll-area-thumb-*), so only the thickness is set. */
-  border-radius: var(--lafke-radius-sm);
-  background: var(--lafke-border);
 }
 .lafke-scroll-area__scrollbar[data-orientation="vertical"] .lafke-scroll-area__thumb {
   width: 100%;

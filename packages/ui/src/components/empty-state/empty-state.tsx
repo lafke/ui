@@ -1,7 +1,6 @@
 import { FileText } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./empty-state.css";
+import { cn } from "../../utils/cn";
 
 export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   title: ReactNode;
@@ -22,13 +21,22 @@ export function EmptyState({
   ...props
 }: EmptyStateProps) {
   return (
-    <div className={cx("lafke-empty", className)} data-tone={tone} {...props}>
-      <span className="lafke-empty__icon" aria-hidden="true">
+    <div
+      className={cn(
+        "lafke-empty flex flex-col items-center gap-2 box-border py-8 px-6 rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans text-center",
+        className,
+      )}
+      data-tone={tone}
+      {...props}
+    >
+      <span className="lafke-empty__icon inline-flex text-lafke-primary" aria-hidden="true">
         {icon ?? <FileText size={32} strokeWidth={1.5} />}
       </span>
-      <p className="lafke-empty__title">{title}</p>
-      {description ? <p className="lafke-empty__description">{description}</p> : null}
-      {action ? <div className="lafke-empty__action">{action}</div> : null}
+      <p className="lafke-empty__title m-0 mt-2 text-base font-medium">{title}</p>
+      {description ? (
+        <p className="lafke-empty__description m-0 text-lafke-muted text-sm">{description}</p>
+      ) : null}
+      {action ? <div className="lafke-empty__action mt-3">{action}</div> : null}
     </div>
   );
 }

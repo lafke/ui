@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from "react";
-import { cx } from "../../utils/cx";
-import { Avatar, type AvatarProps } from "./avatar";
+import { cn } from "../../utils/cn";
+import { Avatar, avatarSizes, type AvatarProps } from "./avatar";
 
 export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   names: string[];
@@ -19,13 +19,16 @@ export function AvatarGroup({
   const shown = names.slice(0, max);
   const rest = names.length - shown.length;
   return (
-    <div className={cx("lafke-avatar-group", className)} role="group" {...props}>
+    <div className={cn("lafke-avatar-group inline-flex", className)} role="group" {...props}>
       {shown.map((name) => (
         <Avatar key={name} name={name} size={size} />
       ))}
       {rest > 0 ? (
         <span
-          className="lafke-avatar-group__more"
+          className={cn(
+            "lafke-avatar-group__more relative inline-flex items-center justify-center box-border border border-solid border-lafke-surface rounded-full bg-lafke-brand-950 text-lafke-on-primary font-lafke-sans font-medium text-xs",
+            avatarSizes[size],
+          )}
           data-size={size}
           role="img"
           aria-label={`${rest} more`}

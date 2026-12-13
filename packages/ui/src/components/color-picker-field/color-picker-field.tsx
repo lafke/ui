@@ -1,6 +1,6 @@
+import { controlClasses, controlInputClasses } from "../../utils/slots";
 import { useState, type ReactNode } from "react";
 import { Field } from "../field";
-import "./color-picker-field.css";
 
 export interface ColorPickerFieldProps {
   label: ReactNode;
@@ -43,10 +43,10 @@ export function ColorPickerField({
       className={className}
     >
       {({ id: inputId, describedBy, invalid }) => (
-        <div className="lafke-control">
+        <div className={controlClasses}>
           <input
             type="color"
-            className="lafke-color__swatch"
+            className="lafke-color__swatch flex-none size-6 p-0 border-0 bg-transparent cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
             aria-label="Pick a color"
             value={hex.test(current) ? current : "#000000"}
             disabled={disabled}
@@ -54,7 +54,7 @@ export function ColorPickerField({
           />
           <input
             id={inputId}
-            className="lafke-control__input"
+            className={controlInputClasses}
             value={current.toUpperCase()}
             maxLength={7}
             spellCheck={false}

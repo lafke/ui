@@ -1,7 +1,6 @@
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
-import { cx } from "../../utils/cx";
-import "./stepper.css";
+import { cn } from "../../utils/cn";
 
 export interface StepperProps {
   steps: ReactNode[];
@@ -14,7 +13,7 @@ export interface StepperProps {
 
 export function Stepper({ steps, current, errorAt, className }: StepperProps) {
   return (
-    <ol className={cx("lafke-stepper", className)}>
+    <ol className={cn("lafke-stepper flex m-0 p-0 list-none font-lafke-sans", className)}>
       {steps.map((label, index) => {
         const status =
           index === errorAt
@@ -27,11 +26,11 @@ export function Stepper({ steps, current, errorAt, className }: StepperProps) {
         return (
           <li
             key={index}
-            className="lafke-stepper__step"
+            className="lafke-stepper__step relative flex flex-1 flex-col items-start gap-3 last:flex-none last:w-8"
             data-status={status}
             aria-current={status === "current" || status === "error" ? "step" : undefined}
           >
-            <span className="lafke-stepper__marker">
+            <span className="lafke-stepper__marker relative z-1 inline-flex flex-none items-center justify-center box-border size-8 border border-solid border-transparent rounded-full bg-lafke-brand-50 text-lafke-muted text-sm">
               {status === "complete" ? (
                 <Check size={16} strokeWidth={2.5} aria-hidden="true" />
               ) : status === "error" ? (
@@ -40,9 +39,14 @@ export function Stepper({ steps, current, errorAt, className }: StepperProps) {
                 index + 1
               )}
             </span>
-            <span className="lafke-stepper__label">
+            <span className="lafke-stepper__label flex justify-center w-8 text-lafke-muted text-sm whitespace-nowrap">
               {label}
-              {status === "error" ? <span className="lafke-stepper__sr"> (error)</span> : null}
+              {status === "error" ? (
+                <span className="lafke-stepper__sr absolute size-px overflow-hidden [clip-path:inset(50%)]">
+                  {" "}
+                  (error)
+                </span>
+              ) : null}
             </span>
           </li>
         );
