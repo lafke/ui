@@ -46,7 +46,7 @@ export function FileUpload({
   return (
     <div
       className={cn(
-        "lafke-upload flex flex-col items-center gap-2 box-border p-6 border border-solid border-lafke-line rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans text-center data-[dragging]:border-lafke-primary data-[invalid]:border-lafke-danger data-[disabled]:bg-lafke-surface-muted data-[disabled]:text-lafke-disabled",
+        "lafke-upload flex flex-col items-center gap-2 box-border p-6 border border-solid border-lafke-line rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans text-center data-[dragging]:border-lafke-primary data-[invalid]:border-lafke-danger data-[disabled]:bg-lafke-surface-muted data-[disabled]:text-lafke-disabled group/upload",
         className,
       )}
       data-dragging={dragging ? "" : undefined}
@@ -59,11 +59,19 @@ export function FileUpload({
       onDragLeave={() => setDragging(false)}
       onDrop={drop}
     >
-      <ArrowUp size={20} className="lafke-upload__icon text-lafke-primary" aria-hidden="true" />
+      <ArrowUp
+        size={20}
+        className="lafke-upload__icon text-lafke-primary group-data-disabled/upload:text-lafke-disabled"
+        aria-hidden="true"
+      />
       <p className="lafke-upload__title m-0 mt-1 text-sm font-medium">
         {uploading ? `Uploading ${uploading.name}…` : title}
       </p>
-      {hint ? <p className="lafke-upload__hint m-0 mb-2 text-lafke-muted text-xs">{hint}</p> : null}
+      {hint ? (
+        <p className="lafke-upload__hint m-0 mb-2 text-lafke-muted text-xs group-data-disabled/upload:text-lafke-disabled">
+          {hint}
+        </p>
+      ) : null}
       {uploading ? (
         <Progress
           aria-label={`Uploading ${uploading.name}`}

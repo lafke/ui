@@ -25,10 +25,20 @@ export const dialogTitleClasses = "lafke-dialog__title m-0 mr-8 text-xl font-med
 export const dialogDescriptionClasses = "lafke-dialog__description m-0 mt-4 text-sm";
 export const dialogActionsClasses = "lafke-dialog__actions flex justify-end gap-3 mt-8";
 export const controlClasses =
-  "lafke-control flex items-center gap-2 box-border w-full min-h-11 py-0 px-3 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm text-left appearance-none shadow-none [-webkit-tap-highlight-color:transparent] hover:border-lafke-primary";
+  "lafke-control flex items-center gap-2 box-border w-full min-h-11 py-0 px-3 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm text-left " +
+  "appearance-none shadow-none [-webkit-tap-highlight-color:transparent] " +
+  "[&:where(:hover:not(:focus-within,[data-popup-open]))]:border-lafke-primary focus-within:outline-2 focus-within:outline-solid focus-within:outline-lafke-focus focus-within:outline-offset-1 " +
+  "data-popup-open:outline-2 data-popup-open:outline-solid data-popup-open:outline-lafke-focus data-popup-open:outline-offset-1 " +
+  "group-data-invalid/field:border-lafke-danger group-data-invalid/field:focus-within:outline-lafke-danger " +
+  "group-data-disabled/field:bg-lafke-surface-muted group-data-disabled/field:border-transparent group-data-disabled/field:text-lafke-disabled group-data-disabled/field:cursor-not-allowed " +
+  "data-disabled:bg-lafke-surface-muted data-disabled:border-transparent data-disabled:text-lafke-disabled data-disabled:cursor-not-allowed";
 export const controlInputClasses =
-  "lafke-control__input flex-1 min-w-0 h-10.5 p-0 border-0 outline-none bg-transparent text-inherit [font:inherit] appearance-none shadow-none placeholder:text-lafke-muted disabled:cursor-not-allowed";
-export const controlIconClasses = "lafke-control__icon flex-none text-lafke-default";
+  "lafke-control__input flex-1 min-w-0 h-10.5 p-0 border-0 outline-none bg-transparent text-inherit " +
+  "[font:inherit] appearance-none shadow-none placeholder:text-lafke-muted disabled:cursor-not-allowed " +
+  "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none " +
+  "[&[type=time]::-webkit-calendar-picker-indicator]:hidden";
+export const controlIconClasses =
+  "lafke-control__icon flex-none text-lafke-default [&:not(svg)]:inline-flex items-center justify-center group-data-disabled/field:text-lafke-disabled";
 export const popoverClasses =
   "lafke-popover box-border w-[320px] max-w-[calc(100vw_-_32px)] p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface shadow-(--lafke-shadow-lg) text-lafke-default font-lafke-sans outline-none " +
   popupMotion;
@@ -36,8 +46,9 @@ export const popupPositionerClasses = "lafke-popup-positioner z-40";
 export const selectPopupClasses =
   "lafke-select__popup box-border min-w-[var(--anchor-width)] p-1 border border-solid border-lafke-line rounded-lg bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans";
 export const selectItemClasses =
-  "lafke-select__item flex items-center gap-2 py-2 pr-3 pl-2 rounded-md text-lafke-default text-sm cursor-pointer outline-none data-[highlighted]:bg-lafke-brand-50";
-export const selectCheckClasses = "lafke-select__check inline-flex w-3.5 text-lafke-primary";
+  "lafke-select__item flex items-center gap-2 py-2 pr-3 pl-2 rounded-md text-lafke-default text-sm cursor-pointer outline-none data-[highlighted]:bg-lafke-brand-50 group/option";
+export const selectCheckClasses =
+  "lafke-select__check inline-flex w-3.5 text-lafke-primary invisible group-data-selected/option:visible";
 export const skeletonClasses = "lafke-skeleton h-3 rounded-sm bg-lafke-surface-muted";
 export const feedbackTones = {
   info: "bg-lafke-info-subtle text-lafke-info",

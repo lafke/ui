@@ -2,6 +2,12 @@ import { Slider as BaseSlider } from "@base-ui/react/slider";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
+const thumbClasses = cn(
+  "lafke-slider__thumb box-border size-4.5 border border-solid border-lafke-primary rounded-full bg-lafke-surface",
+  "has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-lafke-focus has-focus-visible:outline-offset-2",
+  "group-data-invalid/slider:border-lafke-danger group-data-disabled/slider:border-lafke-disabled group-data-disabled/slider:bg-lafke-line",
+);
+
 export interface SliderProps extends Omit<
   ComponentProps<typeof BaseSlider.Root>,
   "children" | "className"
@@ -17,7 +23,7 @@ export function Slider({ label, error, className, ...props }: SliderProps) {
   const thumbs = Array.isArray(value) ? value.length : 1;
   return (
     <BaseSlider.Root
-      className={cn("lafke-slider block w-full font-lafke-sans", className)}
+      className={cn("lafke-slider block w-full font-lafke-sans group/slider", className)}
       data-invalid={error ? "" : undefined}
       {...props}
     >
@@ -29,13 +35,9 @@ export function Slider({ label, error, className, ...props }: SliderProps) {
       </div>
       <BaseSlider.Control className="lafke-slider__control flex items-center h-4.5 touch-none">
         <BaseSlider.Track className="lafke-slider__track relative w-full h-1 rounded-xs bg-lafke-surface-muted">
-          <BaseSlider.Indicator className="lafke-slider__indicator rounded-xs bg-lafke-primary" />
+          <BaseSlider.Indicator className="lafke-slider__indicator rounded-xs bg-lafke-primary group-data-disabled/slider:bg-lafke-disabled" />
           {Array.from({ length: thumbs }, (_, index) => (
-            <BaseSlider.Thumb
-              key={index}
-              index={index}
-              className="lafke-slider__thumb box-border size-4.5 border border-solid border-lafke-primary rounded-full bg-lafke-surface has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-lafke-focus has-focus-visible:outline-offset-2"
-            />
+            <BaseSlider.Thumb key={index} index={index} className={thumbClasses} />
           ))}
         </BaseSlider.Track>
       </BaseSlider.Control>

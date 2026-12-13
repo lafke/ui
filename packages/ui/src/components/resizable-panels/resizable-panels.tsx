@@ -66,12 +66,17 @@ export function ResizablePanels({
         aria-valuemin={minSize}
         aria-valuemax={100 - minSize}
         tabIndex={0}
-        className="lafke-panels__handle relative flex flex-none items-center justify-center bg-lafke-line touch-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus"
+        className="lafke-panels__handle relative flex flex-none items-center justify-center bg-lafke-line touch-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus aria-[orientation=vertical]:w-0.5 aria-[orientation=vertical]:cursor-col-resize aria-[orientation=horizontal]:h-0.5 aria-[orientation=horizontal]:cursor-row-resize"
         onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
         onPointerMove={onPointerMove}
         onKeyDown={onKeyDown}
       >
-        <span />
+        <span
+          className={cn(
+            "lafke-panels__grip rounded-xs bg-lafke-disabled",
+            horizontal ? "w-1 h-5" : "w-5 h-1",
+          )}
+        />
       </div>
       <div className={cn(panelsPanelClasses, "lafke-panels__panel--second flex-1")}>{second}</div>
     </div>

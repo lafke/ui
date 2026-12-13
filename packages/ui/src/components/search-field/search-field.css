@@ -1,4 +1,0 @@
-/* The palette opener: a button that looks like the field with its placeholder showing. */
-.lafke-search--trigger:disabled .lafke-search__placeholder {
-  color: var(--lafke-text-disabled);
-}

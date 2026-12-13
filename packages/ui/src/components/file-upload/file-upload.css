@@ -1,6 +1,0 @@
-.lafke-upload[data-disabled] .lafke-upload__icon {
-  color: var(--lafke-text-disabled);
-}
-.lafke-upload[data-disabled] .lafke-upload__hint {
-  color: var(--lafke-text-disabled);
-}

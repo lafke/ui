@@ -1,5 +1,0 @@
-@media (max-width: 40rem) {
-  .lafke-scan {
-    padding: calc(var(--spacing) * 6) calc(var(--spacing) * 5);
-  }
-}

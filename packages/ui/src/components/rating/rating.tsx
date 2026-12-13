@@ -71,7 +71,7 @@ export function Rating({
           tabIndex={-1}
           aria-label={`${index + 1} of ${max}`}
           disabled={!interactive}
-          className="lafke-rating__star inline-flex p-0 border-0 bg-transparent text-inherit cursor-pointer disabled:cursor-default"
+          className="lafke-rating__star inline-flex p-0 border-0 bg-transparent text-inherit cursor-pointer disabled:cursor-default data-filled:[&_svg]:fill-current"
           data-filled={index < current ? "" : undefined}
           onClick={() => set(index + 1 === current ? 0 : index + 1)}
         >

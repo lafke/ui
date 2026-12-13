@@ -5,8 +5,13 @@ import { CodeBlock } from "../code-block";
 import { SeverityBadge, type Severity } from "../severity-badge";
 import { VersionChange } from "../version-change";
 
-const findingRowClasses =
-  "lafke-finding-row grid [grid-template-columns:calc(var(--spacing)_*_55)_calc(var(--spacing)_*_35)_minmax(0,_1fr)_auto] items-start gap-6 box-border w-full p-4 border border-solid border-lafke-line rounded-md bg-lafke-brand-50 text-lafke-default font-lafke-sans text-left data-[clickable]:cursor-pointer data-[selected]:border-lafke-primary data-[selected]:bg-lafke-surface";
+const findingRowClasses = cn(
+  "lafke-finding-row grid [grid-template-columns:calc(var(--spacing)_*_55)_calc(var(--spacing)_*_35)_minmax(0,_1fr)_auto] items-start gap-6 box-border w-full p-4 border border-solid border-lafke-line",
+  "rounded-md bg-lafke-brand-50 text-lafke-default font-lafke-sans text-left data-[clickable]:cursor-pointer",
+  "data-[selected]:border-lafke-primary data-[selected]:bg-lafke-surface data-clickable:hover:border-lafke-primary data-clickable:focus-visible:outline-2 data-clickable:focus-visible:outline-solid",
+  "data-clickable:focus-visible:outline-lafke-focus data-clickable:focus-visible:outline-offset-1",
+  "[@media(max-width:48rem)]:grid-cols-[minmax(0,1fr)_auto] [@media(max-width:48rem)]:gap-x-4 [@media(max-width:48rem)]:gap-y-2",
+);
 
 /* ------------------------------------------------------------------ list row */
 
@@ -40,7 +45,7 @@ export function FindingRow({
   const clickable = Boolean(props.onClick);
   const content = (
     <>
-      <span className="lafke-finding-row__package flex flex-col gap-0.5 min-w-0">
+      <span className="lafke-finding-row__package flex flex-col gap-0.5 min-w-0 [@media(max-width:48rem)]:col-[1]">
         <span className="lafke-finding-row__title overflow-hidden text-base font-medium text-ellipsis whitespace-nowrap">
           {title}
         </span>
@@ -48,11 +53,13 @@ export function FindingRow({
           <span className="lafke-finding-row__meta text-lafke-muted text-xs">{meta}</span>
         ) : null}
       </span>
-      <span className="lafke-finding-row__severity flex">
+      <span className="lafke-finding-row__severity flex [@media(max-width:48rem)]:col-[2] [@media(max-width:48rem)]:row-[1]">
         <SeverityBadge severity={severity} />
       </span>
-      <span className="lafke-finding-row__summary text-sm">{summary}</span>
-      <span className="lafke-finding-row__fix flex">
+      <span className="lafke-finding-row__summary text-sm [@media(max-width:48rem)]:col-span-full">
+        {summary}
+      </span>
+      <span className="lafke-finding-row__fix flex [@media(max-width:48rem)]:col-span-full">
         {fixedVersion ? <VersionChange to={fixedVersion} /> : null}
       </span>
     </>
@@ -111,7 +118,7 @@ export function FindingCard({
   return (
     <article
       className={cn(
-        "lafke-finding flex flex-col items-start gap-4 box-border py-6 px-7 rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans",
+        "lafke-finding flex flex-col items-start gap-4 box-border py-6 px-7 rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans *:max-w-full",
         className,
       )}
       {...props}
@@ -166,7 +173,10 @@ export function FixCommand({ command, className }: { command: string; className?
       inline
       prompt={false}
       code={command}
-      className={cn("lafke-finding__command", className)}
+      className={cn(
+        "lafke-finding__command data-[inline]:w-full data-[inline]:p-4 [&_pre]:text-sm",
+        className,
+      )}
     />
   );
 }

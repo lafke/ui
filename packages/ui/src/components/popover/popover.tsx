@@ -29,12 +29,12 @@ export function Popover({
         <BasePopover.Positioner side={side} sideOffset={8} className={popupPositionerClasses}>
           <BasePopover.Popup className={popoverClasses}>
             {title ? (
-              <BasePopover.Title className="lafke-popover__title m-0 text-sm font-medium">
+              <BasePopover.Title className="lafke-popover__title m-0 text-sm font-medium [&+*]:mt-3">
                 {title}
               </BasePopover.Title>
             ) : null}
             {description ? (
-              <BasePopover.Description className="lafke-popover__description m-0 mt-1 text-lafke-muted text-sm">
+              <BasePopover.Description className="lafke-popover__description m-0 mt-1 text-lafke-muted text-sm [&+*]:mt-3">
                 {description}
               </BasePopover.Description>
             ) : null}

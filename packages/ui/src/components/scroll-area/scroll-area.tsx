@@ -12,7 +12,7 @@ export function ScrollArea({ orientation = "vertical", children, className }: Sc
   return (
     <BaseScrollArea.Root
       className={cn(
-        "lafke-scroll-area relative overflow-hidden box-border h-[200px] border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-muted font-lafke-sans",
+        "lafke-scroll-area relative overflow-hidden box-border h-[200px] border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-muted font-lafke-sans group/scroll",
         className,
       )}
     >
@@ -21,9 +21,9 @@ export function ScrollArea({ orientation = "vertical", children, className }: Sc
       </BaseScrollArea.Viewport>
       <BaseScrollArea.Scrollbar
         orientation={orientation}
-        className="lafke-scroll-area__scrollbar flex m-1 rounded-sm bg-lafke-brand-50 opacity-0 transition-opacity motion-reduce:transition-none duration-150 ease-in-out data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:h-1.5"
+        className="lafke-scroll-area__scrollbar flex m-1 rounded-sm bg-lafke-brand-50 opacity-0 transition-opacity motion-reduce:transition-none duration-150 ease-in-out data-[orientation=vertical]:w-1.5 data-[orientation=horizontal]:h-1.5 group/bar group-hover/scroll:opacity-100 data-scrolling:opacity-100"
       >
-        <BaseScrollArea.Thumb className="lafke-scroll-area__thumb rounded-sm bg-lafke-line" />
+        <BaseScrollArea.Thumb className="lafke-scroll-area__thumb rounded-sm bg-lafke-line group-data-[orientation=vertical]/bar:w-full group-data-[orientation=horizontal]/bar:h-full" />
       </BaseScrollArea.Scrollbar>
     </BaseScrollArea.Root>
   );

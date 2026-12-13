@@ -1,18 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+import { writeFileSync, rmSync } from "node:fs";
 import postcss from "postcss";
 import { transform } from "lightningcss";
 
-// Flatten only local imports. Package imports must resolve relative to the installed UI.
-const components = readFileSync("src/styles.css", "utf8").replace(/@import "(.+)";/g, (_, file) =>
-  readFileSync("src/" + file, "utf8"),
-);
-writeFileSync("dist/components.css", components);
 writeFileSync(
   "dist/tailwind.css",
   `@import "@lafke/tokens/theme.css";
 @import "@lafke/tokens/prose.css";
-@import "./components.css" layer(utilities);
 @source "./**/*.js";
 `,
 );
@@ -34,8 +28,7 @@ const scope = ':where([class^="lafke-"], [class*=" lafke-"])';
 css.walkAtRules("layer", (layer) => {
   if (layer.params === "utilities")
     for (const rule of layer.nodes ?? []) {
-      if (rule.type === "rule" && !rule.selector.startsWith(".lafke-"))
-        rule.selector = scope + rule.selector;
+      if (rule.type === "rule") rule.selector = scope + rule.selector;
     }
   if (layer.params === "properties")
     layer.walkRules((rule) => {

@@ -1,8 +1,12 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "../../utils/cn";
 
-const paginationButtonClasses =
-  "lafke-pagination__button inline-flex items-center justify-center box-border min-w-10 h-10 p-0 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1 disabled:text-lafke-disabled disabled:cursor-not-allowed";
+const paginationButtonClasses = cn(
+  "lafke-pagination__button inline-flex items-center justify-center box-border min-w-10 h-10 p-0 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal",
+  "text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
+  "disabled:text-lafke-disabled disabled:cursor-not-allowed [&:enabled:hover:not([aria-current])]:bg-lafke-brand-50",
+  "aria-[current=page]:border-lafke-primary aria-[current=page]:bg-lafke-primary aria-[current=page]:text-lafke-on-primary",
+);
 
 export interface PaginationProps {
   page: number;

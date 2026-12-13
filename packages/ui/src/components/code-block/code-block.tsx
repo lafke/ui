@@ -3,7 +3,7 @@ import { cn } from "../../utils/cn";
 import { useCopy } from "../../utils/use-copy";
 
 const codePreClasses =
-  "lafke-code__pre m-0 overflow-x-auto pt-0 pb-6 px-6 [font:inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-brand-300 focus-visible:-outline-offset-4";
+  "lafke-code__pre m-0 overflow-x-auto pt-0 pb-6 px-6 [font-family:inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-brand-300 focus-visible:-outline-offset-4";
 const codeCopyClasses =
   "lafke-code__copy inline-flex items-center gap-2 p-0 border-0 bg-transparent text-lafke-on-primary font-lafke-sans font-normal text-xs cursor-pointer motion-reduce:transition-none transition-[color] duration-150 ease-in-out hover:text-lafke-brand-300 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-brand-300 focus-visible:outline-offset-2 focus-visible:rounded-sm";
 const codeIconClasses =
@@ -52,16 +52,19 @@ export function CodeBlock({ code, language, inline, prompt = true, className }: 
       {inline ? (
         <>
           {prompt ? (
-            <span className="lafke-code__prompt" aria-hidden="true">
+            <span
+              className="lafke-code__prompt text-lafke-brand-300 select-none"
+              aria-hidden="true"
+            >
               $
             </span>
           ) : null}
-          <pre className={codePreClasses} tabIndex={0}>
+          <pre className={cn(codePreClasses, "flex-1 min-w-0 p-0 text-base")} tabIndex={0}>
             <code>{code}</code>
           </pre>
           <button
             type="button"
-            className={cn(codeCopyClasses, "lafke-code__copy--icon")}
+            className={cn(codeCopyClasses, "lafke-code__copy--icon size-6 justify-center")}
             aria-label={copied ? "Copied" : "Copy command"}
             onClick={copy}
           >

@@ -11,6 +11,21 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
   attached?: boolean;
 }
 
+// Overlap one border. Only focus raises a child, so hover never covers the next divider.
+// A raised child paints the divider itself when the next button is filled.
+const attachedClasses = {
+  horizontal: cn(
+    "[&>*+*]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none",
+    "[&>:is([data-tone=primary],[data-tone=danger]):not(:first-child):not(:disabled)]:border-l-lafke-divider-inverse",
+    "[&>:focus-visible:has(+:is([data-tone=primary],[data-tone=danger]):enabled)]:border-r-lafke-divider-inverse",
+  ),
+  vertical: cn(
+    "[&>*+*]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none",
+    "[&>:is([data-tone=primary],[data-tone=danger]):not(:first-child):not(:disabled)]:border-t-lafke-divider-inverse",
+    "[&>:focus-visible:has(+:is([data-tone=primary],[data-tone=danger]):enabled)]:border-b-lafke-divider-inverse",
+  ),
+} satisfies Record<NonNullable<ButtonGroupProps["orientation"]>, string>;
+
 /**
  * A set of related actions, such as Button, IconButton or a menu trigger. Name the group with
  * `aria-label` when its buttons only make sense together.
@@ -26,6 +41,8 @@ export function ButtonGroup({
       role="group"
       className={cn(
         "lafke-button-group inline-flex items-center gap-2 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[attached]:gap-0",
+        attached && "[&>*]:relative [&>*:focus-visible]:z-1",
+        attached && attachedClasses[orientation],
         className,
       )}
       data-orientation={orientation}

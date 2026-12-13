@@ -1,6 +1,0 @@
-.lafke-combobox__empty:not(:empty) + * {
-  display: none;
-}
-.lafke-combobox__empty:empty {
-  display: none;
-}

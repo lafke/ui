@@ -54,7 +54,7 @@ export function Accordion({
       <BaseAccordion.Root
         multiple={multiple}
         className={cn(
-          "lafke-accordion flex flex-col gap-3 font-lafke-sans data-[variant=minimal]:gap-2",
+          "lafke-accordion flex flex-col gap-3 font-lafke-sans data-[variant=minimal]:gap-2 group/accordion",
           className,
         )}
         data-variant={variant}
@@ -79,14 +79,24 @@ export function AccordionItem({ title, children, className, ...props }: Accordio
   const { variant, size } = useContext(AccordionContext);
   return (
     <BaseAccordion.Item
-      className={cn("lafke-accordion__item overflow-hidden rounded-lg bg-lafke-surface", className)}
+      className={cn(
+        "lafke-accordion__item overflow-hidden rounded-lg bg-lafke-surface group/section group-data-bordered/accordion:border group-data-bordered/accordion:border-solid group-data-bordered/accordion:border-lafke-line",
+        variant === "minimal" && "rounded-none",
+        className,
+      )}
       {...props}
     >
       <BaseAccordion.Header className="lafke-accordion__header m-0">
         <BaseAccordion.Trigger
           className={cn(
-            "lafke-accordion__trigger group/trigger flex items-center justify-between gap-3 box-border w-full min-h-14 py-0 px-5 border-0 rounded-lg bg-transparent text-lafke-default font-lafke-sans font-medium text-left cursor-pointer transition-[background-color] duration-150 ease-in-out focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
+            "lafke-accordion__trigger group/trigger flex items-center justify-between gap-3 box-border w-full min-h-14 py-0 px-5 border-0 rounded-lg bg-transparent text-lafke-default font-lafke-sans font-medium",
+            "text-left cursor-pointer transition-[background-color] duration-150 ease-in-out",
+            "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
+            "group-data-disabled/section:text-lafke-disabled group-data-disabled/section:cursor-not-allowed",
             sizes[size].title,
+            variant === "minimal"
+              ? "rounded-none min-h-0 gap-5 py-3.5 px-0 focus-visible:outline-offset-2 focus-visible:rounded-sm"
+              : "not-data-disabled:hover:bg-lafke-brand-50",
           )}
         >
           <span className="lafke-accordion__title flex-1">{title}</span>
@@ -114,7 +124,7 @@ export function AccordionItem({ title, children, className, ...props }: Accordio
             </span>
           ) : (
             <ChevronDown
-              className="lafke-accordion__chevron flex-none text-lafke-primary transition-[rotate] group-data-panel-open/trigger:rotate-180 motion-reduce:transition-none duration-150 ease-in-out"
+              className="lafke-accordion__chevron flex-none text-lafke-primary transition-[rotate] group-data-panel-open/trigger:rotate-180 motion-reduce:transition-none duration-150 ease-in-out group-data-disabled/section:text-lafke-disabled"
               size={16}
               aria-hidden="true"
             />
@@ -126,6 +136,7 @@ export function AccordionItem({ title, children, className, ...props }: Accordio
           className={cn(
             "lafke-accordion__content pt-0 pb-5 px-5 text-lafke-muted",
             sizes[size].body,
+            variant === "minimal" && "px-0 pb-6 text-lafke-brand-900",
           )}
         >
           {children}

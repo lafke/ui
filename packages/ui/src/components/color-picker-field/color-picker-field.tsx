@@ -46,7 +46,7 @@ export function ColorPickerField({
         <div className={controlClasses}>
           <input
             type="color"
-            className="lafke-color__swatch flex-none size-6 p-0 border-0 bg-transparent cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+            className="lafke-color__swatch flex-none size-6 p-0 border-0 bg-transparent cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch]:rounded-sm [&::-moz-color-swatch]:border-0 [&::-moz-color-swatch]:rounded-sm"
             aria-label="Pick a color"
             value={hex.test(current) ? current : "#000000"}
             disabled={disabled}

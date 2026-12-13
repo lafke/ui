@@ -2,6 +2,13 @@ import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
+const markerClasses = cn(
+  "lafke-timeline__marker inline-flex flex-none items-center justify-center box-border size-5 mt-px border-2 border-solid border-lafke-primary rounded-full bg-lafke-primary text-lafke-on-primary text-xs",
+  "leading-[normal] font-semibold group-data-[status=current]/event:bg-lafke-surface",
+  "group-data-[status=pending]/event:bg-lafke-surface group-data-[status=pending]/event:border-lafke-line",
+  "group-data-[status=error]/event:border-lafke-danger group-data-[status=error]/event:bg-lafke-danger",
+);
+
 export interface TimelineItem {
   title: ReactNode;
   time?: ReactNode;
@@ -21,13 +28,10 @@ export function Timeline({ items, className }: { items: TimelineItem[]; classNam
         return (
           <li
             key={index}
-            className="lafke-timeline__item relative flex gap-4 pb-6 last:pb-0"
+            className="lafke-timeline__item relative flex gap-4 pb-6 last:pb-0 group/event not-last:before:absolute not-last:before:top-5.5 not-last:before:bottom-0.5 not-last:before:left-2.25 not-last:before:w-0.5 not-last:before:bg-lafke-line data-[status=complete]:not-last:before:bg-lafke-primary"
             data-status={status}
           >
-            <span
-              className="lafke-timeline__marker inline-flex flex-none items-center justify-center box-border size-5 mt-px border-2 border-solid border-lafke-primary rounded-full bg-lafke-primary text-lafke-on-primary text-xs leading-[normal] font-semibold"
-              aria-hidden="true"
-            >
+            <span className={markerClasses} aria-hidden="true">
               {status === "complete" ? <Check size={12} strokeWidth={3} /> : null}
               {status === "error" ? "!" : null}
             </span>

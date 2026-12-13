@@ -1,9 +1,0 @@
-.lafke-avatar-group > * + * {
-  margin-left: calc(var(--spacing) * -2);
-}
-.lafke-avatar-group .lafke-avatar {
-  border-color: var(--lafke-surface);
-}
-.lafke-avatar-group > :nth-child(2) .lafke-avatar {
-  background: var(--lafke-border);
-}

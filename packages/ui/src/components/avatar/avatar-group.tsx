@@ -19,7 +19,14 @@ export function AvatarGroup({
   const shown = names.slice(0, max);
   const rest = names.length - shown.length;
   return (
-    <div className={cn("lafke-avatar-group inline-flex", className)} role="group" {...props}>
+    <div
+      className={cn(
+        "lafke-avatar-group inline-flex [&>*+*]:-ml-2 [&_.lafke-avatar]:border-lafke-surface [&>:nth-child(2)_.lafke-avatar]:bg-lafke-line",
+        className,
+      )}
+      role="group"
+      {...props}
+    >
       {shown.map((name) => (
         <Avatar key={name} name={name} size={size} />
       ))}

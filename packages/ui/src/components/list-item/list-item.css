@@ -1,8 +1,0 @@
-.lafke-list-item:disabled .lafke-list-item__leading {
-  background: var(--lafke-surface-muted);
-  color: var(--lafke-text-disabled);
-}
-.lafke-list-item:disabled .lafke-list-item__description,
-.lafke-list-item:disabled .lafke-list-item__chevron {
-  color: var(--lafke-text-disabled);
-}

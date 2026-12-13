@@ -65,7 +65,10 @@ export function DriftDiff({
         {entries.map((entry, index) => {
           const { tone, label } = statusTone[entry.status];
           return (
-            <li key={index} className="lafke-drift__entry">
+            <li
+              key={index}
+              className="lafke-drift__entry not-first:border-0 not-first:border-t not-first:border-solid not-first:border-t-lafke-line"
+            >
               <div className="lafke-drift__header flex items-center gap-3 py-3 px-4 bg-lafke-brand-50">
                 <span className="lafke-drift__name text-sm font-medium">{entry.name}</span>
                 {entry.ecosystem ? (
@@ -82,10 +85,12 @@ export function DriftDiff({
                   {entry.changes.map((change, i) => (
                     <div
                       key={i}
-                      className="lafke-drift__change grid [grid-template-columns:calc(var(--spacing)_*_40)_minmax(0,_1fr)] gap-4 py-1.5 px-4"
+                      className="lafke-drift__change grid [grid-template-columns:calc(var(--spacing)_*_40)_minmax(0,_1fr)] gap-4 py-1.5 px-4 [@media(max-width:40rem)]:grid-cols-1 [@media(max-width:40rem)]:gap-0.5"
                     >
-                      <dt>{change.field}</dt>
-                      <dd>
+                      <dt className="lafke-drift__field text-lafke-muted text-xs">
+                        {change.field}
+                      </dt>
+                      <dd className="lafke-drift__values flex flex-col gap-0.5 min-w-0 m-0">
                         {change.before !== undefined ? (
                           <del className={driftValueClasses} data-kind="before">
                             <span

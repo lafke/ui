@@ -28,7 +28,10 @@ export function ListItem({
     <button
       type={type}
       className={cn(
-        "lafke-list-item flex items-center gap-4 box-border w-full p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans text-left cursor-pointer enabled:hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1 data-[selected]:border-lafke-primary data-[selected]:bg-lafke-brand-50 disabled:text-lafke-disabled disabled:cursor-not-allowed",
+        "lafke-list-item flex items-center gap-4 box-border w-full p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans text-left cursor-pointer",
+        "enabled:hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
+        "data-[selected]:border-lafke-primary data-[selected]:bg-lafke-brand-50 disabled:text-lafke-disabled disabled:cursor-not-allowed",
+        "group/item",
         className,
       )}
       aria-current={selected || undefined}
@@ -37,7 +40,7 @@ export function ListItem({
       {...props}
     >
       <span
-        className="lafke-list-item__leading inline-flex flex-none items-center justify-center size-8 rounded-md bg-lafke-brand-50 text-lafke-primary text-xs leading-[normal] font-medium"
+        className="lafke-list-item__leading inline-flex flex-none items-center justify-center size-8 rounded-md bg-lafke-brand-50 text-lafke-primary text-xs leading-[normal] font-medium group-disabled/item:bg-lafke-surface-muted group-disabled/item:text-lafke-disabled"
         aria-hidden="true"
       >
         {lead}
@@ -52,7 +55,7 @@ export function ListItem({
           <>
             <span className="lafke-list-item__title text-sm font-medium">{title}</span>
             {description ? (
-              <span className="lafke-list-item__description text-lafke-muted text-xs">
+              <span className="lafke-list-item__description text-lafke-muted text-xs group-disabled/item:text-lafke-disabled">
                 {description}
               </span>
             ) : null}
@@ -60,7 +63,7 @@ export function ListItem({
         )}
       </span>
       <ChevronRight
-        className="lafke-list-item__chevron flex-none text-lafke-primary"
+        className="lafke-list-item__chevron flex-none text-lafke-primary group-disabled/item:text-lafke-disabled"
         size={16}
         aria-hidden="true"
       />

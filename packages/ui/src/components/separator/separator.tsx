@@ -17,7 +17,7 @@ export function Separator({ orientation = "horizontal", label, className }: Sepa
     return (
       <div
         className={cn(
-          "lafke-separator-label flex w-full items-center gap-3 text-lafke-muted font-lafke-sans font-normal text-xs",
+          "lafke-separator-label flex w-full items-center gap-3 text-lafke-muted font-lafke-sans font-normal text-xs [&>.lafke-separator]:flex-1 [&>.lafke-separator]:w-auto [&>.lafke-separator]:min-w-0",
           className,
         )}
       >

@@ -25,12 +25,12 @@ export function FormLabel({
   const hint = error ?? description ?? (optional ? "Optional" : null);
   return (
     <div
-      className={cn("lafke-form-label font-lafke-sans", className)}
+      className={cn("lafke-form-label font-lafke-sans group/label", className)}
       data-disabled={disabled ? "" : undefined}
       data-invalid={error ? "" : undefined}
     >
       <label
-        className="lafke-form-label__text block text-lafke-default text-sm font-medium"
+        className="lafke-form-label__text block text-lafke-default text-sm font-medium group-data-disabled/label:text-lafke-disabled"
         {...props}
       >
         {children}
@@ -42,7 +42,9 @@ export function FormLabel({
         ) : null}
       </label>
       {hint ? (
-        <p className="lafke-form-label__hint m-0 mt-2 text-lafke-muted text-xs">{hint}</p>
+        <p className="lafke-form-label__hint m-0 mt-2 text-lafke-muted text-xs group-data-invalid/label:text-lafke-danger group-data-disabled/label:text-lafke-disabled">
+          {hint}
+        </p>
       ) : null}
     </div>
   );

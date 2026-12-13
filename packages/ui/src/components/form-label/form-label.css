@@ -1,7 +1,0 @@
-.lafke-form-label[data-invalid] .lafke-form-label__hint {
-  color: var(--lafke-danger);
-}
-.lafke-form-label[data-disabled] .lafke-form-label__text,
-.lafke-form-label[data-disabled] .lafke-form-label__hint {
-  color: var(--lafke-text-disabled);
-}

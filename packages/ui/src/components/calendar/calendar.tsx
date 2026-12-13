@@ -2,6 +2,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { cn } from "../../utils/cn";
 
+const dayClasses = cn(
+  "lafke-calendar__day h-8 p-0 border-0 bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer",
+  "hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
+  "data-[today]:font-semibold data-[today]:text-lafke-primary data-[state=between]:bg-lafke-brand-50",
+  "[&[data-state]:not([data-state=between])]:rounded-md [&[data-state]:not([data-state=between])]:bg-lafke-primary [&[data-state]:not([data-state=between])]:text-lafke-on-primary",
+  "[&[data-state]:not([data-state=between])]:font-medium",
+);
+
 export type CalendarValue = Date | { from: Date; to?: Date } | null;
 
 export interface CalendarProps {
@@ -26,6 +34,11 @@ function sameDay(a: Date, b: Date): boolean {
     a.getDate() === b.getDate()
   );
 }
+
+const calendarButton =
+  "lafke-calendar__action inline-flex items-center justify-center border-0 rounded-sm bg-transparent [font-family:inherit] font-normal leading-[normal] cursor-pointer";
+const navButton = cn(calendarButton, "size-7 p-0 text-lafke-brand-900 [font-size:inherit]");
+const footerButton = cn(calendarButton, "py-0.5 px-1 text-lafke-primary text-xs leading-[normal]");
 
 /** Month grid that starts on Monday. */
 export function Calendar({
@@ -90,10 +103,20 @@ export function Calendar({
           {new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(month)}
         </span>
         <div className="lafke-calendar__nav flex gap-1">
-          <button type="button" aria-label="Previous month" onClick={() => shift(-1)}>
+          <button
+            className={navButton}
+            type="button"
+            aria-label="Previous month"
+            onClick={() => shift(-1)}
+          >
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
-          <button type="button" aria-label="Next month" onClick={() => shift(1)}>
+          <button
+            className={navButton}
+            type="button"
+            aria-label="Next month"
+            onClick={() => shift(1)}
+          >
             <ChevronRight size={16} aria-hidden="true" />
           </button>
         </div>
@@ -118,7 +141,7 @@ export function Calendar({
               key={i}
               type="button"
               role="gridcell"
-              className="lafke-calendar__day h-8 p-0 border-0 bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2 data-[today]:font-semibold data-[today]:text-lafke-primary data-[state=between]:bg-lafke-brand-50"
+              className={dayClasses}
               data-state={state(date)}
               data-today={sameDay(date, new Date()) ? "" : undefined}
               aria-selected={state(date) ? true : undefined}
@@ -134,6 +157,7 @@ export function Calendar({
       </div>
       <div className="lafke-calendar__footer flex justify-between mt-3 pt-3 border-0 border-t border-solid border-t-lafke-line">
         <button
+          className={footerButton}
           type="button"
           onClick={() => {
             const today = startOfDay(new Date());
@@ -143,7 +167,7 @@ export function Calendar({
         >
           Today
         </button>
-        <button type="button" onClick={() => commit(null)}>
+        <button className={footerButton} type="button" onClick={() => commit(null)}>
           Clear
         </button>
       </div>

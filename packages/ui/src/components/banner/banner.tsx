@@ -44,7 +44,11 @@ export function Banner({
       <Icon className="lafke-banner__icon flex-none" size={20} aria-hidden="true" />
       <div className="lafke-banner__body flex-1 min-w-0">
         <p className="lafke-banner__title m-0 text-sm">{title}</p>
-        {action ? <div className="lafke-banner__action mt-1 text-xs">{action}</div> : null}
+        {action ? (
+          <div className="lafke-banner__action mt-1 text-xs [&_:is(a,button)]:p-0 [&_:is(a,button)]:border-0 [&_:is(a,button)]:bg-transparent [&_:is(a,button)]:text-inherit [&_:is(a,button)]:[font:inherit] [&_:is(a,button)]:no-underline [&_:is(a,button)]:cursor-pointer">
+            {action}
+          </div>
+        ) : null}
       </div>
       {onDismiss ? (
         <button

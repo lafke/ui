@@ -54,7 +54,7 @@ export function ScanProgress({
   return (
     <section
       className={cn(
-        "lafke-scan flex flex-col items-stretch gap-6 box-border py-9 px-10 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans",
+        "lafke-scan flex flex-col items-stretch gap-6 box-border py-9 px-10 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans [@media(max-width:40rem)]:py-6 [@media(max-width:40rem)]:px-5",
         className,
       )}
       aria-busy={known ? value < 100 : true}

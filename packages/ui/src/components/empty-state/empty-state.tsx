@@ -29,7 +29,13 @@ export function EmptyState({
       data-tone={tone}
       {...props}
     >
-      <span className="lafke-empty__icon inline-flex text-lafke-primary" aria-hidden="true">
+      <span
+        className={cn(
+          "lafke-empty__icon inline-flex",
+          tone === "error" ? "text-lafke-danger" : "text-lafke-primary",
+        )}
+        aria-hidden="true"
+      >
         {icon ?? <FileText size={32} strokeWidth={1.5} />}
       </span>
       <p className="lafke-empty__title m-0 mt-2 text-base font-medium">{title}</p>

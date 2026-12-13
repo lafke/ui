@@ -76,7 +76,7 @@ export function Combobox({
           <BaseCombobox.Portal>
             <BaseCombobox.Positioner sideOffset={4} className={popupPositionerClasses}>
               <BaseCombobox.Popup className={selectPopupClasses}>
-                <BaseCombobox.Empty className="lafke-combobox__empty p-3 text-lafke-muted font-lafke-sans font-normal text-sm">
+                <BaseCombobox.Empty className="lafke-combobox__empty p-3 text-lafke-muted font-lafke-sans font-normal text-sm empty:hidden [&:not(:empty)+*]:hidden">
                   No results found.
                 </BaseCombobox.Empty>
                 <BaseCombobox.List>

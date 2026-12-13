@@ -1,4 +1,0 @@
-.lafke-popover__title + *,
-.lafke-popover__description + * {
-  margin-top: calc(var(--spacing) * 3);
-}

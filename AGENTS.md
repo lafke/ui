@@ -21,9 +21,9 @@ them from here.
 - `packages/tokens/src`: `variables.css` (plain `--lafke-*` custom properties), `theme.css`
   (namespaced aliases in Tailwind 4 `@theme inline`), `prose.css` (the `.lafke-prose` Markdown styles) and
   `index.css`.
-- `packages/ui/src/components/<name>/`: `<name>.tsx`, optional `<name>.css`, `<name>.test.tsx` and
+- `packages/ui/src/components/<name>/`: `<name>.tsx`, `<name>.test.tsx` and
   `index.ts`. Export new components from `src/index.ts`. `src/utils/` holds `cn`, shared slot classes, `hotkey` and
-  `use-copy`; `src/styles.css` lists the remaining component CSS. `scripts/styles.mjs` in the UI
+  `use-copy`. `scripts/styles.mjs` in the UI
   package builds the Tailwind and standalone entries after Vite emits the ESM files.
 - `apps/storybook`: `stories/` has one story file per component. `.storybook/preview.ts` sets
   the fonts, the stylesheet and the viewports. `public/_headers` holds the cache headers that
@@ -75,10 +75,11 @@ tool), say so in your final message instead of committing as if it passed.
 - Write complete class strings in typed maps with `satisfies Record<Variant, string>`.
   Pass consumer className last to `cn`. Use `buttonVariants` for button-styled links.
   Keep a stable `lafke-*` class on every element using utilities for standalone scoping.
-- Retain CSS for complex selectors, animations and prose. Register component CSS in
-  packages/ui/src/styles.css. Check both style entries with and without Preflight.
+- Keep component styles in TSX. Use named groups, peers and arbitrary variants for nested
+  selectors and pseudo-elements. Keep shared keyframes and prose in `@lafke/tokens`.
+  Check both style entries with and without Preflight.
   Never rely on a global reset. Do not import CSS from JavaScript entries.
-- State goes in `data-*` attributes (`data-tone`, `data-size`), styled from CSS.
+- State goes in `data-*` attributes (`data-tone`, `data-size`), styled with Tailwind variants.
 - Simple components are hand-written. Dialogs, selects, comboboxes and the like wrap Base UI.
 - A component takes a `className` for its root element. Every interactive one needs a visible
   `:focus-visible` ring and a test for its accessible name or role.
@@ -95,7 +96,7 @@ and `shadow-(--lafke-shadow-lg)`. Extend the merge configuration and tests for n
 - Use paired Tailwind text sizes such as `text-sm`, or `text-xs/5` for a different line height. Plain CSS and prose use `--lafke-text-xs` to `--lafke-text-4xl` and
   `--lafke-text-<size>--line-height`. No `px` font sizes. A leading of 24px or 28px for reading
   text is written as `calc(var(--lafke-spacing) * 6)` or `* 7`.
-- Use standard Tailwind spacing classes such as `gap-3`, `px-1.5` and `h-11`. Component CSS uses `var(--spacing)`. Plain tokens and prose retain `--lafke-spacing`. This holds
+- Use standard Tailwind spacing classes such as `gap-3`, `px-1.5` and `h-11`. Use `var(--spacing)` in arbitrary calculations. Plain tokens and prose retain `--lafke-spacing`. This holds
   for `gap`, `padding`, `margin`, and for widths, heights and offsets up to 64px. 1px hairlines
   stay `1px`; larger layout widths stay in `px`.
 - Use `rounded-xs` through `rounded-2xl` for radii, shadows are `--lafke-shadow-md`, `-lg`

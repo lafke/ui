@@ -42,7 +42,7 @@ export function Field({
   const invalid = Boolean(error);
   return (
     <div
-      className={cn("lafke-field flex flex-col gap-2 font-lafke-sans", className)}
+      className={cn("lafke-field flex flex-col gap-2 font-lafke-sans group/field", className)}
       data-invalid={invalid ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
     >
@@ -58,7 +58,10 @@ export function Field({
           })
         : children}
       {message ? (
-        <p id={messageId} className="lafke-field__message m-0 text-lafke-muted text-xs">
+        <p
+          id={messageId}
+          className="lafke-field__message m-0 text-lafke-muted text-xs group-data-invalid/field:text-lafke-danger group-data-disabled/field:text-lafke-disabled"
+        >
           {message}
         </p>
       ) : null}

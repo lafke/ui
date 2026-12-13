@@ -1,6 +1,0 @@
-.lafke-radio[data-invalid] .lafke-radio__box {
-  border-color: var(--lafke-danger);
-}
-.lafke-radio__box[data-disabled] .lafke-radio__dot {
-  background: var(--lafke-text-disabled);
-}

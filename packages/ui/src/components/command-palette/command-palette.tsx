@@ -172,7 +172,7 @@ export function CommandPalette({
             <KeyboardKey bordered={false}>Esc</KeyboardKey>
           </div>
           {results.length === 0 ? (
-            <div className="lafke-command__empty py-10 px-4 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-sm leading-[normal] text-center">
+            <div className="lafke-command__empty py-10 px-4 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-sm leading-[normal] text-center [&_p]:m-0">
               <p className="lafke-command__empty-title mb-2 text-lafke-default text-sm leading-[normal] font-medium">
                 No commands found
               </p>
@@ -194,7 +194,7 @@ export function CommandPalette({
                     id={`${listId}-${index}`}
                     role="option"
                     aria-selected={index === current}
-                    className="lafke-command__item flex items-center justify-between h-9 py-0 px-3 rounded-md text-lafke-default text-sm leading-[normal] cursor-pointer data-[detailed]:items-start data-[detailed]:gap-3 data-[detailed]:h-auto data-[detailed]:p-3.5"
+                    className="lafke-command__item flex items-center justify-between h-9 py-0 px-3 rounded-md text-lafke-default text-sm leading-[normal] cursor-pointer data-[detailed]:items-start data-[detailed]:gap-3 data-[detailed]:h-auto data-[detailed]:p-3.5 group/command aria-selected:bg-lafke-brand-50 [&_svg]:text-lafke-primary"
                     data-detailed={command.description ? "" : undefined}
                     onPointerMove={() => setActive(index)}
                     onClick={() => choose(command)}
@@ -208,7 +208,7 @@ export function CommandPalette({
                           {command.icon ?? <FileCode size={16} />}
                         </span>
                         <span className="lafke-command__text flex flex-1 flex-col gap-1 min-w-0">
-                          <span className="lafke-command__label text-lafke-default text-base font-medium">
+                          <span className="lafke-command__label text-lafke-default text-base font-medium group-aria-selected/command:text-lafke-primary">
                             {command.label}
                           </span>
                           <span className="lafke-command__description text-lafke-muted text-sm">
@@ -217,7 +217,7 @@ export function CommandPalette({
                         </span>
                         <CornerDownLeft
                           size={16}
-                          className="lafke-command__enter flex-none mt-1 invisible"
+                          className="lafke-command__enter flex-none mt-1 invisible group-aria-selected/command:visible"
                           aria-hidden="true"
                         />
                       </>

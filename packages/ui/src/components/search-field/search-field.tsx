@@ -40,14 +40,14 @@ export function SearchField({ shortcut, palette, className, ...props }: SearchFi
             className={cn(
               controlClasses,
               "lafke-search gap-3",
-              "lafke-search--trigger cursor-pointer disabled:cursor-not-allowed",
+              "lafke-search--trigger cursor-pointer disabled:cursor-not-allowed group/search",
               className,
             )}
             aria-label={label}
             disabled={disabled}
           >
             <Search size={18} className={controlIconClasses} aria-hidden="true" />
-            <span className="lafke-search__placeholder flex-1 min-w-0 overflow-hidden text-lafke-muted text-left text-ellipsis whitespace-nowrap">
+            <span className="lafke-search__placeholder flex-1 min-w-0 overflow-hidden text-lafke-muted text-left text-ellipsis whitespace-nowrap group-disabled/search:text-lafke-disabled">
               {placeholder}
             </span>
             {key}

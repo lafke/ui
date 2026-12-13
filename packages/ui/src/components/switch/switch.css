@@ -1,6 +1,0 @@
-.lafke-switch[data-invalid] .lafke-switch__track {
-  border-color: var(--lafke-danger);
-}
-.lafke-switch__track[data-disabled] .lafke-switch__thumb {
-  background: var(--lafke-text-disabled);
-}

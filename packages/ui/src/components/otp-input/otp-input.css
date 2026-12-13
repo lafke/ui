@@ -1,8 +1,0 @@
-.lafke-otp__cell:focus {
-  border-color: var(--lafke-border);
-  outline: 2px solid var(--lafke-focus-ring);
-  outline-offset: 1px;
-}
-.lafke-otp__cell[aria-invalid="true"] {
-  border-color: var(--lafke-danger);
-}

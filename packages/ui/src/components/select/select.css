@@ -1,3 +1,0 @@
-.lafke-select__item:not([data-selected]) .lafke-select__check {
-  visibility: hidden;
-}
