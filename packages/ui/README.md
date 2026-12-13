@@ -177,7 +177,22 @@ Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. E
 
 ## Marquee
 
-`<Marquee aria-label="…">` scrolls its children in a loop, with `orientation`, `reverse` and `duration` (seconds per pass). It fades out at both ends, pauses on hover, and lays the content out statically for keyboard focus and reduced motion. Children are rendered twice to close the loop, so do not give them ids. It has no pause button. Content that keeps moving needs a way to stop it (WCAG 2.2.2), so add a control that drives `paused` where the content matters.
+`<Marquee aria-label="…">` scrolls its children in a loop, with `orientation`, `reverse` and `duration` (seconds per pass). It fades out at both ends, pauses on hover, and lays the content out statically for keyboard focus and reduced motion.
+
+### Children
+
+To close the loop, the children are rendered twice and both copies are mounted. Pass presentational content: text, badges, logos, images and links. Do not pass `id`s, which would repeat, or components that fetch, track, play, take input or keep state. Each of those would run twice and the copies could drift apart. The second copy is hidden from screen readers and ignores pointers and the keyboard, so a link there cannot be clicked until the first copy comes round again.
+
+### Pausing
+
+It has no pause button. Motion that starts by itself, lasts more than five seconds and sits beside other content needs a way to pause, stop or hide it (WCAG 2.2.2). Pausing on hover does not help on a touch screen, so put a button beside it that drives `paused`:
+
+```tsx
+const [paused, setPaused] = useState(false);
+
+<Button onClick={() => setPaused(!paused)}>{paused ? "Play" : "Pause"}</Button>
+<Marquee aria-label="Trusted packages" paused={paused}>…</Marquee>
+```
 
 ## PasswordField strength and PasswordStrength
 

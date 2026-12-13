@@ -1,9 +1,14 @@
-import type { FocusEvent, HTMLAttributes } from "react";
+import type { FocusEvent, HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
 export type MarqueeOrientation = "horizontal" | "vertical";
 
 export interface MarqueeProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * Mounted twice to close the loop, so pass presentational content only: no ids, and nothing
+   * that fetches, tracks, plays, takes input or keeps state.
+   */
+  children?: ReactNode;
   /** The accessible name of the scrolling content. */
   "aria-label": string;
   orientation?: MarqueeOrientation;
