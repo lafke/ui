@@ -1,5 +1,5 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { selectedRowMarker } from "../../utils/slots";
 import { Skeleton } from "../skeleton";
@@ -32,6 +32,17 @@ export interface DataTableProps<Row> {
 
 const cellClasses =
   "lafke-table__cell box-border h-(--lafke-row-height) py-2 px-3 tabular-nums border-0 border-t border-solid border-t-lafke-line text-sm";
+const controls = "a[href],button,input,select,textarea,label,summary,[tabindex]";
+
+/** A click that was meant for something in the row, or that ends a text selection. */
+function isForSomethingElse({ target, currentTarget }: MouseEvent<HTMLTableRowElement>) {
+  // A menu or dialog opened from a cell is outside the row, though its events still arrive.
+  if (!currentTarget.contains(target as Node)) return true;
+  if ((target as Element).closest(controls) !== currentTarget) return true;
+  const selection = window.getSelection();
+  return Boolean(selection?.toString() && currentTarget.contains(selection.anchorNode));
+}
+
 export function DataTable<Row>({
   columns,
   rows,
@@ -118,10 +129,18 @@ export function DataTable<Row>({
                     data-clickable={onRowClick ? "" : undefined}
                     aria-selected={selectedId === undefined ? undefined : id === selectedId}
                     tabIndex={onRowClick ? 0 : undefined}
-                    onClick={onRowClick ? () => onRowClick(row) : undefined}
+                    onClick={
+                      onRowClick
+                        ? (event) => {
+                            if (!isForSomethingElse(event)) onRowClick(row);
+                          }
+                        : undefined
+                    }
                     onKeyDown={
                       onRowClick
                         ? (event) => {
+                            // Keys pressed on a control inside the row are its own.
+                            if (event.target !== event.currentTarget) return;
                             if (event.key === "Enter" || event.key === " ") {
                               event.preventDefault();
                               onRowClick(row);
