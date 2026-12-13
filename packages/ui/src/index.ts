@@ -60,6 +60,7 @@ export * from "./components/statistic";
 export * from "./components/stepper";
 export * from "./components/switch";
 export * from "./components/tabs";
+export * from "./components/tag-input";
 export * from "./components/text-field";
 export * from "./components/textarea";
 export * from "./components/time-picker-field";

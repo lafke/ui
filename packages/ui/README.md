@@ -70,3 +70,17 @@ fade and scale over 150ms. Tooltip and HoverCard also move toward the trigger.
 Instant transitions skip the animation. Reduced motion removes scaling and sliding from
 previews, leaving a short fade. Keep custom animations such as indeterminate
 progress in the token package and use the corresponding `animate-*` utility.
+
+## Free-form tags
+
+Use `TagInput` for free text, `MultiSelect` for a fixed set of options, and `Chip` for
+a single removable label. Enter or comma commits a tag. Backspace in an empty input
+removes the last tag. Paste comma-separated or multiline text to add several tags.
+Whitespace is trimmed and duplicate additions are ignored (case-sensitive).
+
+```tsx
+<TagInput label="Tags" name="tags" defaultValue={["frontend", "production"]} />
+```
+
+Use `value` and `onValueChange` for controlled tags. Each committed tag contributes
+one form value under `name`. Read them with `formData.getAll("tags")`.
