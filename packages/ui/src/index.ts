@@ -40,6 +40,7 @@ export * from "./components/input-group";
 export * from "./components/key-value-input";
 export * from "./components/keyboard-key";
 export * from "./components/list-item";
+export * from "./components/log-viewer";
 export * from "./components/logo";
 export * from "./components/marquee";
 export * from "./components/menu";

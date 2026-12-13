@@ -57,7 +57,7 @@ Override these properties together on a container for local density changes.
 | Contrast            | `bg-lafke-inverse`, `text-lafke-inverse-muted`, `bg-lafke-critical`                                                                                                      |
 | Text                | `text-lafke-default`, `text-lafke-muted`, `text-lafke-disabled`                                                                                                          |
 | Feedback            | `text-lafke-danger`, `bg-lafke-danger-subtle`. The same pair exists for info, success and warning. Also danger-hover and warning-solid.                                  |
-| Code                | `bg-lafke-code-highlight`, `text-lafke-code-highlight-text`                                                                                                              |
+| Code                | `bg-lafke-code-highlight`, `text-lafke-code-highlight-text`, `text-lafke-code-warning-text`, `text-lafke-code-success-text`                                              |
 | Artwork             | `bg-lafke-brand-50` through `bg-lafke-brand-950`, badge-navy, badge-flat and badge-flat-dark                                                                             |
 | Layout              | Use Tailwind spacing directly, including `gap-2`, `px-1.5`, `h-11` and `size-6`.                                                                                         |
 | Corners and shadows | `rounded-xs` through `rounded-2xl`, `shadow-(--lafke-shadow-md)`, `shadow-(--lafke-shadow-lg)`, `shadow-(--lafke-shadow-xl)`, `shadow-(--lafke-shadow-thumb)`            |

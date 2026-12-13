@@ -56,5 +56,7 @@
   --color-lafke-danger-subtle: var(--lafke-danger-subtle);
   --color-lafke-code-highlight: var(--lafke-code-highlight);
   --color-lafke-code-highlight-text: var(--lafke-code-highlight-text);
+  --color-lafke-code-warning-text: var(--lafke-code-warning-text);
+  --color-lafke-code-success-text: var(--lafke-code-success-text);
   --ease-lafke-sheet: var(--lafke-ease-sheet);
 }

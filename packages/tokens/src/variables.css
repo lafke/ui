@@ -90,6 +90,9 @@
   /* Highlighted line in a dark code panel */
   --lafke-code-highlight: #3f263d;
   --lafke-code-highlight-text: #ffd5db;
+  /* Levels in a dark log */
+  --lafke-code-warning-text: #ffd89a;
+  --lafke-code-success-text: #a7e6c4;
 
   /* Radius */
   --lafke-radius-xs: 2px;
