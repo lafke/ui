@@ -16,8 +16,20 @@ export interface FileUploadProps {
   error?: string;
   /** Label of the button while `error` is shown. */
   retryLabel?: string;
+  /** Shown when a dropped file is not one `accept` allows. */
+  rejectedLabel?: string;
   disabled?: boolean;
   className?: string;
+}
+
+/** The same rule as the file dialog, which a drop otherwise skips. */
+function isAccepted(file: File, accept: string) {
+  return accept.split(",").some((part) => {
+    const type = part.trim().toLowerCase();
+    if (type.startsWith(".")) return file.name.toLowerCase().endsWith(type);
+    if (type.endsWith("/*")) return file.type.startsWith(type.slice(0, -1));
+    return file.type === type;
+  });
 }
 
 export function FileUpload({
@@ -29,18 +41,30 @@ export function FileUpload({
   uploading,
   error,
   retryLabel = "Try again",
+  rejectedLabel,
   disabled,
   className,
 }: FileUploadProps) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
 
+  const [rejected, setRejected] = useState(false);
+  const blocked = disabled || Boolean(uploading);
+  const problem =
+    error ??
+    (rejected ? (rejectedLabel ?? `Only these file types are accepted: ${accept}`) : undefined);
+
+  function receive(files: File[]) {
+    if (!files.length) return;
+    const allowed = accept ? files.filter((file) => isAccepted(file, accept)) : files;
+    setRejected(allowed.length < files.length);
+    if (allowed.length) onFiles?.(multiple ? allowed : allowed.slice(0, 1));
+  }
+
   function drop(event: DragEvent) {
     event.preventDefault();
     setDragging(false);
-    if (disabled) return;
-    const files = [...event.dataTransfer.files];
-    if (files.length) onFiles?.(files);
+    if (!blocked) receive([...event.dataTransfer.files]);
   }
 
   return (
@@ -50,13 +74,18 @@ export function FileUpload({
         className,
       )}
       data-dragging={dragging ? "" : undefined}
-      data-invalid={error ? "" : undefined}
+      data-invalid={problem ? "" : undefined}
       data-disabled={disabled ? "" : undefined}
       onDragOver={(event) => {
+        // Always cancelled, or the browser would open a file that is let go here.
         event.preventDefault();
-        if (!disabled) setDragging(true);
+        if (blocked) event.dataTransfer.dropEffect = "none";
+        else if (event.dataTransfer.types.includes("Files")) setDragging(true);
       }}
-      onDragLeave={() => setDragging(false)}
+      onDragLeave={(event) => {
+        // Moving onto a child leaves its parent too.
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+      }}
       onDrop={drop}
     >
       <ArrowUp
@@ -89,9 +118,9 @@ export function FileUpload({
           {error ? retryLabel : "Choose files"}
         </Button>
       )}
-      {error ? (
+      {problem ? (
         <p className="lafke-upload__error m-0 text-lafke-danger text-xs" role="alert">
-          {error}
+          {problem}
         </p>
       ) : null}
       <input
@@ -102,8 +131,7 @@ export function FileUpload({
         multiple={multiple}
         disabled={disabled}
         onChange={(event) => {
-          const files = [...(event.target.files ?? [])];
-          if (files.length) onFiles?.(files);
+          receive([...(event.target.files ?? [])]);
           event.target.value = "";
         }}
       />
