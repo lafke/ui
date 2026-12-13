@@ -61,7 +61,21 @@ export function ColorPickerField({
             disabled={disabled}
             aria-invalid={invalid || undefined}
             aria-describedby={describedBy}
-            onChange={(event) => set(event.target.value)}
+            onChange={(event) => {
+              // Upper case it in place. Changing it on render would move the caret to the end.
+              const input = event.target;
+              const { selectionStart, selectionEnd } = input;
+              input.value = input.value.toUpperCase();
+              input.setSelectionRange(selectionStart, selectionEnd);
+              set(input.value);
+            }}
+            // Accept a colour typed without "#" or in the short form.
+            onBlur={() => {
+              const digits = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(current.trim())?.[1];
+              if (!digits || hex.test(current)) return;
+              const full = digits.length === 3 ? digits.replace(/./g, "$&$&") : digits;
+              set(`#${full.toUpperCase()}`);
+            }}
           />
         </div>
       )}
