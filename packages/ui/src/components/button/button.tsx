@@ -59,7 +59,8 @@ export function Button({
       data-loading={loading || undefined}
       aria-busy={loading || undefined}
       disabled={disabled}
-      onClick={loading ? undefined : onClick}
+      // Cancelled, not only ignored: a busy submit button must not send its form again.
+      onClick={loading ? (event) => event.preventDefault() : onClick}
       {...props}
     />
   );

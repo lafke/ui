@@ -41,3 +41,16 @@ it("preserves the public hooks when a consumer overrides a utility", () => {
   );
   expect(button.classList.contains("px-6")).toBe(false);
 });
+
+it("does not send its form again while loading", () => {
+  const submit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
+  const { container } = render(
+    <form onSubmit={submit}>
+      <Button type="submit" loading>
+        Saving
+      </Button>
+    </form>,
+  );
+  fireEvent.click(container.querySelector("button")!);
+  expect(submit).not.toHaveBeenCalled();
+});
