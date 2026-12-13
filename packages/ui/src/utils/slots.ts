@@ -31,9 +31,9 @@ export const controlClasses =
   "appearance-none shadow-none [-webkit-tap-highlight-color:transparent] " +
   "[&:where(:hover:not(:focus-within,[data-popup-open]))]:border-lafke-line-hover focus-within:outline-2 focus-within:outline-solid focus-within:outline-lafke-focus focus-within:outline-offset-1 " +
   "data-popup-open:outline-2 data-popup-open:outline-solid data-popup-open:outline-lafke-focus data-popup-open:outline-offset-1 " +
-  "group-data-invalid/field:border-lafke-danger group-data-invalid/field:focus-within:outline-lafke-danger " +
-  "group-data-disabled/field:bg-lafke-surface-disabled group-data-disabled/field:border-transparent group-data-disabled/field:text-lafke-disabled group-data-disabled/field:cursor-not-allowed " +
-  "data-disabled:bg-lafke-surface-disabled data-disabled:border-transparent data-disabled:text-lafke-disabled data-disabled:cursor-not-allowed";
+  "group-data-invalid/field:border-lafke-danger group-data-invalid/field:focus-within:outline-lafke-danger group-data-invalid/field:data-popup-open:outline-lafke-danger " +
+  "group-data-disabled/field:bg-lafke-surface-disabled group-data-disabled/field:border-lafke-line group-data-disabled/field:text-lafke-disabled group-data-disabled/field:cursor-not-allowed " +
+  "data-disabled:bg-lafke-surface-disabled data-disabled:border-lafke-line data-disabled:text-lafke-disabled data-disabled:cursor-not-allowed";
 export const controlInputClasses =
   "lafke-control__input flex-1 min-w-0 h-[calc(var(--lafke-control-md)-2px)] p-0 border-0 outline-none bg-transparent text-inherit " +
   "[font:inherit] appearance-none shadow-none placeholder:text-lafke-muted disabled:cursor-not-allowed " +

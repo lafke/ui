@@ -46,8 +46,9 @@
   --lafke-text-muted: var(--lafke-zinc-600);
   --lafke-text-disabled: var(--lafke-zinc-500);
   --lafke-border: var(--lafke-zinc-200);
-  --lafke-control-line: var(--lafke-zinc-500);
-  --lafke-line-hover: var(--lafke-zinc-700);
+  /* Zinc 400 alone falls below 3:1 on the surface and canvas. */
+  --lafke-control-line: color-mix(in srgb, var(--lafke-zinc-400), var(--lafke-zinc-500));
+  --lafke-line-hover: var(--lafke-zinc-500);
   --lafke-line-strong: var(--lafke-zinc-300);
 
   /* Control density. Inner controls share the outer field's two border pixels. */
