@@ -108,3 +108,7 @@ to align a connector with a label. Set its type to `start` or `end` to move one 
 Use `render={<Button>Deploy</Button>}` for a custom node. A disabled node dims its connections.
 Disable interactive children separately. Large diagrams scroll by touch, keyboard or mouse drag
 on the canvas background. Set `canvas={false}` to manage overflow in a parent.
+
+## CopyButton
+
+Use `<CopyButton text={url} label="Copy URL" />` for a compact clipboard action. The label and icon confirm a successful copy.

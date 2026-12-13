@@ -57,11 +57,11 @@ For projects without React, install `@lafke/tokens` directly. In an Astro projec
 
 ## Components
 
-72 component folders, every one shown in Storybook.
+73 component folders, every one shown in Storybook.
 
 | Group        | Components                                                                                                                                                                                                                                                        |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions      | Button, ButtonGroup, IconButton, ToggleButton                                                                                                                                                                                                                     |
+| Actions      | CopyButton, Button, ButtonGroup, IconButton, ToggleButton                                                                                                                                                                                                         |
 | Forms        | Field, TextField, PasswordField, Textarea, NumberInput, Select, Combobox, MultiSelect, TagInput, DatePickerField, TimePickerField, ColorPickerField, OtpInput, Checkbox, Radio, Switch, Slider, RangeSlider, Rating, Calendar, FileUpload, FormLabel, SearchField |
 | Navigation   | Tabs, SegmentedControl, Breadcrumb, Pagination, Stepper, DropdownMenu, Toolbar, TreeView                                                                                                                                                                          |
 | Feedback     | Alert, Banner, Toast, Progress, Spinner, Skeleton, EmptyState                                                                                                                                                                                                     |

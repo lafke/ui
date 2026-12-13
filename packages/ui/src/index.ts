@@ -18,6 +18,7 @@ export * from "./components/code-block";
 export * from "./components/color-picker-field";
 export * from "./components/combobox";
 export * from "./components/command-palette";
+export * from "./components/copy-button";
 export * from "./components/data-table";
 export * from "./components/date-picker-field";
 export * from "./components/dialog";
