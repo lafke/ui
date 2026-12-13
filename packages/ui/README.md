@@ -251,3 +251,39 @@ It is the only component built on [Tiptap](https://tiptap.dev). A bundler that t
 Use it for long lists, roughly twenty items or more, where people compare what they chose with what is left. For a shorter list, use checkboxes or `MultiSelect`.
 
 Each side is a multi-select listbox. Arrow keys, Home, End and letters move, Space selects, Shift with an arrow extends the selection, Ctrl or Cmd with A selects all, and Enter moves. Delete also moves items back from the chosen side.
+
+## LogViewer
+
+Use `<LogViewer aria-label="Scan log" lines={lines} />` for the output of a run. A line is a string
+or `{ text, level, time }`, where `level` is `debug`, `info`, `success`, `warning` or `error`. The
+search box keeps the matching lines and marks the match, and the copy button takes the lines that
+are shown. The newest line stays in view until the reader scrolls up; `follow={false}` turns that
+off. Set `defaultWrap`, `lineNumbers` and `maxHeight` to change the layout. Every line is in the
+page, so pass the last few thousand lines of a very long log, and raise `startLine` as you drop
+old ones.
+
+## DiffViewer
+
+Use `<DiffViewer aria-label="Changes to go.mod" filename="go.mod" before={before} after={after} />`
+to compare two texts. It starts in one column. The Split button, `defaultView="split"` or
+`view="split"` puts old and new side by side, and `onViewChange` reports the reader's choice.
+Unchanged lines further than `context` lines, 3 by default, from a change are folded. The copy
+button takes the new text. It reads two texts, not a patch, and does not highlight syntax. Use
+DriftDiff for the fields that changed in `lafke.lock`.
+
+## Collapsible
+
+`<Collapsible title="Why is this flagged?">…</Collapsible>` shows and hides one piece of content.
+Use Accordion for a list of them. `variant="plain"` drops the card. Use `defaultOpen`, or `open`
+with `onOpenChange`. Closed content is removed from the page unless you set `keepMounted`, which
+keeps what was typed into it and submits it with a form.
+
+## OtpInput
+
+`<OtpInput label="Verification code" />` takes a code of 6 digits, or of `length`. With
+`clearAllOnDelete`, Backspace or Delete in the last cell empties every cell while the field has an
+`error`, so a wrong code can be typed again. Ctrl or Cmd with Backspace empties it at any time.
+
+```tsx
+<OtpInput label="Verification code" error={error} clearAllOnDelete onValueChange={clearError} />
+```
