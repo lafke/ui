@@ -116,3 +116,7 @@ Use `<CopyButton text={url} label="Copy URL" />` for a compact clipboard action.
 ## StatusBadge
 
 Use `<StatusBadge status="running" />` for workflow state. Pass children to localize the label. Use SeverityBadge for risk levels.
+
+## DescriptionList
+
+Use `<DescriptionList items={[{ term: "Package", value: "react" }]} />` for metadata. The default two-column layout stacks in narrow containers. Set `layout="stacked"` to keep labels above values.

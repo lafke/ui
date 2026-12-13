@@ -21,6 +21,7 @@ export * from "./components/command-palette";
 export * from "./components/copy-button";
 export * from "./components/data-table";
 export * from "./components/date-picker-field";
+export * from "./components/description-list";
 export * from "./components/dialog";
 export * from "./components/drawer";
 export * from "./components/drift-diff";
