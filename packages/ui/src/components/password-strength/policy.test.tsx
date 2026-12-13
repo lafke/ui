@@ -169,4 +169,13 @@ describe("PasswordField passwordRules", () => {
     rerender(field("long enough", false));
     expect(input().validationMessage).toBe("");
   });
+
+  it("keeps a revealed password from being checked or corrected", () => {
+    render(<PasswordField label="Password" />);
+    fireEvent.click(screen.getByRole("button", { name: "Show password" }));
+    expect(input().type).toBe("text");
+    expect(input().getAttribute("spellcheck")).toBe("false");
+    expect(input().getAttribute("autocapitalize")).toBe("none");
+    expect(input().getAttribute("autocorrect")).toBe("off");
+  });
 });

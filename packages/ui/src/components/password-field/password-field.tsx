@@ -112,6 +112,11 @@ export function PasswordField({
 
   const shared = {
     autoComplete: strength || policy ? "new-password" : "current-password",
+    // A revealed password is a text box, which may otherwise be corrected, or sent away to be
+    // spell checked.
+    spellCheck: false,
+    autoCapitalize: "none",
+    autoCorrect: "off",
     ...props,
     ...(policy && { passwordrules: attribute }),
     ref: input,
