@@ -29,6 +29,7 @@ import { popoverClasses, popupPositionerClasses } from "../../utils/slots";
 import { Button } from "../button";
 import { Field, type FieldRenderProps } from "../field";
 import { TextField } from "../text-field";
+import { Tooltip } from "../tooltip";
 import { isSafeHref, toHref } from "./link";
 
 export type WysiwygEditorTool =
@@ -184,6 +185,14 @@ const safeLink = () =>
   });
 
 const toHtml = (editor: Editor) => (editor.isEmpty ? "" : editor.getHTML());
+
+/** "mod+b" as aria-keyshortcuts names it on this device. */
+function ariaShortcut(hotkey: string) {
+  const { ctrl, alt, shift, meta, key } = parseHotkey(hotkey);
+  return [ctrl && "Control", alt && "Alt", shift && "Shift", meta && "Meta", key.toUpperCase()]
+    .filter(Boolean)
+    .join("+");
+}
 
 const buttonClasses =
   "lafke-wysiwyg__button inline-flex flex-none items-center justify-center box-border size-(--lafke-control-sm) pointer-coarse:size-11 p-0 border-0 rounded-md bg-transparent text-lafke-default cursor-pointer [&_svg]:size-4 " +
@@ -363,10 +372,12 @@ function Surface({
       // The link button opens a dialog, so it is not announced as a toggle.
       "aria-pressed": tool.active && key !== "link" ? Boolean(state?.active[key]) : undefined,
       "data-active": state?.active[key] ? "" : undefined,
-      title: tool.hotkey ? `${tool.label} (${formatHotkey(tool.hotkey)})` : tool.label,
+      // The platform is only known once mounted, so the server does not render a guess.
+      "aria-keyshortcuts": editor && tool.hotkey ? ariaShortcut(tool.hotkey) : undefined,
       // Keep the text selection while the pointer is on the toolbar.
       onMouseDown: (event: { preventDefault: () => void }) => event.preventDefault(),
     };
+    const hint = tool.hotkey ? `${tool.label} (${formatHotkey(tool.hotkey)})` : tool.label;
     if (key === "link")
       return (
         <LinkButton
@@ -375,23 +386,25 @@ function Surface({
           open={linkOpen}
           onOpenChange={setLinkOpen}
           button={shared}
+          hint={hint}
         >
           <Icon aria-hidden="true" />
         </LinkButton>
       );
     return (
-      <BaseToolbar.Button
-        key={key}
-        {...shared}
-        onClick={(event) => {
-          if (!editor || !tool.run) return;
-          // A keyboard user stays on the toolbar to apply more than one format.
-          const chain = event.detail ? editor.chain().focus() : editor.chain();
-          tool.run(chain).run();
-        }}
-      >
-        <Icon aria-hidden="true" />
-      </BaseToolbar.Button>
+      <Tooltip key={key} content={hint}>
+        <BaseToolbar.Button
+          {...shared}
+          onClick={(event) => {
+            if (!editor || !tool.run) return;
+            // A keyboard user stays on the toolbar to apply more than one format.
+            const chain = event.detail ? editor.chain().focus() : editor.chain();
+            tool.run(chain).run();
+          }}
+        >
+          <Icon aria-hidden="true" />
+        </BaseToolbar.Button>
+      </Tooltip>
     );
   };
 
@@ -448,19 +461,23 @@ function LinkButton({
   open,
   onOpenChange,
   button,
+  hint,
   children,
 }: {
   editor: Editor | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   button: BaseToolbar.Button.Props;
+  hint: string;
   children: ReactNode;
 }) {
   return (
     <BasePopover.Root open={open} onOpenChange={onOpenChange}>
-      <BasePopover.Trigger disabled={button.disabled} render={<BaseToolbar.Button {...button} />}>
-        {children}
-      </BasePopover.Trigger>
+      <Tooltip content={hint}>
+        <BasePopover.Trigger disabled={button.disabled} render={<BaseToolbar.Button {...button} />}>
+          {children}
+        </BasePopover.Trigger>
+      </Tooltip>
       <BasePopover.Portal>
         <BasePopover.Positioner side="bottom" sideOffset={8} className={popupPositionerClasses}>
           <BasePopover.Popup

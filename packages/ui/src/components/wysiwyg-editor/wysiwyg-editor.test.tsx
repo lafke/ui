@@ -17,7 +17,11 @@ describe("WysiwygEditor", () => {
     const description = box.getAttribute("aria-describedby")!;
     expect(document.getElementById(description)?.textContent).toBe("Shown on the finding.");
     expect(screen.getByRole("toolbar", { name: "Formatting" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Bold" }).getAttribute("aria-pressed")).toBe("false");
+    const bold = screen.getByRole("button", { name: "Bold" });
+    expect(bold.getAttribute("aria-pressed")).toBe("false");
+    expect(bold.getAttribute("aria-keyshortcuts")).toBe("Control+B");
+    // The name shows in a tooltip rather than the browser's own.
+    expect(bold.hasAttribute("title")).toBe(false);
     expect(screen.getByRole("button", { name: "Undo" }).hasAttribute("aria-pressed")).toBe(false);
   });
 
