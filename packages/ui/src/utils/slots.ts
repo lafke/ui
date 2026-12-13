@@ -27,7 +27,7 @@ export const dialogDescriptionClasses =
   "lafke-dialog__description m-0 mt-2 text-sm text-lafke-muted";
 export const dialogActionsClasses = "lafke-dialog__actions flex justify-end gap-2 mt-6";
 export const controlClasses =
-  "lafke-control flex items-center gap-2 box-border w-full min-h-(--lafke-control-md) py-0 px-3 border border-solid border-lafke-control-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm text-left " +
+  "lafke-control flex items-center gap-2 box-border w-full min-h-(--lafke-control-md) py-0 px-3 border border-solid border-lafke-line-strong contrast-more:border-lafke-control-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm text-left " +
   "appearance-none shadow-none [-webkit-tap-highlight-color:transparent] " +
   "[&:where(:hover:not(:focus-within,[data-popup-open]))]:border-lafke-line-hover focus-within:outline-2 focus-within:outline-solid focus-within:outline-lafke-focus focus-within:outline-offset-1 " +
   "data-popup-open:outline-2 data-popup-open:outline-solid data-popup-open:outline-lafke-focus data-popup-open:outline-offset-1 " +
