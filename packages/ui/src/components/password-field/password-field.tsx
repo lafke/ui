@@ -27,11 +27,11 @@ export interface PasswordStrengthOptions extends Omit<
 }
 
 export type PasswordFieldProps = Omit<TextFieldProps, "type" | "endAdornment"> & {
-  /** Shows how strong a new password is. Pass options to change its rules and text. */
+  /** Shows which requirements a new password meets. Pass options to change the rules and text. */
   strength?: boolean | PasswordStrengthOptions;
   /**
    * What a new password must look like. Sets `passwordrules` for password managers, the
-   * minimum length, and the strength checklist. A rules string is not accepted.
+   * minimum length, and the requirement checklist. A rules string is not accepted.
    */
   passwordRules?: PasswordPolicy;
 };

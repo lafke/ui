@@ -2,18 +2,24 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PasswordField, PasswordStrength } from "../..";
 
-const meter = () => screen.getByRole("meter", { name: "Password strength" });
+const meter = () => screen.getByRole("meter", { name: "Password requirements" });
 const type = (value: string) =>
   fireEvent.change(screen.getByLabelText("Password"), { target: { value } });
 
 describe("PasswordStrength", () => {
-  it("reports a level and each rule", () => {
+  it("reports how many rules are met and which", () => {
     render(<PasswordStrength value="abc" />);
     expect(meter().getAttribute("aria-valuenow")).toBe("1");
-    expect(meter().getAttribute("aria-valuetext")).toBe("Weak");
+    expect(meter().getAttribute("aria-valuetext")).toBe("1 of 5 requirements met");
     expect(screen.getByText("A lowercase letter").closest("li")?.hasAttribute("data-met")).toBe(
       true,
     );
+  });
+
+  it("never calls a guessable password strong", () => {
+    const { container } = render(<PasswordStrength value="Password1!" />);
+    expect(meter().getAttribute("aria-valuetext")).toBe("Requirements met");
+    expect(container.textContent).not.toMatch(/strong/i);
   });
 
   it("follows an uncontrolled field, describes it and starts over on reset", () => {
@@ -30,9 +36,9 @@ describe("PasswordStrength", () => {
       /Keep it private.*At least 8 characters/,
     );
     type("Abcdef1!");
-    expect(meter().getAttribute("aria-valuetext")).toBe("Very strong");
+    expect(meter().getAttribute("aria-valuetext")).toBe("Requirements met");
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
-    expect(meter().getAttribute("aria-valuetext")).toBe("Empty");
+    expect(meter().getAttribute("aria-valuetext")).toBe("0 of 5 requirements met");
   });
 
   it("dismisses the popover with Escape until the next keystroke", () => {

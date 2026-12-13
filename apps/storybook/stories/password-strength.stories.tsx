@@ -14,12 +14,12 @@ type Story = StoryObj<typeof meta>;
 export const Partial: Story = {};
 export const Empty: Story = { args: { value: "" } };
 export const Complete: Story = { args: { value: "Lafke-2026!" } };
-export const BarOnly: Story = { args: { showLevel: false, showRules: false } };
+export const BarOnly: Story = { args: { showSummary: false, showRules: false } };
 export const CustomRules: Story = {
   args: {
     value: "lafke@",
     title: "Passphrase requirements:",
-    levels: ["None", "Short", "Almost", "Ready"],
+    summary: (met, total) => `${total - met} left`,
     rules: [
       ...passwordRules({ minLength: 14, required: [] }),
       { id: "spaces", label: "At least two spaces", test: (value) => value.split(" ").length > 2 },

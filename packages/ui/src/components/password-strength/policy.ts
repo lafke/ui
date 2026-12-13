@@ -163,7 +163,10 @@ export interface PasswordStrengthResult {
   complete: boolean;
 }
 
-/** The same check the meter draws, for form validation. */
+/**
+ * The same check the meter draws, for form validation. It counts met rules, which is not a
+ * measure of how hard the password is to guess.
+ */
 export function passwordStrength(
   password: string,
   rules: PasswordRule[] = passwordRules(),

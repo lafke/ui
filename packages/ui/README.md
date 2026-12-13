@@ -181,7 +181,9 @@ Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. E
 
 ## PasswordField strength and PasswordStrength
 
-`<PasswordField label="New password" strength />` adds a strength meter and a checklist. Pass `strength={{ mode: "popover" }}` to show them only while the field has focus, or set `levels`, `levelLabel`, `title`, `showLevel` and `showRules`. `<PasswordStrength value={…} />` draws the meter beside any input.
+`<PasswordField label="New password" strength />` adds a checklist of requirements with a bar that fills as they are met. Pass `strength={{ mode: "popover" }}` to show them only while the field has focus, or set `summary`, `title`, `showSummary` and `showRules`. `<PasswordStrength value={…} />` draws the same beside any input.
+
+It shows whether requirements are met, not how hard a password is to guess: `Password1!` meets all the default rules. Do not present the result as strength.
 
 ### Password rules
 
@@ -203,7 +205,9 @@ Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. E
 | `allowed`        | Limits passwords to these and the required characters, at least 26 different in all |
 | `maxConsecutive` | How many times one character may repeat in a row                                    |
 
-An invalid or weaker policy throws, because password managers would otherwise ignore the mistake silently. Do not build a policy from input that a user controls. Classes are ASCII, and `special` includes the space. `passwordRules(policy)` returns the checklist, so `strength.rules` can add `{ id, label, test }` objects to it, and `passwordStrength(value, rules)` runs the same check for form validation. `passwordRulesAttribute(policy)` builds the attribute for other inputs. All of this is guidance in the browser, so validate passwords on the server. NIST SP 800-63B advises length and a blocklist over character rules; `required: []` asks for length only.
+An invalid or weaker policy throws, because password managers would otherwise ignore the mistake silently. Do not build a policy from input that a user controls. Classes are ASCII, and `special` includes the space. `passwordRules(policy)` returns the checklist, so `strength.rules` can add `{ id, label, test }` objects to it, and `passwordStrength(value, rules)` runs the same check for form validation. `passwordRulesAttribute(policy)` builds the attribute for other inputs. All of this is guidance in the browser, so validate passwords on the server.
+
+The default rules do not follow [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), which says not to require character classes, asks for at least 15 characters when the password is the only factor, and for a blocklist of common and leaked passwords. For such a sign-up use `passwordRules={{ minLength: 15, required: [] }}` and check the blocklist on the server.
 
 ## WysiwygEditor
 

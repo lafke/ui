@@ -6,10 +6,9 @@ import { passwordRules, passwordStrength, type PasswordRule } from "./policy";
 export interface PasswordStrengthProps {
   value: string;
   rules?: PasswordRule[];
-  /** Level names from empty to strongest. The first one is only used for an empty value. */
-  levels?: string[];
-  levelLabel?: ReactNode;
-  showLevel?: boolean;
+  /** The line under the bar, and what the bar is read as. */
+  summary?: (met: number, total: number) => string;
+  showSummary?: boolean;
   /** Heading of the checklist. */
   title?: ReactNode;
   showRules?: boolean;
@@ -18,23 +17,25 @@ export interface PasswordStrengthProps {
   className?: string;
 }
 
-const defaultLevels = ["Empty", "Weak", "Fair", "Good", "Strong", "Very strong"];
+const defaultSummary = (met: number, total: number) =>
+  met === total ? "Requirements met" : `${met} of ${total} requirements met`;
 
+/**
+ * Shows which requirements a password meets. It does not estimate how hard the password is to
+ * guess: "Password1!" can meet them all, so it never calls a password strong.
+ */
 export function PasswordStrength({
   value,
   rules = passwordRules(),
-  levels = defaultLevels,
-  levelLabel = "Level",
-  showLevel = true,
+  summary = defaultSummary,
+  showSummary = true,
   title = "Your password must contain:",
   showRules = true,
   rulesId,
   className,
 }: PasswordStrengthProps) {
   const { passed, score, total, complete } = passwordStrength(value, rules);
-  // Spread the level names over however many rules there are.
-  const step = value ? Math.max(1, Math.ceil((score / (total || 1)) * (levels.length - 1))) : 0;
-  const level = levels[step] ?? "";
+  const text = summary(score, total);
   return (
     <div
       className={cn(
@@ -46,11 +47,11 @@ export function PasswordStrength({
       <div
         className="lafke-strength__bar flex gap-1"
         role="meter"
-        aria-label="Password strength"
+        aria-label="Password requirements"
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={score}
-        aria-valuetext={level}
+        aria-valuetext={text}
       >
         {rules.map((rule, i) => (
           <span
@@ -67,10 +68,9 @@ export function PasswordStrength({
           />
         ))}
       </div>
-      {showLevel ? (
-        <p className="lafke-strength__level m-0 text-xs text-lafke-muted" aria-live="polite">
-          {levelLabel}:{" "}
-          <span className="lafke-strength__level-name font-medium text-lafke-default">{level}</span>
+      {showSummary ? (
+        <p className="lafke-strength__summary m-0 text-xs font-medium" aria-live="polite">
+          {text}
         </p>
       ) : null}
       {showRules ? (
