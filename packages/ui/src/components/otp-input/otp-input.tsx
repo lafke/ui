@@ -5,7 +5,7 @@ import { Field } from "../field";
 
 const cellClasses = cn(
   "lafke-otp__cell box-border size-(--lafke-control-md) min-w-0 tabular-nums p-0 border border-solid border-lafke-line-strong contrast-more:border-lafke-control-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-base text-center appearance-none shadow-none",
-  "[&:where(:enabled:hover:not(:focus))]:border-lafke-line-hover disabled:bg-lafke-surface-disabled disabled:border-lafke-line disabled:cursor-not-allowed",
+  "disabled:bg-lafke-surface-disabled disabled:border-lafke-line disabled:cursor-not-allowed",
   "focus:outline-2 focus:outline-solid focus:outline-lafke-focus focus:outline-offset-1",
   "aria-invalid:border-lafke-danger aria-invalid:focus:outline-lafke-danger",
 );
