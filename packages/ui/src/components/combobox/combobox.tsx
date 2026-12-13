@@ -61,7 +61,13 @@ export function Combobox({
           onValueChange={(next) => onValueChange?.((next as Option | null) ?? null)}
           {...state}
         >
-          <div className={cn(controlClasses, "lafke-combobox pr-2")}>
+          <div
+            className={cn(
+              controlClasses,
+              "lafke-combobox pr-2 motion-safe:transition-[background-color] duration-150 ease-in-out",
+              !disabled && "hover:bg-lafke-surface-hover",
+            )}
+          >
             <BaseCombobox.Input
               id={inputId}
               className={controlInputClasses}
