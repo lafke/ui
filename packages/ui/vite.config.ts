@@ -15,6 +15,7 @@ export default defineConfig({
         /^react($|\/)/,
         /^react-dom($|\/)/,
         /^@base-ui\//,
+        /^@tiptap\//,
         /^lucide-react($|\/)/,
         "clsx",
         "tailwind-merge",

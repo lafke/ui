@@ -204,3 +204,9 @@ Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. E
 | `maxConsecutive` | How many times one character may repeat in a row                                    |
 
 An invalid or weaker policy throws, because password managers would otherwise ignore the mistake silently. Do not build a policy from input that a user controls. Classes are ASCII, and `special` includes the space. `passwordRules(policy)` returns the checklist, so `strength.rules` can add `{ id, label, test }` objects to it, and `passwordStrength(value, rules)` runs the same check for form validation. `passwordRulesAttribute(policy)` builds the attribute for other inputs. All of this is guidance in the browser, so validate passwords on the server. NIST SP 800-63B advises length and a blocklist over character rules; `required: []` asks for length only.
+
+## WysiwygEditor
+
+`<WysiwygEditor label="…">` edits formatted text and reports it as HTML through `onValueChange`, or `""` when empty. It supports headings, bold, italic, underline, strikethrough, lists, quotes, inline code, code blocks, rules and links. It works controlled (`value`) or uncontrolled (`defaultValue`), and `name` submits the HTML with a form. `toolbar` chooses the buttons; keyboard shortcuts and Markdown input such as `## ` work either way. Render the result inside `.lafke-prose` to look as it did in the editor. `required` marks the field but does not block a form.
+
+Content is parsed against a fixed list of elements, so scripts, event handlers, styles, images, frames and tables are dropped, including from `value` and pasted text. Links keep only `http`, `https`, `mailto` and relative addresses, and always open with `noopener noreferrer nofollow`. This is not a security boundary: anyone can send your server other HTML, so sanitize it there before storing or rendering it.
