@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLayoutEffect, useRef, type MouseEvent } from "react";
 import { cn } from "../../utils/cn";
 
 const paginationButtonClasses = cn(
@@ -30,8 +31,26 @@ export function Pagination({
   siblings = 5,
   className,
 }: PaginationProps) {
+  const nav = useRef<HTMLElement>(null);
+  const pressed = useRef<HTMLButtonElement | null>(null);
+
+  // An arrow that reaches the end is disabled, which would drop the focus off the page.
+  useLayoutEffect(() => {
+    const arrow = pressed.current;
+    pressed.current = null;
+    if (!arrow?.disabled) return;
+    if (document.activeElement === arrow || document.activeElement === document.body)
+      nav.current?.querySelector<HTMLElement>('[aria-current="page"]')?.focus();
+  }, [page, pageCount]);
+
+  const step = (event: MouseEvent<HTMLButtonElement>, next: number) => {
+    pressed.current = event.currentTarget;
+    onPageChange(next);
+  };
+
   return (
     <nav
+      ref={nav}
       aria-label="Pagination"
       className={cn("lafke-pagination inline-flex gap-1 flex-wrap", className)}
     >
@@ -40,7 +59,7 @@ export function Pagination({
         className={cn(paginationButtonClasses, "lafke-pagination__arrow")}
         aria-label="Previous page"
         disabled={page <= 1}
-        onClick={() => onPageChange(page - 1)}
+        onClick={(event) => step(event, page - 1)}
       >
         <ChevronLeft size={14} aria-hidden="true" />
       </button>
@@ -61,7 +80,7 @@ export function Pagination({
         className={cn(paginationButtonClasses, "lafke-pagination__arrow")}
         aria-label="Next page"
         disabled={page >= pageCount}
-        onClick={() => onPageChange(page + 1)}
+        onClick={(event) => step(event, page + 1)}
       >
         <ChevronRight size={14} aria-hidden="true" />
       </button>
