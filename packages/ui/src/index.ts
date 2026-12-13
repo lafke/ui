@@ -27,6 +27,7 @@ export * from "./components/empty-state";
 export * from "./components/field";
 export * from "./components/file-upload";
 export * from "./components/finding-card";
+export * from "./components/flow";
 export * from "./components/form-label";
 export * from "./components/hover-card";
 export * from "./components/icon-button";

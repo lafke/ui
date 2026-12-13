@@ -84,3 +84,27 @@ Whitespace is trimmed and duplicate additions are ignored (case-sensitive).
 
 Use `value` and `onValueChange` for controlled tags. Each committed tag contributes
 one form value under `name`. Read them with `formData.getAll("tags")`.
+
+## Workflow diagrams
+
+Use `Flow` for connected steps and branches. Use Stepper for progress through a single sequence.
+
+```tsx
+<Flow aria-label="Build pipeline" align="center">
+  <Flow.Node>Source</Flow.Node>
+  <Flow.Parallel>
+    <Flow.List>
+      <Flow.Node>Build</Flow.Node>
+      <Flow.Node>Test</Flow.Node>
+    </Flow.List>
+    <Flow.Node>Audit</Flow.Node>
+  </Flow.Parallel>
+  <Flow.Node>Release</Flow.Node>
+</Flow>
+```
+
+Use `orientation="vertical"` for top-to-bottom layouts. Place `Flow.Anchor` inside a node
+to align a connector with a label. Set its type to `start` or `end` to move one endpoint.
+Use `render={<Button>Deploy</Button>}` for a custom node. A disabled node dims its connections.
+Disable interactive children separately. Large diagrams scroll by touch, keyboard or mouse drag
+on the canvas background. Set `canvas={false}` to manage overflow in a parent.
