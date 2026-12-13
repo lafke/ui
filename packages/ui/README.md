@@ -210,3 +210,11 @@ An invalid or weaker policy throws, because password managers would otherwise ig
 `<WysiwygEditor label="…">` edits formatted text and reports it as HTML through `onValueChange`, or `""` when empty. It supports headings, bold, italic, underline, strikethrough, lists, quotes, inline code, code blocks, rules and links. It works controlled (`value`) or uncontrolled (`defaultValue`), and `name` submits the HTML with a form. `toolbar` chooses the buttons; keyboard shortcuts and Markdown input such as `## ` work either way. Render the result inside `.lafke-prose` to look as it did in the editor. `required` marks the field but does not block a form.
 
 Content is parsed against a fixed list of elements, so scripts, event handlers, styles, images, frames and tables are dropped, including from `value` and pasted text. Links keep only `http`, `https`, `mailto` and relative addresses, and always open with `noopener noreferrer nofollow`. This is not a security boundary: anyone can send your server other HTML, so sanitize it there before storing or rendering it.
+
+## TransferList
+
+`<TransferList label="…" items={…}>` moves items between an available list and a chosen one. `value` or `defaultValue` holds the chosen values in the order they were added, `searchable` adds a search box to each side, and `name` submits the values with a form. Disabled items stay where they are, and items hidden by a search are never moved. The lists stack when the component is narrow.
+
+Use it for long lists, roughly twenty items or more, where people compare what they chose with what is left. For a shorter list, use checkboxes or `MultiSelect`.
+
+Each side is a multi-select listbox. Arrow keys, Home, End and letters move, Space selects, Shift with an arrow extends the selection, Ctrl or Cmd with A selects all, and Enter moves. Delete also moves items back from the chosen side. `required` marks the field but does not block a form.

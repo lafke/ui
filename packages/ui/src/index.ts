@@ -83,6 +83,7 @@ export * from "./components/toast";
 export * from "./components/toggle-button";
 export * from "./components/toolbar";
 export * from "./components/tooltip";
+export * from "./components/transfer-list";
 export * from "./components/tree-view";
 export * from "./components/version-change";
 export * from "./components/wysiwyg-editor";
