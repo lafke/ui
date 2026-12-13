@@ -10,7 +10,7 @@ import {
 } from "../../utils/slots";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Check, ChevronDown, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { Field } from "../field";
 import type { Option } from "../select";
 
@@ -42,6 +42,8 @@ export function MultiSelect({
   onValueChange,
   ...state
 }: MultiSelectProps) {
+  const chipsRef = useRef<HTMLDivElement>(null);
+
   return (
     <Field
       label={label}
@@ -62,7 +64,8 @@ export function MultiSelect({
           {...state}
         >
           <BaseCombobox.Chips
-            className={cn(controlClasses, "lafke-multi flex-wrap gap-1.5 py-1 px-2")}
+            ref={chipsRef}
+            className={cn(controlClasses, "lafke-multi relative flex-wrap gap-1.5 py-1 ps-2 pe-11")}
           >
             <BaseCombobox.Value>
               {(selected: Option[]) => (
@@ -70,9 +73,9 @@ export function MultiSelect({
                   {selected.map((item) => (
                     <BaseCombobox.Chip
                       key={item.value}
-                      className="lafke-multi__chip inline-flex items-center gap-2 h-6 py-0 pr-2 pl-2.5 rounded-sm bg-lafke-surface-muted text-lafke-default text-xs"
+                      className="lafke-multi__chip inline-flex box-border max-w-full items-center gap-2 h-6 py-0 pr-2 pl-2.5 rounded-sm bg-lafke-surface-muted text-lafke-default text-xs"
                     >
-                      {item.label}
+                      <span className="lafke-multi__label truncate">{item.label}</span>
                       <BaseCombobox.ChipRemove
                         className="lafke-multi__remove inline-flex p-0 border-0 bg-transparent text-inherit cursor-pointer"
                         aria-label={`Remove ${item.label}`}
@@ -91,13 +94,23 @@ export function MultiSelect({
                 </>
               )}
             </BaseCombobox.Value>
-            <BaseCombobox.Trigger className={comboboxTriggerClasses} aria-label="Show options">
+            <BaseCombobox.Trigger
+              className={cn(comboboxTriggerClasses, "absolute end-2 top-1/2 -translate-y-1/2")}
+              aria-label="Show options"
+            >
               <ChevronDown size={16} aria-hidden="true" />
             </BaseCombobox.Trigger>
           </BaseCombobox.Chips>
           <BaseCombobox.Portal>
-            <BaseCombobox.Positioner sideOffset={4} className={popupPositionerClasses}>
-              <BaseCombobox.Popup className={selectPopupClasses}>
+            <BaseCombobox.Positioner
+              anchor={chipsRef}
+              align="start"
+              sideOffset={4}
+              className={popupPositionerClasses}
+            >
+              <BaseCombobox.Popup
+                className={cn(selectPopupClasses, "w-(--anchor-width) wrap-anywhere")}
+              >
                 <BaseCombobox.List>
                   {(item: Option) => (
                     <BaseCombobox.Item key={item.value} value={item} className={selectItemClasses}>
