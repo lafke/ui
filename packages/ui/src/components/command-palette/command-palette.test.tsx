@@ -105,3 +105,18 @@ describe("CommandPalette hotkey", () => {
     expect(screen.queryByRole("combobox")).toBeNull();
   });
 });
+
+describe("CommandPalette keyboard", () => {
+  it("leaves keys to the input method while it composes, and counts the results", async () => {
+    const onSelect = vi.fn();
+    render(<CommandPalette defaultOpen commands={[{ id: "a", label: "開発", onSelect }]} />);
+    const input = await screen.findByRole("combobox");
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+    expect(onSelect).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: "none" } });
+    expect(screen.getByRole("status").textContent).toBe("0 results");
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.change(input, { target: { value: "開" } });
+    expect(screen.getByRole("status").textContent).toBe("1 result");
+  });
+});

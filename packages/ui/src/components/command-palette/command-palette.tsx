@@ -7,6 +7,7 @@ import {
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
   type KeyboardEvent,
   type ReactNode,
@@ -67,6 +68,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const listId = useId();
+  const list = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     if (!hotkey) return;
@@ -101,6 +103,11 @@ export function CommandPalette({
   }, [commands, query]);
   const current = Math.min(active, Math.max(0, results.length - 1));
   const detailed = commands.some((command) => command.description);
+
+  function moveTo(index: number) {
+    setActive(index);
+    document.getElementById(`${listId}-${index}`)?.scrollIntoView?.({ block: "nearest" });
+  }
 
   function close() {
     setQuery("");
@@ -148,8 +155,8 @@ export function CommandPalette({
             <input
               className="lafke-command__input box-content placeholder:text-lafke-muted py-px px-0.5 flex-1 h-10 border-0 outline-none bg-transparent text-lafke-default font-lafke-sans font-normal text-sm"
               role="combobox"
-              aria-expanded="true"
-              aria-controls={listId}
+              aria-expanded={results.length > 0}
+              aria-controls={results.length ? listId : undefined}
               aria-activedescendant={results[current] ? `${listId}-${current}` : undefined}
               aria-label={placeholder}
               placeholder={placeholder}
@@ -158,10 +165,13 @@ export function CommandPalette({
               onChange={(event) => {
                 setQuery(event.target.value);
                 setActive(0);
+                if (list.current) list.current.scrollTop = 0;
               }}
               onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
-                if (event.key === "ArrowDown") setActive(Math.min(results.length - 1, current + 1));
-                else if (event.key === "ArrowUp") setActive(Math.max(0, current - 1));
+                // These keys belong to the input method while it is composing.
+                if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+                if (event.key === "ArrowDown") moveTo(Math.min(results.length - 1, current + 1));
+                else if (event.key === "ArrowUp") moveTo(Math.max(0, current - 1));
                 else if (event.key === "Enter") choose(results[current]);
                 else return;
                 event.preventDefault();
@@ -169,6 +179,9 @@ export function CommandPalette({
             />
             <KeyboardKey bordered={false}>Esc</KeyboardKey>
           </div>
+          <span className="lafke-command__status sr-only" role="status">
+            {query ? `${results.length} ${results.length === 1 ? "result" : "results"}` : ""}
+          </span>
           {results.length === 0 ? (
             <div className="lafke-command__empty py-10 px-4 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-sm text-center [&_p]:m-0">
               <p className="lafke-command__empty-title mb-2 text-lafke-default text-sm font-medium">
@@ -182,9 +195,10 @@ export function CommandPalette({
                 {heading}
               </p>
               <ul
+                ref={list}
                 role="listbox"
                 id={listId}
-                className="lafke-command__list m-0 pt-1 pb-2 px-2 list-none"
+                className="lafke-command__list m-0 pt-1 pb-2 px-2 list-none max-h-[min(24rem,calc(80vh-10rem))] overflow-y-auto"
               >
                 {results.map((command, index) => (
                   <li
