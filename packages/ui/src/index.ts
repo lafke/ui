@@ -34,6 +34,7 @@ export * from "./components/form-label";
 export * from "./components/hover-card";
 export * from "./components/icon-button";
 export * from "./components/input-group";
+export * from "./components/key-value-input";
 export * from "./components/keyboard-key";
 export * from "./components/list-item";
 export * from "./components/logo";

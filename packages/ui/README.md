@@ -124,3 +124,7 @@ Use `<DescriptionList items={[{ term: "Package", value: "react" }]} />` for meta
 ## InputGroup
 
 Use `<InputGroup label="Timeout" suffix="seconds" />` for text or controls separated from the input by a divider. Include units in the accessible label if they affect meaning. For inline icons use TextField adornments.
+
+## KeyValueInput
+
+Use `<KeyValueInput label="Headers" defaultValue={[{key:"Accept",value:"application/json"}]} />`. Rows stay ordered and allow duplicate keys. Validate keys in the application before saving.
