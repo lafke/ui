@@ -6,7 +6,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { Field } from "../field";
 
 const numberButtonClasses =
-  "lafke-number__button inline-flex flex-1 items-center justify-center w-9 p-0 border-0 bg-transparent text-lafke-primary cursor-pointer enabled:hover:bg-lafke-brand-50 disabled:text-lafke-disabled disabled:cursor-not-allowed";
+  "lafke-number__button inline-flex flex-none items-center justify-center size-10.5 p-0 border-0 border-l border-solid border-l-lafke-line bg-transparent text-lafke-primary cursor-pointer enabled:hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2 disabled:text-lafke-disabled disabled:cursor-not-allowed";
 
 export interface NumberInputProps extends Omit<
   ComponentProps<typeof BaseNumberField.Root>,
@@ -50,13 +50,13 @@ export function NumberInput({
               aria-invalid={invalid || undefined}
               aria-describedby={describedBy}
             />
-            <div className="lafke-number__steppers flex flex-none flex-col self-stretch border-0 border-l border-solid border-l-lafke-line">
-              <BaseNumberField.Increment className={numberButtonClasses} aria-label="Increase">
-                <Plus size={12} aria-hidden="true" />
-              </BaseNumberField.Increment>
+            <div className="lafke-number__steppers flex flex-none self-stretch">
               <BaseNumberField.Decrement className={numberButtonClasses} aria-label="Decrease">
                 <Minus size={12} aria-hidden="true" />
               </BaseNumberField.Decrement>
+              <BaseNumberField.Increment className={numberButtonClasses} aria-label="Increase">
+                <Plus size={12} aria-hidden="true" />
+              </BaseNumberField.Increment>
             </div>
           </BaseNumberField.Group>
         </BaseNumberField.Root>
