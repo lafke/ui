@@ -14,7 +14,7 @@ export interface ResizablePanelsProps {
   className?: string;
 }
 
-/** Two panels with a draggable divider. Arrow keys resize it too. */
+/** Two panels with a draggable divider. Arrow, Home and End resize it; a double click resets. */
 export function ResizablePanels({
   orientation = "horizontal",
   first,
@@ -36,7 +36,19 @@ export function ResizablePanels({
       : (event.clientY - rect.top) / rect.height;
     setSize(clamp(ratio * 100));
   }
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return;
+    // Otherwise the drag selects the text on both sides. It also stops the focus, so give it.
+    event.preventDefault();
+    event.currentTarget.focus();
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
   function onKeyDown(event: KeyboardEvent) {
+    if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      setSize(clamp(event.key === "Home" ? 0 : 100));
+      return;
+    }
     const keys = horizontal ? ["ArrowLeft", "ArrowRight"] : ["ArrowUp", "ArrowDown"];
     const index = keys.indexOf(event.key);
     if (index === -1) return;
@@ -67,7 +79,8 @@ export function ResizablePanels({
         aria-valuemax={100 - minSize}
         tabIndex={0}
         className="lafke-panels__handle relative flex flex-none items-center justify-center bg-lafke-line touch-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus aria-[orientation=vertical]:w-0.5 aria-[orientation=vertical]:cursor-col-resize aria-[orientation=horizontal]:h-0.5 aria-[orientation=horizontal]:cursor-row-resize"
-        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
+        onPointerDown={onPointerDown}
+        onDoubleClick={() => setSize(defaultSize)}
         onPointerMove={onPointerMove}
         onKeyDown={onKeyDown}
       >
