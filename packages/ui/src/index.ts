@@ -53,6 +53,7 @@ export * from "./components/resizable-panels";
 export * from "./components/scan-progress";
 export * from "./components/scroll-area";
 export * from "./components/search-field";
+export * from "./components/secret-field";
 export * from "./components/segmented-control";
 export * from "./components/select";
 export * from "./components/separator";

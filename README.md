@@ -57,7 +57,7 @@ For projects without React, install `@lafke/tokens` directly. In an Astro projec
 
 ## Components
 
-78 component folders, every one shown in Storybook.
+79 component folders, every one shown in Storybook.
 
 | Group        | Components                                                                                                                                                                                                                                                                                   |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -67,7 +67,7 @@ For projects without React, install `@lafke/tokens` directly. In an Astro projec
 | Feedback     | Alert, Banner, Toast, Progress, Spinner, Skeleton, EmptyState                                                                                                                                                                                                                                |
 | Overlay      | Dialog, AlertDialog, Drawer, Popover, Tooltip, HoverCard, CommandPalette                                                                                                                                                                                                                     |
 | Data display | DescriptionList, StatusBadge, Badge, SeverityBadge, Chip, Avatar, AvatarGroup, Card, ListItem, DataTable, Flow, Timeline, Statistic, Accordion, CodeBlock, KeyboardKey                                                                                                                       |
-| Security     | SeverityBar, FindingCard, FindingRow, FixCommand, SourceSnippet, VersionChange, ScanProgress, DriftDiff                                                                                                                                                                                      |
+| Security     | SecretField, SeverityBar, FindingCard, FindingRow, FixCommand, SourceSnippet, VersionChange, ScanProgress, DriftDiff                                                                                                                                                                         |
 | Typography   | Prose, ProsePre                                                                                                                                                                                                                                                                              |
 | Brand        | Logo, BrandBadge                                                                                                                                                                                                                                                                             |
 | Layout       | Separator, ScrollArea, ResizablePanels                                                                                                                                                                                                                                                       |

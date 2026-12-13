@@ -132,3 +132,7 @@ Use `<KeyValueInput label="Headers" defaultValue={[{key:"Accept",value:"applicat
 ## SeverityBar
 
 Use `<SeverityBar counts={{ critical: 2, high: 4, low: 9 }} />` for a proportional breakdown. Missing, negative and non-finite counts are treated as zero. Keep the legend visible when space allows.
+
+## SecretField
+
+Use `<SecretField label="API token" value={token} />` for a read-only value. Use PasswordField for editing. Masking is visual only. Only send secrets the viewer may access. Copying writes the original value to the clipboard.
