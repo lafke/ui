@@ -58,6 +58,16 @@ from the host if you want the Storybook fonts.
 - Set theme variables on the document root for overlays rendered through portals. The package
   supplies the original light theme. Applications can override semantic colors at runtime.
 
+## Forms
+
+Fields behave in a `<form>` as native inputs do.
+
+- `name` submits the value. A disabled field is not submitted.
+- `required` holds back the form while the field is empty, unless the form has `noValidate`. As with a native input, a read-only field is not checked.
+- A reset button, `form.reset()` and the reset after a React form action restore `defaultValue`. A controlled field keeps its `value`, and no change callback runs.
+
+This covers TextField and the other native inputs, Select, Combobox, MultiSelect, NumberInput, OtpInput, Slider, Checkbox, Switch, RadioGroup, TagInput, TransferList and WysiwygEditor. To follow a reset, the Base UI controls among them are mounted again, so one that had the focus loses it. DatePickerField follows `required` and reset but has no `name`, so submit its `value` yourself. ColorPickerField, Rating, FilterBuilder and KeyValueInput are not form fields.
+
 ## Shadows and motion
 
 Reserve shadows for layers. Use `shadow-(--lafke-shadow-lg)` for floating panels and
@@ -228,7 +238,7 @@ The default rules do not follow [NIST SP 800-63B-4](https://pages.nist.gov/800-6
 
 ## WysiwygEditor
 
-`<WysiwygEditor label="…">` edits formatted text and reports it as HTML through `onValueChange`, or `""` when empty. It supports headings, bold, italic, underline, strikethrough, lists, quotes, inline code, code blocks, rules and links. It works controlled (`value`) or uncontrolled (`defaultValue`), and `name` submits the HTML with a form. `toolbar` chooses the buttons; keyboard shortcuts and Markdown input such as `## ` work either way. Render the result inside `.lafke-prose` to look as it did in the editor. `required` marks the field but does not block a form.
+`<WysiwygEditor label="…">` edits formatted text and reports it as HTML through `onValueChange`, or `""` when empty. It supports headings, bold, italic, underline, strikethrough, lists, quotes, inline code, code blocks, rules and links. It works controlled (`value`) or uncontrolled (`defaultValue`), and `name` submits the HTML with a form. `toolbar` chooses the buttons; keyboard shortcuts and Markdown input such as `## ` work either way. Render the result inside `.lafke-prose` to look as it did in the editor.
 
 Content is parsed against a fixed list of elements, so scripts, event handlers, styles, images, frames and tables are dropped, including from `value` and pasted text. Links keep only `http`, `https`, `mailto` and relative addresses, and always open with `noopener noreferrer nofollow`. This is not a security boundary: anyone can send your server other HTML, so sanitize it there before storing or rendering it.
 
@@ -238,4 +248,4 @@ Content is parsed against a fixed list of elements, so scripts, event handlers, 
 
 Use it for long lists, roughly twenty items or more, where people compare what they chose with what is left. For a shorter list, use checkboxes or `MultiSelect`.
 
-Each side is a multi-select listbox. Arrow keys, Home, End and letters move, Space selects, Shift with an arrow extends the selection, Ctrl or Cmd with A selects all, and Enter moves. Delete also moves items back from the chosen side. `required` marks the field but does not block a form.
+Each side is a multi-select listbox. Arrow keys, Home, End and letters move, Space selects, Shift with an arrow extends the selection, Ctrl or Cmd with A selects all, and Enter moves. Delete also moves items back from the chosen side.

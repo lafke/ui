@@ -1,4 +1,5 @@
 import { cn } from "../../utils/cn";
+import { RequiredGuard, useFormReset } from "../../utils/form";
 import {
   popupMotion,
   controlClasses,
@@ -44,6 +45,11 @@ export function DatePickerField({
   const [open, setOpen] = useState(false);
   const current = value === undefined ? inner : value;
   const popupRef = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useFormReset(trigger, () => {
+    setInner(defaultValue);
+    setOpen(false);
+  });
   return (
     <Field
       label={label}
@@ -57,6 +63,7 @@ export function DatePickerField({
       {({ id: triggerId, labelId, describedBy, invalid }) => (
         <BasePopover.Root open={open} onOpenChange={setOpen} modal="trap-focus">
           <BasePopover.Trigger
+            ref={trigger}
             id={triggerId}
             className={cn(controlClasses, "lafke-date__trigger justify-between cursor-pointer")}
             disabled={disabled}
@@ -76,6 +83,13 @@ export function DatePickerField({
             </span>
             <CalendarDays size={16} className={controlIconClasses} aria-hidden="true" />
           </BasePopover.Trigger>
+          {required && (
+            <RequiredGuard
+              empty={!current}
+              disabled={disabled}
+              onFocus={() => trigger.current?.focus()}
+            />
+          )}
           <BasePopover.Portal>
             <BasePopover.Positioner sideOffset={4} align="start" className={popupPositionerClasses}>
               <BasePopover.Popup

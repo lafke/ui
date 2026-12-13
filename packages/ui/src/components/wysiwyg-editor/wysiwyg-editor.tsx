@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { RequiredGuard, useFormReset } from "../../utils/form";
 import { formatHotkey, matchesHotkey, parseHotkey } from "../../utils/hotkey";
 import { popoverClasses, popupPositionerClasses } from "../../utils/slots";
 import { Button } from "../button";
@@ -323,6 +324,7 @@ function Surface({
     selector: ({ editor }) =>
       editor && {
         html: name ? toHtml(editor) : "",
+        empty: editor.isEmpty,
         undo: editor.can().undo(),
         redo: editor.can().redo(),
         active: Object.fromEntries(
@@ -347,6 +349,14 @@ function Surface({
     known.current = value;
     editor.commands.setContent(value, { emitUpdate: false });
   }, [editor, value]);
+
+  const frame = useRef<HTMLDivElement>(null);
+  useFormReset(frame, () => {
+    if (!editor || value !== undefined) return;
+    editor.commands.setContent(defaultValue ?? "", { emitUpdate: false });
+    known.current = toHtml(editor);
+    setLinkOpen(false);
+  });
 
   const openLink = (event: KeyboardEvent) => {
     if (
@@ -410,8 +420,9 @@ function Surface({
 
   return (
     <div
+      ref={frame}
       className={cn(
-        "lafke-wysiwyg__frame box-border min-w-0 border border-solid border-lafke-line-strong contrast-more:border-lafke-control-line rounded-md bg-lafke-surface text-lafke-default",
+        "lafke-wysiwyg__frame relative box-border min-w-0 border border-solid border-lafke-line-strong contrast-more:border-lafke-control-line rounded-md bg-lafke-surface text-lafke-default",
         "has-[[role=textbox]:focus]:outline-2 has-[[role=textbox]:focus]:outline-solid has-[[role=textbox]:focus]:outline-lafke-focus has-[[role=textbox]:focus]:outline-offset-1",
         "group-data-invalid/field:border-lafke-danger group-data-invalid/field:has-[[role=textbox]:focus]:outline-lafke-danger",
         "group-data-disabled/field:border-lafke-line group-data-disabled/field:bg-lafke-surface-disabled group-data-disabled/field:cursor-not-allowed",
@@ -452,6 +463,14 @@ function Surface({
           disabled={disabled}
         />
       ) : null}
+      {required && (
+        <RequiredGuard
+          empty={state?.empty ?? editor?.isEmpty ?? !(value ?? defaultValue)}
+          // As with a native input, a read-only one is not checked.
+          disabled={disabled || readOnly}
+          onFocus={() => editor?.view.dom.focus()}
+        />
+      )}
     </div>
   );
 }

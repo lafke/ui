@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { RequiredGuard, useFormReset } from "../../utils/form";
 import { checkboxClasses } from "../../utils/slots";
 import { Card } from "../card";
 import { EmptyState } from "../empty-state";
@@ -130,6 +131,14 @@ function Lists({
   const chosen = [...new Set(value ?? own)].filter((key) => byValue.has(key));
   const source = useList(items.filter((item) => !chosen.includes(item.value)));
   const target = useList(chosen.map((key) => byValue.get(key)!));
+  const group = useRef<HTMLDivElement>(null);
+
+  useFormReset(group, () => {
+    setOwn(defaultValue ?? []);
+    source.setPicked(new Set());
+    target.setPicked(new Set());
+    setAnnouncement("");
+  });
 
   const move = (from: List, values: readonly string[]) => {
     if (disabled || !values.length) return;
@@ -169,8 +178,9 @@ function Lists({
   );
   return (
     <div
+      ref={group}
       id={field.id}
-      className="lafke-transfer__group @container min-w-0"
+      className="lafke-transfer__group @container relative min-w-0"
       role="group"
       aria-labelledby={field.labelId}
       aria-describedby={field.describedBy}
@@ -200,6 +210,14 @@ function Lists({
             <input key={key} type="hidden" name={name} value={key} disabled={disabled} />
           ))
         : null}
+      {required && (
+        <RequiredGuard
+          empty={!chosen.length}
+          disabled={disabled}
+          // The first list is where something can be picked.
+          onFocus={() => group.current?.querySelector<HTMLElement>('[role="listbox"]')?.focus()}
+        />
+      )}
     </div>
   );
 }

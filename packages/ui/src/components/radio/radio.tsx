@@ -1,7 +1,8 @@
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
-import type { ComponentProps, ReactNode } from "react";
+import { useImperativeHandle, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { useResetKey } from "../../utils/form";
 
 const boxClasses = cn(
   "lafke-radio__box inline-flex flex-none items-center justify-center box-border size-5 m-0 p-0 border border-solid border-lafke-line-strong contrast-more:border-lafke-control-line rounded-full bg-lafke-surface",
@@ -11,9 +12,13 @@ const boxClasses = cn(
   "aria-invalid:border-lafke-danger aria-invalid:focus-visible:outline-lafke-danger aria-invalid:focus:border-lafke-danger group-data-invalid/radio:data-checked:bg-lafke-danger",
 );
 
-export function RadioGroup({ className, ...props }: ComponentProps<typeof BaseRadioGroup>) {
+export function RadioGroup({ className, ref, ...props }: ComponentProps<typeof BaseRadioGroup>) {
+  const [root, resetKey] = useResetKey<HTMLDivElement>();
+  useImperativeHandle(ref, () => root.current!, [root, resetKey]);
   return (
     <BaseRadioGroup
+      key={resetKey}
+      ref={root}
       className={cn(
         "lafke-radio-group flex flex-col gap-3",
         typeof className === "string" ? className : undefined,

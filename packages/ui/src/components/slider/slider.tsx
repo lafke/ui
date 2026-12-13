@@ -1,6 +1,7 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { useResetKey } from "../../utils/form";
 
 const thumbClasses = cn(
   "lafke-slider__thumb box-border size-4 border border-solid border-lafke-line-strong contrast-more:border-lafke-control-line rounded-full bg-lafke-surface",
@@ -61,8 +62,10 @@ function StepMarks({
 export function Slider({ label, error, showSteps, className, ...props }: SliderProps) {
   const value = props.value ?? props.defaultValue ?? 0;
   const thumbs = Array.isArray(value) ? value.length : 1;
+  const [header, resetKey] = useResetKey<HTMLDivElement>();
   return (
     <BaseSlider.Root
+      key={resetKey}
       className={cn(
         "lafke-slider block w-full font-lafke-sans group/slider",
         showSteps && "pb-1",
@@ -71,7 +74,10 @@ export function Slider({ label, error, showSteps, className, ...props }: SliderP
       data-invalid={error ? "" : undefined}
       {...props}
     >
-      <div className="lafke-slider__header flex items-baseline justify-between gap-2 mb-1 pointer-coarse:mb-3">
+      <div
+        ref={header}
+        className="lafke-slider__header flex items-baseline justify-between gap-2 mb-1 pointer-coarse:mb-3"
+      >
         <BaseSlider.Label className="lafke-slider__label text-lafke-default text-sm group-data-disabled/slider:text-lafke-disabled">
           {label}
         </BaseSlider.Label>

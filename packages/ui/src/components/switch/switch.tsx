@@ -1,6 +1,7 @@
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { useResetKey } from "../../utils/form";
 
 const trackClasses = cn(
   "lafke-switch__track inline-flex flex-none items-center box-border w-10 h-6 m-0 p-[3px] border border-solid border-transparent rounded-full bg-lafke-control-line",
@@ -16,8 +17,10 @@ export interface SwitchProps extends Omit<ComponentProps<typeof BaseSwitch.Root>
 }
 
 export function Switch({ label, error, className, ...props }: SwitchProps) {
+  const [root, resetKey] = useResetKey<HTMLLabelElement>();
   return (
     <label
+      ref={root}
       className={cn(
         "lafke-switch inline-flex items-center align-middle gap-2.5 text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed group/switch",
         typeof className === "string" ? className : undefined,
@@ -25,7 +28,12 @@ export function Switch({ label, error, className, ...props }: SwitchProps) {
       data-invalid={error ? "" : undefined}
       data-disabled={props.disabled ? "" : undefined}
     >
-      <BaseSwitch.Root className={trackClasses} aria-invalid={error || undefined} {...props}>
+      <BaseSwitch.Root
+        key={resetKey}
+        className={trackClasses}
+        aria-invalid={error || undefined}
+        {...props}
+      >
         <BaseSwitch.Thumb className="lafke-switch__thumb size-4 rounded-full bg-lafke-on-primary data-checked:translate-x-4 transition-[translate] motion-reduce:transition-none duration-150 ease-in-out group-data-disabled/track:bg-lafke-disabled" />
       </BaseSwitch.Root>
       <span>{label}</span>

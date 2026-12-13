@@ -1,4 +1,5 @@
 import { cn } from "../../utils/cn";
+import { useResetKey } from "../../utils/form";
 import { controlClasses, controlInputClasses } from "../../utils/slots";
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { Minus, Plus } from "lucide-react";
@@ -29,6 +30,7 @@ export function NumberInput({
   disabled,
   ...props
 }: NumberInputProps) {
+  const [group, resetKey] = useResetKey<HTMLDivElement>();
   return (
     <Field
       label={label}
@@ -40,8 +42,9 @@ export function NumberInput({
       className={className}
     >
       {({ id: inputId, describedBy, invalid }) => (
-        <BaseNumberField.Root required={required} disabled={disabled} {...props}>
+        <BaseNumberField.Root key={resetKey} required={required} disabled={disabled} {...props}>
           <BaseNumberField.Group
+            ref={group}
             className={cn(controlClasses, "lafke-number overflow-hidden pr-0")}
           >
             <BaseNumberField.Input

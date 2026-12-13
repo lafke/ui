@@ -1,6 +1,7 @@
 import { cn } from "../../utils/cn";
 import { OTPField as BaseOtpField } from "@base-ui/react/otp-field";
 import type { ComponentProps, ReactNode } from "react";
+import { useResetKey } from "../../utils/form";
 import { Field } from "../field";
 
 const cellClasses = cn(
@@ -32,6 +33,7 @@ export function OtpInput({
   disabled,
   ...props
 }: OtpInputProps) {
+  const [first, resetKey] = useResetKey<HTMLInputElement>();
   return (
     <Field
       label={label}
@@ -43,6 +45,7 @@ export function OtpInput({
     >
       {({ describedBy, invalid }) => (
         <BaseOtpField.Root
+          key={resetKey}
           length={length}
           disabled={disabled}
           className="lafke-otp flex gap-2"
@@ -52,6 +55,7 @@ export function OtpInput({
           {Array.from({ length }, (_, index) => (
             <BaseOtpField.Input
               key={index}
+              ref={index ? undefined : first}
               className={cellClasses}
               aria-label={`Digit ${index + 1} of ${length}`}
               aria-invalid={invalid || undefined}

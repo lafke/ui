@@ -11,6 +11,7 @@ import {
   type Ref,
 } from "react";
 import { cn } from "../../utils/cn";
+import { useFormReset } from "../../utils/form";
 import {
   PasswordStrength,
   passwordRules,
@@ -103,26 +104,11 @@ export function PasswordField({
   });
 
   // A form reset restores an uncontrolled input without a change event.
-  const resettable = useRef(() => {});
-  resettable.current = () => {
-    const node = input.current;
-    if (!node) return;
-    validate(node);
-    setTyped(node.value);
-  };
-  useEffect(() => {
-    let timer: number | undefined;
-    function reset(event: Event) {
-      // The value is only restored after the event, and not at all if it is cancelled.
-      if (input.current && event.target === input.current.form)
-        timer = window.setTimeout(() => resettable.current());
-    }
-    document.addEventListener("reset", reset);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("reset", reset);
-    };
-  }, []);
+  useFormReset(input, () => {
+    if (!input.current) return;
+    validate(input.current);
+    setTyped(input.current.value);
+  });
 
   const shared = {
     autoComplete: strength || policy ? "new-password" : "current-password",

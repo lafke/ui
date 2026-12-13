@@ -10,6 +10,7 @@ import {
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { Check, ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
+import { useResetKey } from "../../utils/form";
 import { Field } from "../field";
 
 export interface Option {
@@ -27,6 +28,8 @@ export interface SelectProps {
   description?: ReactNode;
   error?: ReactNode;
   required?: boolean;
+  /** Submits the chosen value with a form under this name. */
+  name?: string;
   disabled?: boolean;
   id?: string;
   className?: string;
@@ -45,6 +48,7 @@ export function Select({
   onValueChange,
   ...state
 }: SelectProps) {
+  const [control, resetKey] = useResetKey<HTMLButtonElement>();
   return (
     <Field
       label={label}
@@ -57,6 +61,7 @@ export function Select({
     >
       {({ id: triggerId, labelId, describedBy, invalid }) => (
         <BaseSelect.Root
+          key={resetKey}
           items={options}
           required={required}
           disabled={disabled}
@@ -64,6 +69,7 @@ export function Select({
           {...state}
         >
           <BaseSelect.Trigger
+            ref={control}
             id={triggerId}
             className={cn(controlClasses, "lafke-select__trigger justify-between cursor-pointer")}
             aria-labelledby={labelId}

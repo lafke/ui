@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { useRef, useState } from "react";
 import { cn } from "../../utils/cn";
+import { RequiredGuard, useFormReset } from "../../utils/form";
 import { controlClasses, controlInputClasses } from "../../utils/slots";
 import { Field, type FieldProps } from "../field";
 
@@ -29,6 +30,11 @@ export function TagInput({
   const input = useRef<HTMLInputElement>(null);
   const tags = value ?? internal;
 
+  useFormReset(input, () => {
+    setInternal(defaultValue);
+    setDraft("");
+  });
+
   function update(next: string[]) {
     if (value === undefined) setInternal(next);
     onValueChange?.(next);
@@ -55,7 +61,7 @@ export function TagInput({
         <div
           className={cn(
             controlClasses,
-            "lafke-tag-input flex-wrap gap-1.5 cursor-text",
+            "lafke-tag-input relative flex-wrap gap-1.5 cursor-text",
             tags.length > 0 && "py-1",
           )}
           onClick={(event) => {
@@ -89,7 +95,7 @@ export function TagInput({
               tags.length > 0 && "min-w-15 h-6",
             )}
             disabled={field.disabled}
-            required={field.required && !tags.length}
+            aria-required={field.required || undefined}
             aria-invalid={invalid || undefined}
             aria-describedby={describedBy}
             placeholder={tags.length ? "" : placeholder}
@@ -121,6 +127,14 @@ export function TagInput({
               );
             }}
           />
+          {/* Not on the text box: a draft that is not yet a tag would satisfy it. */}
+          {field.required && (
+            <RequiredGuard
+              empty={!tags.length}
+              disabled={field.disabled}
+              onFocus={() => input.current?.focus()}
+            />
+          )}
         </div>
       )}
     </Field>

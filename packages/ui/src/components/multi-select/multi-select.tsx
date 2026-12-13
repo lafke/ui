@@ -10,7 +10,8 @@ import {
 } from "../../utils/slots";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Check, ChevronDown, X } from "lucide-react";
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useResetKey } from "../../utils/form";
 import { Field } from "../field";
 import type { Option } from "../select";
 
@@ -24,6 +25,8 @@ export interface MultiSelectProps {
   description?: ReactNode;
   error?: ReactNode;
   required?: boolean;
+  /** Submits the chosen value with a form under this name. */
+  name?: string;
   disabled?: boolean;
   id?: string;
   className?: string;
@@ -42,7 +45,7 @@ export function MultiSelect({
   onValueChange,
   ...state
 }: MultiSelectProps) {
-  const chipsRef = useRef<HTMLDivElement>(null);
+  const [chipsRef, resetKey] = useResetKey<HTMLDivElement>();
 
   return (
     <Field
@@ -56,7 +59,9 @@ export function MultiSelect({
     >
       {({ id: inputId, describedBy, invalid }) => (
         <BaseCombobox.Root
+          key={resetKey}
           multiple
+          required={required}
           items={options}
           itemToStringLabel={(item: Option) => item.label}
           disabled={disabled}

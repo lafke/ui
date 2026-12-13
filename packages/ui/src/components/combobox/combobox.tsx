@@ -11,6 +11,7 @@ import {
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
 import { Check, ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
+import { useResetKey } from "../../utils/form";
 import { Field } from "../field";
 import type { Option } from "../select";
 
@@ -24,6 +25,8 @@ export interface ComboboxProps {
   description?: ReactNode;
   error?: ReactNode;
   required?: boolean;
+  /** Submits the chosen value with a form under this name. */
+  name?: string;
   disabled?: boolean;
   id?: string;
   className?: string;
@@ -42,6 +45,7 @@ export function Combobox({
   onValueChange,
   ...state
 }: ComboboxProps) {
+  const [control, resetKey] = useResetKey<HTMLInputElement>();
   return (
     <Field
       label={label}
@@ -54,6 +58,7 @@ export function Combobox({
     >
       {({ id: inputId, describedBy, invalid }) => (
         <BaseCombobox.Root
+          key={resetKey}
           items={options}
           itemToStringLabel={(item: Option) => item.label}
           disabled={disabled}
@@ -69,6 +74,7 @@ export function Combobox({
             )}
           >
             <BaseCombobox.Input
+              ref={control}
               id={inputId}
               className={controlInputClasses}
               placeholder={placeholder}
