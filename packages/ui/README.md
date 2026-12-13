@@ -170,3 +170,7 @@ Use `AppShell` as the top-level layout. Pass Sidebar props to `navigation`, a pa
 ## Calendar and DatePickerField
 
 Tab reaches one day in the grid. Arrow keys move by day and week, Home and End go to the start and end of the week, Page Up and Page Down change the month, and Shift with them changes the year. `DatePickerField` opens a dialog on the selected day, or today. Tab stays inside it, and Escape or a choice returns focus to the field.
+
+## ChatBubble and ChatList
+
+Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. Each `<ChatBubble author="…">` takes `avatar`, `time`, `status`, and `error`. Set `side="end"` for the reader's own messages, `continued` for a follow-up by the same author, and `typing` while a reply is being written. Long conversations scroll in the container you choose.
