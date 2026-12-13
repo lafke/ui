@@ -47,3 +47,14 @@ describe("Calendar", () => {
     expect(day(/June 17, 2026, end of range/)).toBeTruthy();
   });
 });
+
+it("shows the month of a value set from outside", () => {
+  const { rerender } = render(<Calendar value={new Date(2026, 0, 15)} />);
+  fireEvent.click(screen.getByRole("button", { name: "Next month" }));
+  expect(screen.getByText("February 2026")).toBeTruthy();
+  // The same day again does not undo the browsing.
+  rerender(<Calendar value={new Date(2026, 0, 15, 12)} />);
+  expect(screen.getByText("February 2026")).toBeTruthy();
+  rerender(<Calendar value={new Date(2025, 5, 1)} />);
+  expect(screen.getByText("June 2025")).toBeTruthy();
+});

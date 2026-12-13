@@ -91,6 +91,14 @@ export function Calendar({
   const titleId = useId();
   const helpId = useId();
 
+  // A value set from outside, such as by a preset, brings its month into view.
+  const day = first ? startOfDay(first).getTime() : undefined;
+  const [followed, setFollowed] = useState(day);
+  if (day !== followed) {
+    setFollowed(day);
+    if (day !== undefined) setCursor(new Date(day));
+  }
+
   const year = cursor.getFullYear();
   const index = cursor.getMonth();
   const offset = (new Date(year, index, 1).getDay() + 6) % 7;
