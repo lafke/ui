@@ -174,3 +174,7 @@ Tab reaches one day in the grid. Arrow keys move by day and week, Home and End g
 ## ChatBubble and ChatList
 
 Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. Each `<ChatBubble author="…">` takes `avatar`, `time`, `status`, and `error`. Set `side="end"` for the reader's own messages, `continued` for a follow-up by the same author, and `typing` while a reply is being written. Long conversations scroll in the container you choose.
+
+## Marquee
+
+`<Marquee aria-label="…">` scrolls its children in a loop, with `orientation`, `reverse` and `duration` (seconds per pass). It fades out at both ends, pauses on hover, and lays the content out statically for keyboard focus and reduced motion. Children are rendered twice to close the loop, so do not give them ids. It has no pause button. Content that keeps moving needs a way to stop it (WCAG 2.2.2), so add a control that drives `paused` where the content matters.

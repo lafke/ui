@@ -7,7 +7,7 @@ const merge = extendTailwindMerge({
     theme: {
       font: ["lafke-sans", "lafke-mono"],
       ease: ["lafke-sheet"],
-      animate: ["lafke-progress"],
+      animate: ["lafke-progress", "lafke-marquee-x", "lafke-marquee-y"],
     },
   },
 });

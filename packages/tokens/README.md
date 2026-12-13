@@ -48,21 +48,21 @@ give 28, 36 and 44px controls. Fields use medium. `--lafke-row-height` gives 42p
 rows that can grow with content. Coarse pointers use 36, 44 and 48px controls and 48px rows.
 Override these properties together on a container for local density changes.
 
-| Purpose             | Utility examples and available names                                                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions             | `bg-lafke-primary`, `hover:bg-lafke-primary-hover`, `active:bg-lafke-primary-active`, `text-lafke-on-primary`, `outline-lafke-focus`                          |
-| Containers          | `bg-lafke-surface`, `bg-lafke-surface-muted`, `border-lafke-line`, `bg-lafke-backdrop`, `border-lafke-divider-inverse`                                        |
-| Interactions        | `bg-lafke-surface-hover`, `bg-lafke-surface-active`, `bg-lafke-surface-selected`, `bg-lafke-surface-disabled`                                                 |
-| Boundaries          | `bg-lafke-canvas`, `border-lafke-control-line`, `border-lafke-line-hover`, `border-lafke-line-strong`                                                         |
-| Contrast            | `bg-lafke-inverse`, `text-lafke-inverse-muted`, `bg-lafke-critical`                                                                                           |
-| Text                | `text-lafke-default`, `text-lafke-muted`, `text-lafke-disabled`                                                                                               |
-| Feedback            | `text-lafke-danger`, `bg-lafke-danger-subtle`. The same pair exists for info, success and warning. Also danger-hover and warning-solid.                       |
-| Code                | `bg-lafke-code-highlight`, `text-lafke-code-highlight-text`                                                                                                   |
-| Artwork             | `bg-lafke-brand-50` through `bg-lafke-brand-950`, badge-navy, badge-flat and badge-flat-dark                                                                  |
-| Layout              | Use Tailwind spacing directly, including `gap-2`, `px-1.5`, `h-11` and `size-6`.                                                                              |
-| Corners and shadows | `rounded-xs` through `rounded-2xl`, `shadow-(--lafke-shadow-md)`, `shadow-(--lafke-shadow-lg)`, `shadow-(--lafke-shadow-xl)`, `shadow-(--lafke-shadow-thumb)` |
-| Typography          | `font-lafke-sans`, `font-lafke-mono`, `text-xs` through `text-4xl` with paired line heights, `tracking-tight`, `tracking-wider`                               |
-| Motion              | `ease-in`, `ease-out`, `ease-in-out`, `ease-lafke-sheet`, `duration-150`, `animate-spin`, `animate-lafke-progress`                                            |
+| Purpose             | Utility examples and available names                                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Actions             | `bg-lafke-primary`, `hover:bg-lafke-primary-hover`, `active:bg-lafke-primary-active`, `text-lafke-on-primary`, `outline-lafke-focus`                                     |
+| Containers          | `bg-lafke-surface`, `bg-lafke-surface-muted`, `border-lafke-line`, `bg-lafke-backdrop`, `border-lafke-divider-inverse`                                                   |
+| Interactions        | `bg-lafke-surface-hover`, `bg-lafke-surface-active`, `bg-lafke-surface-selected`, `bg-lafke-surface-disabled`                                                            |
+| Boundaries          | `bg-lafke-canvas`, `border-lafke-control-line`, `border-lafke-line-hover`, `border-lafke-line-strong`                                                                    |
+| Contrast            | `bg-lafke-inverse`, `text-lafke-inverse-muted`, `bg-lafke-critical`                                                                                                      |
+| Text                | `text-lafke-default`, `text-lafke-muted`, `text-lafke-disabled`                                                                                                          |
+| Feedback            | `text-lafke-danger`, `bg-lafke-danger-subtle`. The same pair exists for info, success and warning. Also danger-hover and warning-solid.                                  |
+| Code                | `bg-lafke-code-highlight`, `text-lafke-code-highlight-text`                                                                                                              |
+| Artwork             | `bg-lafke-brand-50` through `bg-lafke-brand-950`, badge-navy, badge-flat and badge-flat-dark                                                                             |
+| Layout              | Use Tailwind spacing directly, including `gap-2`, `px-1.5`, `h-11` and `size-6`.                                                                                         |
+| Corners and shadows | `rounded-xs` through `rounded-2xl`, `shadow-(--lafke-shadow-md)`, `shadow-(--lafke-shadow-lg)`, `shadow-(--lafke-shadow-xl)`, `shadow-(--lafke-shadow-thumb)`            |
+| Typography          | `font-lafke-sans`, `font-lafke-mono`, `text-xs` through `text-4xl` with paired line heights, `tracking-tight`, `tracking-wider`                                          |
+| Motion              | `ease-in`, `ease-out`, `ease-in-out`, `ease-lafke-sheet`, `duration-150`, `animate-spin`, `animate-lafke-progress`, `animate-lafke-marquee-x`, `animate-lafke-marquee-y` |
 
 Component typography, radii, tracking and standard easing follow Tailwind. Spacing uses Tailwind’s `--spacing` (0.25rem by default). At a 16px root this matches the 4px `--lafke-spacing` used by plain CSS and prose. Changing the root size or Tailwind theme can change component dimensions and type. The plain CSS variables remain available for prose and non-Tailwind projects.
 

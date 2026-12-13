@@ -41,6 +41,7 @@ export * from "./components/key-value-input";
 export * from "./components/keyboard-key";
 export * from "./components/list-item";
 export * from "./components/logo";
+export * from "./components/marquee";
 export * from "./components/menu";
 export * from "./components/multi-select";
 export * from "./components/number-input";

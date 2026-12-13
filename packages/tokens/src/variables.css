@@ -116,6 +116,8 @@
   --lafke-duration-1000: 1000ms;
   --lafke-animate-progress: lafke-progress-slide var(--lafke-duration-1000) var(--lafke-ease-in-out)
     infinite;
+  --lafke-animate-marquee-x: lafke-marquee-x 30s linear infinite;
+  --lafke-animate-marquee-y: lafke-marquee-y 30s linear infinite;
 
   /* Letter spacing */
   --lafke-tracking-tight: -0.025em;
@@ -151,6 +153,18 @@
     --lafke-control-md: 2.75rem;
     --lafke-control-lg: 3rem;
     --lafke-row-height: 3rem;
+  }
+}
+
+@keyframes lafke-marquee-x {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes lafke-marquee-y {
+  to {
+    transform: translateY(-100%);
   }
 }
 

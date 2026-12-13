@@ -37,6 +37,8 @@
   --color-lafke-badge-flat: var(--lafke-badge-flat);
   --color-lafke-badge-flat-dark: var(--lafke-badge-flat-dark);
   --animate-lafke-progress: var(--lafke-animate-progress);
+  --animate-lafke-marquee-x: var(--lafke-animate-marquee-x);
+  --animate-lafke-marquee-y: var(--lafke-animate-marquee-y);
   --color-lafke-primary: var(--lafke-primary);
   --color-lafke-primary-active: var(--lafke-primary-active);
   --color-lafke-primary-hover: var(--lafke-primary-hover);
