@@ -29,7 +29,7 @@ them from here.
   the fonts, the stylesheet and the viewports. `public/_headers` holds the cache headers that
   Cloudflare Workers serves with the built Storybook.
 - `scripts/`: `sync-logo.mjs` and `sync-badges.mjs` generate the artwork data, `publish.sh`
-  publishes to npm.
+  publishes to npm and `release-notes.sh` writes the notes of the GitHub release.
 - `wrangler.jsonc`: the Workers static assets configuration for the Storybook deploy.
 
 Generated files, never edit them by hand or redraw their artwork; change the source repository
@@ -151,7 +151,8 @@ git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
 `release.yml` checks that the tag points at the current `main` commit and matches both package
-versions, builds, and publishes through OIDC in the `npm` environment. `publish.sh` skips a
-version that already exists. Never move a tag after it has been pushed, and never rewrite `main`
-before the tag: the npm provenance of a release names its commit. A package needs a trusted
+versions, builds, and publishes through OIDC in the `npm` environment. It then creates the GitHub
+release with notes that `scripts/release-notes.sh` writes from the commit subjects. `publish.sh`
+skips a version that already exists. Never move a tag after it has been pushed, and never rewrite
+`main` before the tag: the npm provenance of a release names its commit. A package needs a trusted
 publisher on npmjs.com for this repository and for `release.yml` before its first OIDC release.

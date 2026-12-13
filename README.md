@@ -158,6 +158,10 @@ stored. One-time setup on npmjs.com, for **each** package: _Settings → Trusted
 GitHub Actions_ with organization `lafke`, repository `ui`, workflow `release.yml` and
 environment `npm`. npm attaches provenance automatically for this public repository.
 
+Once both packages are published, the workflow creates the GitHub release. Its notes are the
+commit subjects since the previous tag, grouped by type; `scripts/release-notes.sh v0.4.0`
+prints them for a local tag.
+
 ## License
 
 Apache-2.0

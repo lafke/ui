@@ -1,6 +1,7 @@
 name: Release
 
-# Publishes @lafke/tokens and @lafke/ui to npm when a v* tag is pushed. npm authenticates
+# Publishes @lafke/tokens and @lafke/ui to npm when a v* tag is pushed, then writes the
+# GitHub release. npm authenticates
 # the job through GitHub OIDC (trusted publishing), so no npm token is stored anywhere.
 # Each package needs a trusted publisher on npmjs.com that names this repository and this
 # workflow file (release.yml).
@@ -71,3 +72,24 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: sh scripts/publish.sh
+
+  release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # the GitHub release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the notes list the commits since the previous tag
+      - name: Publish the release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "The release $TAG already exists."
+            exit 0
+          fi
+          sh scripts/release-notes.sh "$TAG" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
