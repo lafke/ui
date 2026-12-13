@@ -57,13 +57,13 @@ For projects without React, install `@lafke/tokens` directly. In an Astro projec
 
 ## Components
 
-80 component folders, every one shown in Storybook.
+81 component folders, every one shown in Storybook.
 
 | Group        | Components                                                                                                                                                                                                                                                                                                  |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Actions      | CopyButton, Button, ButtonGroup, IconButton, ToggleButton                                                                                                                                                                                                                                                   |
 | Forms        | FilterBuilder, KeyValueInput, InputGroup, Field, TextField, PasswordField, Textarea, NumberInput, Select, Combobox, MultiSelect, TagInput, DatePickerField, TimePickerField, ColorPickerField, OtpInput, Checkbox, Radio, Switch, Slider, RangeSlider, Rating, Calendar, FileUpload, FormLabel, SearchField |
-| Navigation   | Tabs, SegmentedControl, Breadcrumb, Pagination, Stepper, DropdownMenu, Toolbar, TreeView                                                                                                                                                                                                                    |
+| Navigation   | Sidebar, Tabs, SegmentedControl, Breadcrumb, Pagination, Stepper, DropdownMenu, Toolbar, TreeView                                                                                                                                                                                                           |
 | Feedback     | Alert, Banner, Toast, Progress, Spinner, Skeleton, EmptyState                                                                                                                                                                                                                                               |
 | Overlay      | Dialog, AlertDialog, Drawer, Popover, Tooltip, HoverCard, CommandPalette                                                                                                                                                                                                                                    |
 | Data display | DescriptionList, StatusBadge, Badge, SeverityBadge, Chip, Avatar, AvatarGroup, Card, ListItem, DataTable, Flow, Timeline, Statistic, Accordion, CodeBlock, KeyboardKey                                                                                                                                      |

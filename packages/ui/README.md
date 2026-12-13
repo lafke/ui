@@ -140,3 +140,7 @@ Use `<SecretField label="API token" value={token} />` for a read-only value. Use
 ## FilterBuilder
 
 Pass `fields` as an array of `{ value, label, options? }`. A field with options uses a Select. Other fields accept text. `onValueChange` receives `{ match, rules }` after each edit. Apply the rules in your application and validate incomplete rows before submitting.
+
+## Sidebar
+
+Pass `items` with `href`, `label` and a Lucide `icon`. Set `current` to the active href. Use `collapsed` with `onCollapsedChange` to control the rail, or `defaultCollapsed` for local state. Keep `collapsible={false}` for a fixed navigation list.
