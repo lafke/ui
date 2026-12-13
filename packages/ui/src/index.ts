@@ -28,6 +28,7 @@ export * from "./components/drift-diff";
 export * from "./components/empty-state";
 export * from "./components/field";
 export * from "./components/file-upload";
+export * from "./components/filter-builder";
 export * from "./components/finding-card";
 export * from "./components/flow";
 export * from "./components/form-label";
