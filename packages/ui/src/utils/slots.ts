@@ -45,6 +45,8 @@ export const popoverClasses =
   "lafke-popover box-border w-[320px] max-w-[calc(100vw_-_32px)] p-4 border border-solid border-lafke-line rounded-md bg-lafke-surface shadow-(--lafke-shadow-lg) text-lafke-default font-lafke-sans outline-none " +
   popupMotion;
 export const popupPositionerClasses = "lafke-popup-positioner z-40";
+export const comboboxEmptyClasses =
+  "lafke-combobox__empty p-3 text-lafke-muted font-lafke-sans font-normal text-sm empty:hidden [&:not(:empty)+*]:hidden";
 export const selectPopupClasses =
   "lafke-select__popup box-border min-w-[var(--anchor-width)] p-1 border border-solid border-lafke-line rounded-md bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans";
 export const selectItemClasses =

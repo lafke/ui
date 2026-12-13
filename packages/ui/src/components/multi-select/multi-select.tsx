@@ -3,6 +3,7 @@ import {
   controlClasses,
   controlInputClasses,
   comboboxTriggerClasses,
+  comboboxEmptyClasses,
   popupPositionerClasses,
   selectPopupClasses,
   selectItemClasses,
@@ -116,6 +117,9 @@ export function MultiSelect({
               <BaseCombobox.Popup
                 className={cn(selectPopupClasses, "w-(--anchor-width) wrap-anywhere")}
               >
+                <BaseCombobox.Empty className={comboboxEmptyClasses}>
+                  No results found.
+                </BaseCombobox.Empty>
                 <BaseCombobox.List>
                   {(item: Option) => (
                     <BaseCombobox.Item key={item.value} value={item} className={selectItemClasses}>
