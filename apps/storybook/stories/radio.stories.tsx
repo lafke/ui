@@ -26,3 +26,11 @@ export const Invalid: Story = {
     </RadioGroup>
   ),
 };
+
+export const DisabledChecked: Story = {
+  render: () => (
+    <RadioGroup defaultValue="daily" aria-label="Scan frequency">
+      <Radio value="daily" label="Daily" disabled />
+    </RadioGroup>
+  ),
+};

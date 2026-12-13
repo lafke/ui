@@ -5,9 +5,10 @@ import { cn } from "../../utils/cn";
 
 const boxClasses = cn(
   "lafke-radio__box inline-flex flex-none items-center justify-center box-border size-5 m-0 p-0 border border-solid border-lafke-line rounded-full bg-lafke-surface",
-  "[cursor:inherit] hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
-  "data-[checked]:border-lafke-primary data-[disabled]:bg-lafke-surface-muted group/radio-box",
-  "group-data-invalid/radio:border-lafke-danger",
+  "[cursor:inherit] data-unchecked:not-data-disabled:hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
+  "focus:border-lafke-primary data-checked:bg-lafke-primary data-disabled:bg-lafke-surface-muted",
+  "data-disabled:data-checked:bg-lafke-disabled",
+  "aria-invalid:border-lafke-danger aria-invalid:focus:border-lafke-danger group-data-invalid/radio:data-checked:bg-lafke-danger",
 );
 
 export function RadioGroup({ className, ...props }: ComponentProps<typeof BaseRadioGroup>) {
@@ -38,7 +39,7 @@ export function Radio({ label, error, className, ...props }: RadioProps) {
       data-disabled={props.disabled ? "" : undefined}
     >
       <BaseRadio.Root className={boxClasses} aria-invalid={error || undefined} {...props}>
-        <BaseRadio.Indicator className="lafke-radio__dot size-2.5 rounded-full bg-lafke-primary data-[unchecked]:hidden group-data-disabled/radio-box:bg-lafke-disabled" />
+        <BaseRadio.Indicator className="lafke-radio__dot size-2 rounded-full bg-lafke-on-primary data-[unchecked]:hidden" />
       </BaseRadio.Root>
       <span>{label}</span>
     </label>
