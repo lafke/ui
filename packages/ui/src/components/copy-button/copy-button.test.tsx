@@ -13,3 +13,10 @@ it("confirms a successful clipboard write", async () => {
     vi.unstubAllGlobals();
   }
 });
+
+it("uses the default icon button size and supports compact controls", () => {
+  const { rerender } = render(<CopyButton text="abc" />);
+  expect(screen.getByRole("button").getAttribute("data-size")).toBe("medium");
+  rerender(<CopyButton text="abc" size="small" />);
+  expect(screen.getByRole("button").getAttribute("data-size")).toBe("small");
+});

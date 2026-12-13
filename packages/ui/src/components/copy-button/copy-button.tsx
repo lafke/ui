@@ -16,7 +16,6 @@ export function CopyButton({
   label = "Copy",
   copiedLabel = "Copied",
   tone = "secondary",
-  size = "small",
   className,
   ...props
 }: CopyButtonProps) {
@@ -27,7 +26,6 @@ export function CopyButton({
       {...props}
       className={cn("lafke-copy-button", copied && "text-lafke-success", className)}
       tone={tone}
-      size={size}
       type="button"
       aria-label={copied ? copiedLabel : label}
       onClick={copy}

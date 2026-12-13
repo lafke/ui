@@ -52,6 +52,7 @@ export function SecretField({
           </IconButton>
           {allowCopy && (
             <CopyButton
+              size="small"
               className="border-transparent"
               label="Copy secret"
               text={value}
