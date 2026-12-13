@@ -63,7 +63,7 @@ export function SeverityBar({
                   className={cn("lafke-severity-bar__dot size-2 rounded-full", colors[severity])}
                 />
                 {title}{" "}
-                <strong className="lafke-severity-bar__count font-semibold tabular-nums">
+                <strong className="lafke-severity-bar__count font-semibold proportional-nums">
                   {count}
                 </strong>
               </span>
