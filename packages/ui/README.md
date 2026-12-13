@@ -120,3 +120,7 @@ Use `<StatusBadge status="running" />` for workflow state. Pass children to loca
 ## DescriptionList
 
 Use `<DescriptionList items={[{ term: "Package", value: "react" }]} />` for metadata. The default two-column layout stacks in narrow containers. Set `layout="stacked"` to keep labels above values.
+
+## InputGroup
+
+Use `<InputGroup label="Timeout" suffix="seconds" />` for text or controls separated from the input by a divider. Include units in the accessible label if they affect meaning. For inline icons use TextField adornments.
