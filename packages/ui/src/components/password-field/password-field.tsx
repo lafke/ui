@@ -130,7 +130,7 @@ export function PasswordField({
     endAdornment: (
       <button
         type="button"
-        className="lafke-password-toggle inline-flex flex-none items-center justify-center size-7 p-0 border-0 rounded-sm bg-transparent text-lafke-default cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus disabled:text-lafke-disabled disabled:cursor-not-allowed"
+        className="lafke-password-toggle relative inline-flex flex-none items-center justify-center size-7 p-0 border-0 rounded-sm bg-transparent text-lafke-default cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus disabled:text-lafke-disabled disabled:cursor-not-allowed"
         aria-label={visible ? "Hide password" : "Show password"}
         aria-pressed={visible}
         disabled={props.disabled}
@@ -140,7 +140,9 @@ export function PasswordField({
       </button>
     ),
   };
-  if (!strength) return <TextField {...shared} />;
+  // The toggle sits over the end of the input, so a fill on the input runs under it.
+  const inputUnderToggle = "[&_.lafke-control>input]:-me-12 [&_.lafke-control>input]:pe-12";
+  if (!strength) return <TextField {...shared} className={cn(inputUnderToggle, props.className)} />;
 
   const popover = mode === "popover";
   const value = props.value === undefined ? typed : String(props.value);
@@ -155,7 +157,7 @@ export function PasswordField({
     >
       <TextField
         {...shared}
-        className={undefined}
+        className={inputUnderToggle}
         aria-describedby={cn(
           props["aria-describedby"],
           meter.showRules === false ? undefined : rulesId,

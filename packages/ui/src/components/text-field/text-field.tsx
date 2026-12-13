@@ -1,5 +1,5 @@
 import { focusInput } from "../../utils/focus-input";
-import { controlClasses, controlInputClasses } from "../../utils/slots";
+import { controlClasses, controlInputClasses, controlInputFillClasses } from "../../utils/slots";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { Field } from "../field";
@@ -41,7 +41,7 @@ export function TextField({
           {startAdornment}
           <input
             id={inputId}
-            className={cn(controlInputClasses)}
+            className={cn(controlInputClasses, controlInputFillClasses)}
             aria-invalid={invalid || undefined}
             // Keep the field's own message when the caller describes it further.
             aria-describedby={cn(describedBy, extraDescription) || undefined}

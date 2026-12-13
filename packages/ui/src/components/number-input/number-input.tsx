@@ -1,6 +1,6 @@
 import { cn } from "../../utils/cn";
 import { useResetKey } from "../../utils/form";
-import { controlClasses, controlInputClasses } from "../../utils/slots";
+import { controlClasses, controlInputClasses, controlInputFillClasses } from "../../utils/slots";
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
 import { Minus, Plus } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
@@ -49,7 +49,7 @@ export function NumberInput({
           >
             <BaseNumberField.Input
               id={inputId}
-              className={controlInputClasses}
+              className={cn(controlInputClasses, controlInputFillClasses)}
               aria-invalid={invalid || undefined}
               aria-describedby={describedBy}
             />

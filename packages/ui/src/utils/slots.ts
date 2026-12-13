@@ -39,6 +39,12 @@ export const controlInputClasses =
   "[font:inherit] appearance-none shadow-none placeholder:text-lafke-muted disabled:cursor-not-allowed " +
   "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none " +
   "[&[type=time]::-webkit-calendar-picker-indicator]:hidden";
+// The input covers the box up to its border and neighbours, so the fill that autofill or a
+// password manager paints on it has no white strips around it.
+export const controlInputFillClasses =
+  "first:-ms-3 first:ps-3 first:rounded-s-[calc(var(--lafke-radius-md)-1px)] " +
+  "last:-me-3 last:pe-3 last:rounded-e-[calc(var(--lafke-radius-md)-1px)] " +
+  "not-first:-ms-2 not-first:ps-2 not-last:-me-2 not-last:pe-2";
 export const controlIconClasses =
   "lafke-control__icon flex-none text-lafke-default [&:not(svg)]:inline-flex items-center justify-center group-data-disabled/field:text-lafke-disabled";
 export const popoverClasses =

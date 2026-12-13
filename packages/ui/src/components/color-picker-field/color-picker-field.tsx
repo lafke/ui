@@ -1,5 +1,6 @@
-import { controlClasses, controlInputClasses } from "../../utils/slots";
+import { controlClasses, controlInputClasses, controlInputFillClasses } from "../../utils/slots";
 import { useState, type ReactNode } from "react";
+import { cn } from "../../utils/cn";
 import { Field } from "../field";
 
 export interface ColorPickerFieldProps {
@@ -54,7 +55,7 @@ export function ColorPickerField({
           />
           <input
             id={inputId}
-            className={controlInputClasses}
+            className={cn(controlInputClasses, controlInputFillClasses)}
             value={current.toUpperCase()}
             maxLength={7}
             spellCheck={false}

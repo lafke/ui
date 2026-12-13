@@ -1,5 +1,10 @@
 import { focusInput } from "../../utils/focus-input";
-import { controlClasses, controlIconClasses, controlInputClasses } from "../../utils/slots";
+import {
+  controlClasses,
+  controlIconClasses,
+  controlInputClasses,
+  controlInputFillClasses,
+} from "../../utils/slots";
 import { Search } from "lucide-react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../utils/cn";
@@ -65,7 +70,16 @@ export function SearchField({ shortcut, palette, className, ...props }: SearchFi
       onClick={focusInput}
     >
       <Search size={18} className={controlIconClasses} aria-hidden="true" />
-      <input type="search" className={controlInputClasses} {...props} />
+      <input
+        type="search"
+        // This box has a wider gap than the other controls.
+        className={cn(
+          controlInputClasses,
+          controlInputFillClasses,
+          "not-first:-ms-3 not-first:ps-3 not-last:-me-3 not-last:pe-3",
+        )}
+        {...props}
+      />
       {key}
     </div>
   );

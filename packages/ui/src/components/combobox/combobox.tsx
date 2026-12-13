@@ -2,6 +2,7 @@ import { cn } from "../../utils/cn";
 import {
   controlClasses,
   controlInputClasses,
+  controlInputFillClasses,
   comboboxTriggerClasses,
   comboboxEmptyClasses,
   popupPositionerClasses,
@@ -77,12 +78,20 @@ export function Combobox({
             <BaseCombobox.Input
               ref={control}
               id={inputId}
-              className={controlInputClasses}
+              // The trigger sits over the end of the input, so a fill on the input runs under it.
+              className={cn(
+                controlInputClasses,
+                controlInputFillClasses,
+                "not-last:-me-11 not-last:pe-11",
+              )}
               placeholder={placeholder}
               aria-invalid={invalid || undefined}
               aria-describedby={describedBy}
             />
-            <BaseCombobox.Trigger className={comboboxTriggerClasses} aria-label="Show options">
+            <BaseCombobox.Trigger
+              className={cn(comboboxTriggerClasses, "relative")}
+              aria-label="Show options"
+            >
               <ChevronDown size={16} aria-hidden="true" />
             </BaseCombobox.Trigger>
           </div>
