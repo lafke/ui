@@ -28,13 +28,16 @@ export function Rating({
   "aria-label": label,
 }: RatingProps) {
   const [inner, setInner] = useState(defaultValue);
+  const [preview, setPreview] = useState<number | null>(null);
   const current = value ?? inner;
   const interactive = !disabled && !readOnly;
+  const highlighted = interactive ? (preview ?? current) : current;
   const Icon = icon === "heart" ? Heart : Star;
 
   function set(next: number) {
     if (!interactive) return;
     const clamped = Math.min(max, Math.max(0, next));
+    setPreview(null);
     setInner(clamped);
     onValueChange?.(clamped);
   }
@@ -57,11 +60,13 @@ export function Rating({
       aria-readonly={readOnly || undefined}
       tabIndex={interactive ? 0 : -1}
       className={cn(
-        "lafke-rating inline-flex gap-1 text-lafke-primary focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-2 focus-visible:rounded-sm data-[disabled]:text-lafke-disabled",
+        "lafke-rating inline-flex w-fit align-middle text-lafke-primary focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-2 focus-visible:rounded-sm data-[disabled]:text-lafke-disabled",
         className,
       )}
       data-disabled={disabled ? "" : undefined}
       data-icon={icon}
+      onPointerLeave={() => setPreview(null)}
+      onPointerCancel={() => setPreview(null)}
       onKeyDown={onKeyDown}
     >
       {Array.from({ length: max }, (_, index) => (
@@ -71,11 +76,20 @@ export function Rating({
           tabIndex={-1}
           aria-label={`${index + 1} of ${max}`}
           disabled={!interactive}
-          className="lafke-rating__star inline-flex p-0 border-0 bg-transparent text-inherit cursor-pointer disabled:cursor-default data-filled:[&_svg]:fill-current"
+          className="lafke-rating__star inline-flex size-6 pointer-coarse:size-11 items-center justify-center p-0 border-0 bg-transparent text-inherit cursor-pointer disabled:cursor-default"
+          onPointerEnter={(event) => {
+            if (interactive && event.pointerType === "mouse") setPreview(index + 1);
+          }}
           data-filled={index < current ? "" : undefined}
           onClick={() => set(index + 1 === current ? 0 : index + 1)}
         >
-          <Icon size={20} aria-hidden="true" />
+          <Icon
+            size={18}
+            strokeWidth={1.75}
+            aria-hidden="true"
+            data-highlighted={index < highlighted ? "" : undefined}
+            className="lafke-rating__icon pointer-events-none fill-lafke-surface-muted stroke-lafke-line-strong contrast-more:stroke-lafke-control-line data-highlighted:fill-current data-highlighted:stroke-current motion-safe:transition-colors duration-100 ease-in-out"
+          />
         </button>
       ))}
     </div>
