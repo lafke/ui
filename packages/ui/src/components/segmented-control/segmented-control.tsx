@@ -1,3 +1,4 @@
+import { StableLabel } from "../../utils/stable-label";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
@@ -37,7 +38,7 @@ export function SegmentedControl({
       <BaseTabs.List
         aria-label={label}
         className={cn(
-          "lafke-segmented relative inline-flex gap-1 box-border p-1 rounded-md bg-lafke-surface-muted font-lafke-sans",
+          "lafke-segmented relative inline-flex max-w-full gap-1 box-border p-1 rounded-md bg-lafke-surface-muted font-lafke-sans",
           className,
         )}
         data-disabled={disabled ? "" : undefined}
@@ -47,10 +48,13 @@ export function SegmentedControl({
             key={option.value}
             value={option.value}
             disabled={disabled || option.disabled}
-            className="lafke-segmented__option motion-reduce:transition-none relative z-1 transition-[color] duration-200 ease-in-out h-7 pointer-coarse:h-9 py-0 px-3 border border-solid border-transparent rounded-sm bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1 data-[active]:text-lafke-primary data-[active]:font-medium data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed"
-          >
-            {option.label}
-          </BaseTabs.Tab>
+            className="lafke-segmented__option min-w-0 motion-reduce:transition-none relative z-1 transition-[color] duration-200 ease-in-out h-7 pointer-coarse:h-9 py-0 px-3 border border-solid border-transparent rounded-sm bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1 data-[active]:text-lafke-primary data-[active]:font-medium data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed"
+            render={(props, state) => (
+              <button {...props}>
+                <StableLabel active={state.active}>{option.label}</StableLabel>
+              </button>
+            )}
+          />
         ))}
         <BaseTabs.Indicator className="lafke-segmented__indicator transition-[left,width] duration-300 ease-lafke-sheet motion-reduce:transition-none absolute top-[var(--active-tab-top)] left-[var(--active-tab-left)] w-[var(--active-tab-width)] h-[var(--active-tab-height)] box-border border border-solid border-lafke-line rounded-sm bg-lafke-surface pointer-events-none" />
       </BaseTabs.List>

@@ -1,3 +1,4 @@
+import { StableLabel } from "../../utils/stable-label";
 import { PanelLeftClose, PanelLeftOpen, type LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { IconButton } from "../icon-button";
@@ -96,7 +97,7 @@ export function Sidebar({
           >
             <Icon className="lafke-sidebar__icon flex-none" size={18} aria-hidden="true" />
             <span aria-hidden={compact} className={cn("lafke-sidebar__label", labelMotion)}>
-              {item.label}
+              <StableLabel active={current === item.href}>{item.label}</StableLabel>
             </span>
           </a>
         );

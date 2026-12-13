@@ -158,6 +158,25 @@ describe("navigation", () => {
     expect(screen.getByText("Panel B")).toBeTruthy();
   });
 
+  it("keeps a single accessible label and a single rich child when switching segments", () => {
+    render(
+      <SegmentedControl
+        aria-label="View"
+        options={[
+          { value: "a", label: "Overview" },
+          { value: "b", label: <span id="rich-label">Details</span> },
+        ]}
+      />,
+    );
+    const child = document.getElementById("rich-label");
+    expect(document.querySelectorAll("#rich-label")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("tab", { name: "Details" }));
+    expect(document.getElementById("rich-label")).toBe(child);
+    expect(screen.getByRole("tab", { name: "Overview" }).getAttribute("aria-selected")).toBe(
+      "false",
+    );
+  });
+
   it("SegmentedControl reports the chosen value", () => {
     const onValueChange = vi.fn();
     render(
