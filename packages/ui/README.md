@@ -242,6 +242,8 @@ The default rules do not follow [NIST SP 800-63B-4](https://pages.nist.gov/800-6
 
 Content is parsed against a fixed list of elements, so scripts, event handlers, styles, images, frames and tables are dropped, including from `value` and pasted text. Links keep only `http`, `https`, `mailto` and relative addresses, and always open with `noopener noreferrer nofollow`. This is not a security boundary: anyone can send your server other HTML, so sanitize it there before storing or rendering it.
 
+It is the only component built on [Tiptap](https://tiptap.dev). A bundler that tree-shakes leaves Tiptap and ProseMirror out of a page that does not import the editor, but installing `@lafke/ui` still downloads them.
+
 ## TransferList
 
 `<TransferList label="…" items={…}>` moves items between an available list and a chosen one. `value` or `defaultValue` holds the chosen values in the order they were added, `searchable` adds a search box to each side, and `name` submits the values with a form. `items` is the whole list: a value without an item, such as one for something since deleted, is not shown, submitted or passed to `onValueChange`. Disabled items stay where they are, and items hidden by a search are never moved. The lists stack when the component is narrow.
