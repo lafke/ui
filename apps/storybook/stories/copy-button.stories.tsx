@@ -13,6 +13,8 @@ const meta = {
   ],
   args: { text: "npm install @lafke/ui" },
   argTypes: {
+    showLabel: { control: "boolean" },
+    variant: { control: "radio", options: ["default", "code"] },
     text: { control: "text" },
     label: { control: "text" },
     copiedLabel: { control: "text" },
@@ -27,3 +29,6 @@ export const Default: Story = {};
 export const Small: Story = { args: { size: "small" } };
 export const Primary: Story = { args: { tone: "primary", size: "medium" } };
 export const Disabled: Story = { args: { disabled: true } };
+export const WithLabel: Story = {
+  args: { showLabel: true, label: "Copy link", copiedLabel: "Link copied" },
+};

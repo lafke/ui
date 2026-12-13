@@ -111,7 +111,7 @@ on the canvas background. Set `canvas={false}` to manage overflow in a parent.
 
 ## CopyButton
 
-Use `<CopyButton text={url} label="Copy URL" />` for a compact clipboard action. The label and icon confirm a successful copy.
+Use `<CopyButton text={url} label="Copy URL" />` for an icon action. Set `size="small"` for compact layouts or `showLabel` for visible text. CodeBlock accepts `copyLabel` and `copiedLabel` to customize both states. The label and icon confirm a successful copy.
 
 ## StatusBadge
 

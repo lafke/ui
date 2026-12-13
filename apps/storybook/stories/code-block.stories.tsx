@@ -17,3 +17,6 @@ export const Shell: Story = {
   },
 };
 export const SingleCommand: Story = { args: { inline: true, code: "npm install lodash@4.17.21" } };
+export const CustomLabels: Story = {
+  args: { language: "Shell", code: "npm test", copyLabel: "Copy snippet", copiedLabel: "Done" },
+};
