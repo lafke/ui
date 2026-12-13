@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PasswordField, PasswordStrength } from "../..";
 
@@ -22,7 +22,7 @@ describe("PasswordStrength", () => {
     expect(container.textContent).not.toMatch(/strong/i);
   });
 
-  it("follows an uncontrolled field, describes it and starts over on reset", () => {
+  it("follows an uncontrolled field, describes it and starts over on reset", async () => {
     render(
       <form>
         <PasswordField label="Password" description="Keep it private." strength />
@@ -38,7 +38,9 @@ describe("PasswordStrength", () => {
     type("Abcdef1!");
     expect(meter().getAttribute("aria-valuetext")).toBe("Requirements met");
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
-    expect(meter().getAttribute("aria-valuetext")).toBe("0 of 5 requirements met");
+    await waitFor(() =>
+      expect(meter().getAttribute("aria-valuetext")).toBe("0 of 5 requirements met"),
+    );
   });
 
   it("dismisses the popover with Escape until the next keystroke", () => {

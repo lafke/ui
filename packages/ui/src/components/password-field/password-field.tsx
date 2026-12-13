@@ -2,11 +2,13 @@ import { Eye, EyeOff } from "lucide-react";
 import {
   useEffect,
   useId,
+  useImperativeHandle,
   useRef,
   useState,
   type ChangeEvent,
   type FocusEvent,
   type KeyboardEvent,
+  type Ref,
 } from "react";
 import { cn } from "../../utils/cn";
 import {
@@ -14,6 +16,7 @@ import {
   passwordRules,
   passwordRulesAttribute,
   type PasswordPolicy,
+  type PasswordRule,
   type PasswordStrengthProps,
 } from "../password-strength";
 import { TextField, type TextFieldProps } from "../text-field";
@@ -27,43 +30,111 @@ export interface PasswordStrengthOptions extends Omit<
 }
 
 export type PasswordFieldProps = Omit<TextFieldProps, "type" | "endAdornment"> & {
-  /** Shows which requirements a new password meets. Pass options to change the rules and text. */
+  ref?: Ref<HTMLInputElement>;
+  /**
+   * Lists the requirements of a new password. A value that misses one makes the input invalid,
+   * so its form does not submit. Pass options to add rules or change the text.
+   */
   strength?: boolean | PasswordStrengthOptions;
   /**
-   * What a new password must look like. Sets `passwordrules` for password managers, the
-   * minimum length, and the requirement checklist. A rules string is not accepted.
+   * What a new password must look like. Sets `passwordrules` for password managers, and is
+   * checked like the `strength` list. A rules string is not accepted.
    */
   passwordRules?: PasswordPolicy;
 };
 
-export function PasswordField({ strength, passwordRules: policy, ...rest }: PasswordFieldProps) {
+/** The policy's checks cannot be replaced. A rule with the same id only renames its line. */
+function checklist(policy: PasswordPolicy | undefined, extra: PasswordRule[] | undefined) {
+  if (!policy) return extra ?? passwordRules();
+  const own = passwordRules(policy);
+  return [
+    ...own.map((rule) => ({
+      ...rule,
+      label: extra?.find((other) => other.id === rule.id)?.label ?? rule.label,
+    })),
+    ...(extra?.filter((other) => !own.some((rule) => rule.id === other.id)) ?? []),
+  ];
+}
+
+export function PasswordField({
+  strength,
+  passwordRules: policy,
+  ref,
+  ...rest
+}: PasswordFieldProps) {
   // Only a checked policy may write the attribute, so a string that slipped past the types goes.
+  // A policy also owns the length: the browser counts UTF-16 units and cuts a long paste short.
+  const owned = ["passwordrules", ...(policy ? ["minlength", "maxlength"] : [])];
   const props = Object.fromEntries(
-    Object.entries(rest).filter(([name]) => name.toLowerCase() !== "passwordrules"),
+    Object.entries(rest).filter(([name]) => !owned.includes(name.toLowerCase())),
   ) as typeof rest;
   const attribute = policy === undefined ? undefined : passwordRulesAttribute(policy);
   const [visible, setVisible] = useState(false);
   const [typed, setTyped] = useState(() => String(props.defaultValue ?? ""));
   const [dismissed, setDismissed] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
   const rulesId = useId();
+  const { mode = "inline", ...meter } = typeof strength === "object" ? strength : {};
   const metered = Boolean(strength);
+  const rules = metered || policy ? checklist(policy, meter.rules) : [];
+  // The message this component set, so that one set by the application is left alone.
+  const refusal = useRef("");
+
+  function validate(node: HTMLInputElement) {
+    // An empty value is left to `required`.
+    const missed = node.value ? rules.find((rule) => !rule.test(node.value)) : undefined;
+    const message = !missed
+      ? ""
+      : typeof missed.label === "string"
+        ? missed.label
+        : "The password does not meet the requirements.";
+    // A disabled input reports no message at all, so there is nothing to compare with.
+    const ours =
+      refusal.current && (!node.willValidate || node.validationMessage === refusal.current);
+    if (message || ours) node.setCustomValidity(message);
+    refusal.current = message;
+  }
+
+  useImperativeHandle(ref, () => input.current as HTMLInputElement, [metered]);
+
+  // Covers a controlled value and rules that change. Typing is covered by onChange.
+  useEffect(() => {
+    if (input.current) validate(input.current);
+  });
 
   // A form reset restores an uncontrolled input without a change event.
+  const resettable = useRef(() => {});
+  resettable.current = () => {
+    const node = input.current;
+    if (!node) return;
+    validate(node);
+    setTyped(node.value);
+  };
   useEffect(() => {
-    if (!metered) return;
+    let timer: number | undefined;
     function reset(event: Event) {
-      if (root.current && (event.target as Node).contains(root.current))
-        setTyped(String(props.defaultValue ?? ""));
+      // The value is only restored after the event, and not at all if it is cancelled.
+      if (input.current && event.target === input.current.form)
+        timer = window.setTimeout(() => resettable.current());
     }
     document.addEventListener("reset", reset);
-    return () => document.removeEventListener("reset", reset);
-  }, [metered, props.defaultValue]);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("reset", reset);
+    };
+  }, []);
 
   const shared = {
     autoComplete: strength || policy ? "new-password" : "current-password",
     ...props,
-    ...(policy && { passwordrules: attribute, minLength: policy.minLength ?? 8 }),
+    ...(policy && { passwordrules: attribute }),
+    ref: input,
+    onChange: (event: ChangeEvent<HTMLInputElement>) => {
+      validate(event.target);
+      setTyped(event.target.value);
+      setDismissed(false);
+      props.onChange?.(event);
+    },
     type: visible ? "text" : "password",
     endAdornment: (
       <button
@@ -80,15 +151,12 @@ export function PasswordField({ strength, passwordRules: policy, ...rest }: Pass
   };
   if (!strength) return <TextField {...shared} />;
 
-  const { mode = "inline", ...meter } = strength === true ? {} : strength;
   const popover = mode === "popover";
   const value = props.value === undefined ? typed : String(props.value);
-  const rules = meter.rules ?? passwordRules(policy);
   const panel = <PasswordStrength {...meter} rules={rules} value={value} rulesId={rulesId} />;
 
   return (
     <div
-      ref={root}
       className={cn("lafke-password relative flex flex-col gap-3 group/password", props.className)}
       onBlur={(event: FocusEvent<HTMLDivElement>) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setDismissed(false);
@@ -101,11 +169,6 @@ export function PasswordField({ strength, passwordRules: policy, ...rest }: Pass
           props["aria-describedby"],
           meter.showRules === false ? undefined : rulesId,
         )}
-        onChange={(event: ChangeEvent<HTMLInputElement>) => {
-          setTyped(event.target.value);
-          setDismissed(false);
-          props.onChange?.(event);
-        }}
         onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
           props.onKeyDown?.(event);
           if (!popover || dismissed || event.key !== "Escape") return;

@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { createRef } from "react";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   PasswordField,
   passwordRules,
@@ -7,6 +8,8 @@ import {
   passwordStrength,
   type PasswordPolicy,
 } from "../..";
+
+afterEach(cleanup);
 
 describe("passwordRulesAttribute", () => {
   it("writes the default policy", () => {
@@ -66,7 +69,8 @@ describe("PasswordField passwordRules", () => {
     );
     const input = screen.getByLabelText("Password");
     expect(input.getAttribute("passwordrules")).toBe("minlength: 14; allowed: ascii-printable;");
-    expect(input.getAttribute("minlength")).toBe("14");
+    // Native limits count UTF-16 units and truncate, so the rules are checked instead.
+    expect(input.hasAttribute("minlength")).toBe(false);
     expect(input.getAttribute("autocomplete")).toBe("new-password");
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
   });
@@ -75,5 +79,94 @@ describe("PasswordField passwordRules", () => {
     const raw = { passwordrules: "maxlength: 4;", PasswordRules: "maxlength: 4;" };
     render(<PasswordField label="Password" {...raw} />);
     expect(screen.getByLabelText("Password").hasAttribute("passwordrules")).toBe(false);
+  });
+
+  const input = () => screen.getByLabelText<HTMLInputElement>("Password");
+  const type = (value: string) => fireEvent.change(input(), { target: { value } });
+
+  it("refuses what the checklist refuses, counting characters", () => {
+    render(
+      <PasswordField label="Password" passwordRules={{ maxLength: 64, required: [] }} strength />,
+    );
+    // Eight UTF-16 units, but four characters.
+    type("🔑🔑🔑🔑");
+    expect(input().validationMessage).toBe("At least 8 characters");
+    type("🔑🔑🔑🔑🔑🔑🔑🔑");
+    expect(input().checkValidity()).toBe(true);
+    type("a".repeat(65));
+    expect(input().value).toHaveLength(65);
+    expect(input().validationMessage).toBe("At most 64 characters");
+    type("");
+    expect(input().checkValidity()).toBe(true);
+  });
+
+  it("checks without a checklist and drops other length limits", () => {
+    render(
+      <PasswordField
+        label="Password"
+        passwordRules={{ minLength: 12, required: [] }}
+        minLength={4}
+        maxLength={10}
+        defaultValue="short"
+      />,
+    );
+    expect(input().hasAttribute("minlength")).toBe(false);
+    expect(input().hasAttribute("maxlength")).toBe(false);
+    expect(input().validationMessage).toBe("At least 12 characters");
+  });
+
+  it("adds rules to the policy without replacing its checks", () => {
+    const rules = [
+      { id: "length", label: "Twelve or more", test: () => true },
+      { id: "name", label: "Not the product name", test: (v: string) => !v.includes("lafke") },
+    ];
+    render(
+      <PasswordField
+        label="Password"
+        passwordRules={{ minLength: 12, required: [] }}
+        strength={{ rules }}
+      />,
+    );
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(screen.getByText("Twelve or more")).toBeTruthy();
+    type("short");
+    expect(input().validationMessage).toBe("Twelve or more");
+    type("lafke-lafke-lafke");
+    expect(input().validationMessage).toBe("Not the product name");
+  });
+
+  it("follows a form reset and leaves the application's own message", async () => {
+    const ref = createRef<HTMLInputElement>();
+    render(
+      <form>
+        <PasswordField ref={ref} label="Password" strength />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    expect(ref.current).toBe(input());
+    type("abc");
+    expect(input().checkValidity()).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    await waitFor(() => expect(input().checkValidity()).toBe(true));
+    ref.current!.setCustomValidity("The passwords differ.");
+    type("Abcdef1!");
+    expect(input().validationMessage).toBe("The passwords differ.");
+  });
+
+  it("does not stay invalid after a value was replaced while disabled", () => {
+    const field = (value: string, disabled: boolean) => (
+      <PasswordField
+        label="Password"
+        passwordRules={{ required: [] }}
+        value={value}
+        disabled={disabled}
+        onChange={() => {}}
+      />
+    );
+    const { rerender } = render(field("short", false));
+    rerender(field("short", true));
+    rerender(field("long enough", true));
+    rerender(field("long enough", false));
+    expect(input().validationMessage).toBe("");
   });
 });

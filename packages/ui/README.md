@@ -187,7 +187,9 @@ It shows whether requirements are met, not how hard a password is to guess: `Pas
 
 ### Password rules
 
-`passwordRules` takes a policy object. It sets the [`passwordrules`](https://developer.apple.com/password-rules/) attribute that password managers read, the input's minimum length and the checklist. A rules string is not accepted.
+`passwordRules` takes a policy object. It sets the [`passwordrules`](https://developer.apple.com/password-rules/) attribute that password managers read, and it is checked in the browser and shown by `strength`. A rules string is not accepted.
+
+With `passwordRules` or `strength`, a value that misses a requirement makes the input invalid, so its form does not submit unless it has `noValidate`. Lengths count Unicode code points. `passwordRules` sets no `minlength` or `maxlength` and drops ones you pass, because those count UTF-16 units and silently cut a long paste short.
 
 ```tsx
 <PasswordField
@@ -205,7 +207,7 @@ It shows whether requirements are met, not how hard a password is to guess: `Pas
 | `allowed`        | Limits passwords to these and the required characters, at least 26 different in all |
 | `maxConsecutive` | How many times one character may repeat in a row                                    |
 
-An invalid or weaker policy throws, because password managers would otherwise ignore the mistake silently. Do not build a policy from input that a user controls. Classes are ASCII, and `special` includes the space. `passwordRules(policy)` returns the checklist, so `strength.rules` can add `{ id, label, test }` objects to it, and `passwordStrength(value, rules)` runs the same check for form validation. `passwordRulesAttribute(policy)` builds the attribute for other inputs. All of this is guidance in the browser, so validate passwords on the server.
+An invalid or weaker policy throws, because password managers would otherwise ignore the mistake silently. Do not build a policy from input that a user controls. Classes are ASCII, and `special` includes the space. `strength.rules` adds `{ id, label, test }` objects to the policy's checklist; one with the id of a policy rule only changes its label. Without a policy it replaces the default rules. `passwordRulesAttribute(policy)` builds the attribute for other inputs. The browser check can be bypassed, so validate on the server too. In JavaScript, `passwordStrength(value, passwordRules(policy)).complete` runs the same check there; elsewhere, count code points and do not truncate. Add your own rules to that array.
 
 The default rules do not follow [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), which says not to require character classes, asks for at least 15 characters when the password is the only factor, and for a blocklist of common and leaked passwords. For such a sign-up use `passwordRules={{ minLength: 15, required: [] }}` and check the blocklist on the server.
 
