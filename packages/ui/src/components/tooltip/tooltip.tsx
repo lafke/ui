@@ -11,6 +11,8 @@ export interface TooltipProps {
   tone?: "dark" | "light";
   open?: boolean;
   defaultOpen?: boolean;
+  /** Keeps the tooltip closed without taking the trigger out and in again. */
+  disabled?: boolean;
 }
 
 export function Tooltip({
