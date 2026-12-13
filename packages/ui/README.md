@@ -166,3 +166,7 @@ Pass `items` with `href`, `label` and a Lucide `icon`. Set `current` to the acti
 ## AppShell
 
 Use `AppShell` as the top-level layout. Pass Sidebar props to `navigation`, a page title to `header` and page content as children. Below 48rem, navigation opens in a Drawer and closes on link selection or Escape. The shell already includes a main landmark.
+
+## Calendar and DatePickerField
+
+Tab reaches one day in the grid. Arrow keys move by day and week, Home and End go to the start and end of the week, Page Up and Page Down change the month, and Shift with them changes the year. `DatePickerField` opens a dialog on the selected day, or today. Tab stays inside it, and Escape or a choice returns focus to the field.

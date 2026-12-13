@@ -7,7 +7,7 @@ import {
 } from "../../utils/slots";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 import { CalendarDays } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Calendar } from "../calendar";
 import { Field } from "../field";
 
@@ -43,6 +43,7 @@ export function DatePickerField({
   const [inner, setInner] = useState<Date | null>(defaultValue);
   const [open, setOpen] = useState(false);
   const current = value === undefined ? inner : value;
+  const popupRef = useRef<HTMLDivElement>(null);
   return (
     <Field
       label={label}
@@ -54,16 +55,18 @@ export function DatePickerField({
       className={className}
     >
       {({ id: triggerId, labelId, describedBy, invalid }) => (
-        <BasePopover.Root open={open} onOpenChange={setOpen}>
+        <BasePopover.Root open={open} onOpenChange={setOpen} modal="trap-focus">
           <BasePopover.Trigger
             id={triggerId}
             className={cn(controlClasses, "lafke-date__trigger justify-between cursor-pointer")}
             disabled={disabled}
-            aria-labelledby={labelId}
+            // The value is part of the name, so it is announced with the label.
+            aria-labelledby={`${labelId} ${triggerId}-value`}
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
           >
             <span
+              id={`${triggerId}-value`}
               className="lafke-date__text data-[placeholder]:text-lafke-muted"
               data-placeholder={current ? undefined : ""}
             >
@@ -76,8 +79,15 @@ export function DatePickerField({
           <BasePopover.Portal>
             <BasePopover.Positioner sideOffset={4} align="start" className={popupPositionerClasses}>
               <BasePopover.Popup
+                ref={popupRef}
+                aria-label="Choose date"
+                aria-modal="true"
+                // Start on the selected day, or today, instead of the first button.
+                initialFocus={() =>
+                  popupRef.current?.querySelector<HTMLElement>('[role="gridcell"][tabindex="0"]')
+                }
                 className={cn(
-                  "lafke-date__popup max-w-(--available-width) max-h-(--available-height) overflow-auto shadow-(--lafke-shadow-lg) rounded-md outline-none",
+                  "lafke-date__popup relative max-w-(--available-width) max-h-(--available-height) overflow-auto shadow-(--lafke-shadow-lg) rounded-md outline-none",
                   popupMotion,
                 )}
               >
@@ -91,6 +101,10 @@ export function DatePickerField({
                     if (date) setOpen(false);
                   }}
                 />
+                {/* Focus is only trapped with a close part. It shows once focus reaches it. */}
+                <BasePopover.Close className="lafke-date__close absolute bottom-3.25 left-1/2 -translate-x-1/2 h-7 pointer-coarse:h-10 px-2 py-0 border-0 rounded-sm bg-lafke-surface text-lafke-primary font-lafke-sans text-xs cursor-pointer opacity-0 pointer-events-none focus:opacity-100 focus:pointer-events-auto focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1">
+                  Close
+                </BasePopover.Close>
               </BasePopover.Popup>
             </BasePopover.Positioner>
           </BasePopover.Portal>
