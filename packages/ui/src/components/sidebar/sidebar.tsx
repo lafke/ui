@@ -2,6 +2,9 @@ import { PanelLeftClose, PanelLeftOpen, type LucideIcon } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { IconButton } from "../icon-button";
 import { cn } from "../../utils/cn";
+
+const labelMotion =
+  "truncate transition-opacity duration-150 ease-in-out motion-reduce:transition-none group-data-collapsed/sidebar:opacity-0";
 export interface SidebarItem {
   label: string;
   href: string;
@@ -40,25 +43,24 @@ export function Sidebar({
       aria-label={label}
       data-collapsed={compact ? "" : undefined}
       className={cn(
-        "lafke-sidebar flex flex-col gap-1 box-border w-60 max-w-full p-3 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans text-sm data-collapsed:w-17",
+        "lafke-sidebar group/sidebar flex flex-col gap-1 box-border w-60 max-w-full p-3 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans text-sm data-collapsed:w-17",
+        "transition-[width] duration-200 ease-in-out motion-reduce:transition-none",
         className,
       )}
     >
       {(heading != null || collapsible) && (
-        <div
-          className={cn(
-            "lafke-sidebar__heading flex items-center gap-2 mb-2 font-semibold",
-            compact ? "justify-center" : "pl-3",
-          )}
-        >
-          {!compact && (
-            <div className="lafke-sidebar__title flex-1 min-w-0 truncate">{heading}</div>
-          )}
+        <div className="lafke-sidebar__heading flex items-center mb-2 font-semibold">
+          <div
+            aria-hidden={compact}
+            className={cn("lafke-sidebar__title min-w-0 flex-1", labelMotion)}
+          >
+            <span className="lafke-sidebar__heading-text pl-3">{heading}</span>
+          </div>
           {collapsible && (
             <IconButton
               tone="secondary"
               size="small"
-              className="border-transparent"
+              className="flex-none border-transparent transition-[margin,background-color] duration-200 ease-in-out motion-reduce:transition-none group-data-collapsed/sidebar:mr-1.25"
               aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
               aria-expanded={!compact}
               onClick={() => {
@@ -86,12 +88,14 @@ export function Sidebar({
             className={cn(
               "lafke-sidebar__link flex items-center gap-3 min-h-10 rounded-md text-lafke-default no-underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
               "aria-[current=page]:bg-lafke-brand-50 aria-[current=page]:text-lafke-primary aria-[current=page]:font-medium",
-              compact ? "justify-center" : "px-3",
+              "px-3 overflow-hidden transition-colors duration-150 ease-in-out motion-reduce:transition-none",
               item.disabled ? "text-lafke-disabled cursor-not-allowed" : "hover:bg-lafke-brand-50",
             )}
           >
             <Icon className="lafke-sidebar__icon flex-none" size={18} aria-hidden="true" />
-            {!compact && <span className="lafke-sidebar__label truncate">{item.label}</span>}
+            <span aria-hidden={compact} className={cn("lafke-sidebar__label", labelMotion)}>
+              {item.label}
+            </span>
           </a>
         );
       })}
