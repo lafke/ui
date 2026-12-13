@@ -22,6 +22,7 @@ export function ListItem({
   loading,
   className,
   type = "button",
+  onClick,
   ...props
 }: ListItemProps) {
   const lead = typeof leading === "string" ? initials(leading) : leading;
@@ -39,6 +40,8 @@ export function ListItem({
       aria-current={selected || undefined}
       aria-busy={loading || undefined}
       data-selected={selected ? "" : undefined}
+      // As with Button: there is nothing to act on until it has loaded.
+      onClick={loading ? (event) => event.preventDefault() : onClick}
       {...props}
     >
       <span
