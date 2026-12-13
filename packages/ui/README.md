@@ -68,7 +68,8 @@ for triage and FindingCard for details. See Product → Workspace in Storybook f
 Use Inter Variable with `text-2xl font-semibold tracking-tight` for page headings,
 `text-base font-semibold` or `text-lg font-semibold` for sections, `text-sm` for body
 copy and `text-xs text-lafke-muted` for supporting information. Use `text-3xl font-semibold
-tabular-nums` for metrics. Reserve IBM Plex Mono for code, paths and identifiers.
+proportional-nums` for the main statistic and `tabular-nums` for changes and table values.
+Reserve IBM Plex Mono for code, paths and identifiers.
 
 Anchored popups use the origin supplied by Base UI. Dialogs, menus and popovers
 fade and scale over 150ms. Tooltip and HoverCard also move toward the trigger.

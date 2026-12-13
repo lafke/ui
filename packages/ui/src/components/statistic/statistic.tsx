@@ -36,7 +36,7 @@ export function Statistic({
     >
       <p className="lafke-stat__label m-0 text-lafke-muted text-xs">{label}</p>
       <div className="lafke-stat__row flex items-center gap-2 flex-wrap mt-1">
-        <p className="lafke-stat__value m-0 text-3xl font-semibold tabular-nums tracking-tight">
+        <p className="lafke-stat__value m-0 text-3xl font-semibold proportional-nums tracking-tight">
           {value}
         </p>
         {change ? (
