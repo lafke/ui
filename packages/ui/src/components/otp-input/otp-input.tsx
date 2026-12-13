@@ -19,6 +19,11 @@ export interface OtpInputProps extends Omit<
   length?: number;
   description?: ReactNode;
   error?: ReactNode;
+  /**
+   * While the code has an error, Backspace or Delete in the last cell empties every cell and
+   * moves to the first one. It does nothing else without an error or in the other cells.
+   */
+  clearAllOnDelete?: boolean;
   id?: string;
   className?: string;
 }
@@ -28,6 +33,7 @@ export function OtpInput({
   length = 6,
   description,
   error,
+  clearAllOnDelete = false,
   id,
   className,
   disabled,
@@ -59,6 +65,13 @@ export function OtpInput({
               className={cellClasses}
               aria-label={`Digit ${index + 1} of ${length}`}
               aria-invalid={invalid || undefined}
+              onKeyDown={(event) => {
+                if (!clearAllOnDelete || !invalid || index !== length - 1) return;
+                if (event.key !== "Backspace" && event.key !== "Delete") return;
+                // Base UI empties the field on Ctrl+Backspace and runs after this handler, so
+                // it reads the key press as that one and reports the change as usual.
+                Object.assign(event, { key: "Backspace", ctrlKey: true, altKey: false });
+              }}
             />
           ))}
         </BaseOtpField.Root>
