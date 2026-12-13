@@ -4,8 +4,8 @@ import type { ComponentProps, ReactNode } from "react";
 import { Field } from "../field";
 
 const cellClasses = cn(
-  "lafke-otp__cell box-border w-10 h-11 p-0 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-base text-center appearance-none shadow-none",
-  "enabled:hover:border-lafke-primary disabled:bg-lafke-surface-muted disabled:border-lafke-line disabled:cursor-not-allowed",
+  "lafke-otp__cell box-border size-(--lafke-control-md) min-w-0 tabular-nums p-0 border border-solid border-lafke-control-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-base text-center appearance-none shadow-none",
+  "enabled:hover:border-lafke-line-hover disabled:bg-lafke-surface-disabled disabled:border-lafke-line disabled:cursor-not-allowed",
   "focus:border-lafke-line focus:outline-2 focus:outline-solid focus:outline-lafke-focus focus:outline-offset-1",
   "aria-invalid:border-lafke-danger",
 );

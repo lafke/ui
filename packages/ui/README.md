@@ -60,10 +60,15 @@ from the host if you want the Storybook fonts.
 
 ## Shadows and motion
 
-Use `shadow-(--lafke-shadow-md)` for interactive card hover, `shadow-(--lafke-shadow-lg)`
-for floating panels and toasts, and `shadow-(--lafke-shadow-xl)` for drawers.
-The switch thumb uses `shadow-(--lafke-shadow-thumb)`. These values keep the Lafke
-shadow colors and geometry without changing the host's Tailwind shadow scale.
+Reserve shadows for layers. Use `shadow-(--lafke-shadow-lg)` for floating panels and
+toasts and `shadow-(--lafke-shadow-xl)` for drawers. Use a surface change on card hover.
+Group related rows without gaps and use a single divider between items. Use FindingRow
+for triage and FindingCard for details. See Product → Workspace in Storybook for six examples.
+
+Use Inter Variable with `text-2xl font-semibold tracking-tight` for page headings,
+`text-base font-semibold` or `text-lg font-semibold` for sections, `text-sm` for body
+copy and `text-xs text-lafke-muted` for supporting information. Use `text-3xl font-semibold
+tabular-nums` for metrics. Reserve IBM Plex Mono for code, paths and identifiers.
 
 Anchored popups use the origin supplied by Base UI. Dialogs, menus and popovers
 fade and scale over 150ms. Tooltip and HoverCard also move toward the trigger.

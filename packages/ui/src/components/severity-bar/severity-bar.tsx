@@ -3,7 +3,7 @@ import { cn } from "../../utils/cn";
 
 const levels = ["critical", "high", "moderate", "low", "unreviewed"] as const;
 const colors = {
-  critical: "bg-lafke-danger-hover",
+  critical: "bg-lafke-critical",
   high: "bg-lafke-danger",
   moderate: "bg-lafke-warning-solid",
   low: "bg-lafke-info",

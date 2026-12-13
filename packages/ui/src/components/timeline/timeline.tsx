@@ -4,7 +4,7 @@ import { cn } from "../../utils/cn";
 
 const markerClasses = cn(
   "lafke-timeline__marker inline-flex flex-none items-center justify-center box-border size-5 mt-px border-2 border-solid border-lafke-primary rounded-full bg-lafke-primary text-lafke-on-primary text-xs",
-  "leading-[normal] font-semibold group-data-[status=current]/event:bg-lafke-surface",
+  "leading-none font-semibold group-data-[status=current]/event:bg-lafke-surface",
   "group-data-[status=pending]/event:bg-lafke-surface group-data-[status=pending]/event:border-lafke-line",
   "group-data-[status=error]/event:border-lafke-danger group-data-[status=error]/event:bg-lafke-danger",
 );

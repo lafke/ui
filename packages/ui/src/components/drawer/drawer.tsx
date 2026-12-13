@@ -35,7 +35,7 @@ const sides = {
   bottom: {
     viewport: "items-end justify-center",
     popup:
-      "w-[min(520px,100vw)] max-h-[calc(80vh+var(--bleed))] -mb-(--bleed) rounded-t-lg [--exit:0_calc(100%-var(--bleed)+var(--spacing)*0.5)]",
+      "w-[min(520px,100vw)] max-h-[calc(80vh+var(--bleed))] -mb-(--bleed) rounded-t-md [--exit:0_calc(100%-var(--bleed)+var(--spacing)*0.5)]",
     content: "pt-2 pb-[calc(var(--spacing)*6+var(--bleed))]",
   },
 } satisfies Record<
@@ -94,11 +94,11 @@ export function Drawer({
               className={cn("lafke-drawer__content flex flex-1 flex-col p-6", sides[side].content)}
             >
               <header className="lafke-drawer__header flex items-center justify-between">
-                <BaseDrawer.Title className="lafke-drawer__title m-0 text-xl font-medium">
+                <BaseDrawer.Title className="lafke-drawer__title m-0 text-lg font-semibold tracking-tight">
                   {title}
                 </BaseDrawer.Title>
                 <BaseDrawer.Close
-                  className="lafke-drawer__close inline-flex p-1 border-0 rounded-sm bg-transparent text-lafke-brand-900 cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus"
+                  className="lafke-drawer__close inline-flex p-1 border-0 rounded-sm bg-transparent text-lafke-default cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus"
                   aria-label="Close"
                 >
                   <X size={16} aria-hidden="true" />

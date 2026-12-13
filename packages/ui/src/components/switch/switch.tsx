@@ -3,10 +3,10 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
 const trackClasses = cn(
-  "lafke-switch__track inline-flex flex-none items-center box-border w-10 h-6 m-0 p-[3px] border border-solid border-transparent rounded-xl bg-lafke-line",
-  "[cursor:inherit] transition-[background-color] duration-150 ease-in-out hover:bg-lafke-disabled",
+  "lafke-switch__track inline-flex flex-none items-center box-border w-10 h-6 m-0 p-[3px] border border-solid border-transparent rounded-full bg-lafke-control-line",
+  "[cursor:inherit] transition-[background-color] duration-150 ease-in-out not-data-disabled:not-data-checked:hover:bg-lafke-line-hover",
   "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
-  "data-[checked]:bg-lafke-primary data-[disabled]:bg-lafke-surface-muted group/track",
+  "data-[checked]:bg-lafke-primary data-[disabled]:bg-lafke-surface-disabled group/track",
   "group-data-invalid/switch:border-lafke-danger",
 );
 
@@ -26,7 +26,7 @@ export function Switch({ label, error, className, ...props }: SwitchProps) {
       data-disabled={props.disabled ? "" : undefined}
     >
       <BaseSwitch.Root className={trackClasses} aria-invalid={error || undefined} {...props}>
-        <BaseSwitch.Thumb className="lafke-switch__thumb size-4 rounded-full bg-lafke-on-primary shadow-(--lafke-shadow-thumb) data-checked:translate-x-4 transition-[translate] motion-reduce:transition-none duration-150 ease-in-out group-data-disabled/track:bg-lafke-disabled" />
+        <BaseSwitch.Thumb className="lafke-switch__thumb size-4 rounded-full bg-lafke-on-primary data-checked:translate-x-4 transition-[translate] motion-reduce:transition-none duration-150 ease-in-out group-data-disabled/track:bg-lafke-disabled" />
       </BaseSwitch.Root>
       <span>{label}</span>
     </label>

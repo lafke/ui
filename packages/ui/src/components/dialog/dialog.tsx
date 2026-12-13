@@ -44,7 +44,7 @@ export function Dialog({
         <BaseDialog.Popup className={dialogClasses}>
           <BaseDialog.Title className={dialogTitleClasses}>{title}</BaseDialog.Title>
           <BaseDialog.Close
-            className="lafke-dialog__close absolute top-6.5 right-6 inline-flex items-center justify-center size-6 p-0 border-0 rounded-sm bg-transparent text-lafke-brand-900 cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1"
+            className="lafke-dialog__close absolute top-6.5 right-6 inline-flex items-center justify-center size-6 p-0 border-0 rounded-sm bg-transparent text-lafke-default cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1"
             aria-label="Close"
           >
             <X size={14} aria-hidden="true" />

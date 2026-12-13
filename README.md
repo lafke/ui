@@ -8,6 +8,11 @@ A shared design system and reusable UI components for Lafke products.
 | [`@lafke/ui`](packages/ui)         | React 19 components. Tailwind v4 and standalone CSS.      |
 | [`apps/storybook`](apps/storybook) | Component catalog and visual reference.                   |
 
+Storybook → Product → Workspace shows the security dashboard, findings list, advisory details,
+package details, project settings and scan results. Use these examples for layout, density and
+navigation. The [token reference](packages/tokens/README.md) covers state colors and control
+sizes, and the [UI guide](packages/ui/README.md) covers typography and composition.
+
 ## Use
 
 ```bash

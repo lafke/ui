@@ -23,7 +23,7 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "lafke-empty flex flex-col items-center gap-2 box-border py-8 px-6 rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans text-center",
+        "lafke-empty flex flex-col items-center gap-2 box-border py-8 px-6 text-lafke-default font-lafke-sans text-center",
         className,
       )}
       data-tone={tone}
@@ -32,13 +32,13 @@ export function EmptyState({
       <span
         className={cn(
           "lafke-empty__icon inline-flex",
-          tone === "error" ? "text-lafke-danger" : "text-lafke-primary",
+          tone === "error" ? "text-lafke-danger" : "text-lafke-muted",
         )}
         aria-hidden="true"
       >
-        {icon ?? <FileText size={32} strokeWidth={1.5} />}
+        {icon ?? <FileText size={24} strokeWidth={1.5} />}
       </span>
-      <p className="lafke-empty__title m-0 mt-2 text-base font-medium">{title}</p>
+      <p className="lafke-empty__title m-0 mt-2 text-base font-semibold">{title}</p>
       {description ? (
         <p className="lafke-empty__description m-0 text-lafke-muted text-sm">{description}</p>
       ) : null}

@@ -34,14 +34,14 @@ export function Banner({
     <div
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "lafke-banner flex items-start gap-3 box-border py-3.5 px-4 rounded-lg font-lafke-sans",
+        "lafke-banner flex items-start gap-2 box-border py-3 px-4 rounded-md font-lafke-sans",
         feedbackTones[tone],
         className,
       )}
       data-tone={tone}
       {...props}
     >
-      <Icon className="lafke-banner__icon flex-none" size={20} aria-hidden="true" />
+      <Icon className="lafke-banner__icon flex-none mt-px" size={18} aria-hidden="true" />
       <div className="lafke-banner__body flex-1 min-w-0">
         <p className="lafke-banner__title m-0 text-sm">{title}</p>
         {action ? (

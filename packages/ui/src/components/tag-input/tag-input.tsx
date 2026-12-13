@@ -56,7 +56,7 @@ export function TagInput({
           className={cn(
             controlClasses,
             "lafke-tag-input flex-wrap gap-1.5 cursor-text",
-            tags.length > 0 && "py-1.5",
+            tags.length > 0 && "py-1",
           )}
           onClick={(event) => {
             if (event.target === event.currentTarget) input.current?.focus();
@@ -65,7 +65,7 @@ export function TagInput({
           {tags.map((tag, index) => (
             <span
               key={index}
-              className="lafke-tag-input__tag inline-flex max-w-full items-center gap-2 min-h-7 pl-2.5 pr-2 box-border rounded-sm bg-lafke-brand-50 text-lafke-primary text-xs group-data-disabled/field:text-lafke-disabled"
+              className="lafke-tag-input__tag inline-flex max-w-full items-center gap-2 min-h-6 pl-2.5 pr-2 box-border rounded-sm bg-lafke-surface-muted text-lafke-default text-xs group-data-disabled/field:text-lafke-disabled"
             >
               <span className="lafke-tag-input__text min-w-0 wrap-anywhere">{tag}</span>
               {name && <input type="hidden" name={name} value={tag} disabled={field.disabled} />}
@@ -86,7 +86,7 @@ export function TagInput({
             className={cn(
               controlInputClasses,
               "lafke-tag-input__input",
-              tags.length > 0 && "min-w-15 h-7",
+              tags.length > 0 && "min-w-15 h-6",
             )}
             disabled={field.disabled}
             required={field.required && !tags.length}

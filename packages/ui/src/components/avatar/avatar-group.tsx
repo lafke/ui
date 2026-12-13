@@ -33,7 +33,7 @@ export function AvatarGroup({
       {rest > 0 ? (
         <span
           className={cn(
-            "lafke-avatar-group__more relative inline-flex items-center justify-center box-border border border-solid border-lafke-surface rounded-full bg-lafke-brand-950 text-lafke-on-primary font-lafke-sans font-medium text-xs",
+            "lafke-avatar-group__more relative inline-flex items-center justify-center box-border border border-solid border-lafke-surface rounded-full bg-lafke-inverse text-lafke-on-primary font-lafke-sans font-medium text-xs",
             avatarSizes[size],
           )}
           data-size={size}

@@ -124,7 +124,7 @@ export const Panning: Story = {
     ),
   ],
   args: {
-    className: "rounded-lg border border-solid border-lafke-line",
+    className: "rounded-md border border-solid border-lafke-line",
     children: (
       <>
         {source}

@@ -32,7 +32,7 @@ export function Stepper({ steps, current, errorAt, className }: StepperProps) {
           >
             <span
               className={cn(
-                "lafke-stepper__marker relative z-1 inline-flex flex-none items-center justify-center box-border size-8 border border-solid border-transparent rounded-full bg-lafke-brand-50 text-lafke-muted text-sm",
+                "lafke-stepper__marker relative z-1 inline-flex flex-none items-center justify-center box-border size-8 border border-solid border-transparent rounded-full bg-lafke-canvas text-lafke-muted text-sm",
                 (status === "current" || status === "complete") &&
                   "border-lafke-primary bg-lafke-primary text-lafke-on-primary",
                 status === "error" && "border-lafke-danger bg-lafke-surface text-lafke-danger",
@@ -46,7 +46,7 @@ export function Stepper({ steps, current, errorAt, className }: StepperProps) {
                 index + 1
               )}
             </span>
-            <span className="lafke-stepper__label flex justify-center w-8 text-lafke-muted text-sm whitespace-nowrap group-first/step:justify-start group-[:last-child:not(:first-child)]/step:justify-end group-data-[status=current]/step:text-lafke-primary group-data-[status=error]/step:text-lafke-primary">
+            <span className="lafke-stepper__label flex justify-center w-8 text-lafke-muted text-sm whitespace-nowrap group-first/step:justify-start group-[:last-child:not(:first-child)]/step:justify-end group-data-[status=current]/step:text-lafke-primary group-data-[status=error]/step:text-lafke-danger">
               {label}
               {status === "error" ? (
                 <span className="lafke-stepper__sr absolute size-px overflow-hidden [clip-path:inset(50%)]">

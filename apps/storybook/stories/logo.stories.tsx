@@ -41,7 +41,7 @@ export const Compare: Story = {
               width: 280,
               height: 200,
               border: "1px dashed var(--lafke-border)",
-              background: "var(--lafke-brand-50)",
+              background: "var(--lafke-canvas)",
             }}
           >
             <Logo {...args} variant={variant} width={200} />

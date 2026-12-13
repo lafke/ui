@@ -48,13 +48,13 @@ export function ResizablePanels({
     <div
       ref={root}
       className={cn(
-        "lafke-panels flex overflow-hidden box-border h-[200px] border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm data-[orientation=vertical]:flex-col",
+        "lafke-panels flex overflow-hidden box-border h-[200px] border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm data-[orientation=vertical]:flex-col",
         className,
       )}
       data-orientation={orientation}
     >
       <div
-        className={cn(panelsPanelClasses, "lafke-panels__panel--first flex-none bg-lafke-brand-50")}
+        className={cn(panelsPanelClasses, "lafke-panels__panel--first flex-none bg-lafke-canvas")}
         style={{ flexBasis: `${size}%` }}
       >
         {first}

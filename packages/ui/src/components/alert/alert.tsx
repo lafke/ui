@@ -32,18 +32,18 @@ export function Alert({
     <div
       role={tone === "error" || tone === "warning" ? "alert" : "status"}
       className={cn(
-        "lafke-alert flex items-start gap-3 box-border p-4 rounded-lg font-lafke-sans",
+        "lafke-alert flex items-start gap-2 box-border px-4 py-3 rounded-md font-lafke-sans",
         feedbackTones[tone],
         className,
       )}
       data-tone={tone}
       {...props}
     >
-      <Icon className="lafke-alert__icon flex-none mt-0" size={20} aria-hidden="true" />
+      <Icon className="lafke-alert__icon flex-none mt-px" size={18} aria-hidden="true" />
       <div className="lafke-alert__body flex-1 min-w-0">
         <p className="lafke-alert__title m-0 text-sm font-medium">{title}</p>
         {children ? (
-          <div className="lafke-alert__text mt-2 text-lafke-default text-sm">{children}</div>
+          <div className="lafke-alert__text mt-1 text-lafke-default text-sm">{children}</div>
         ) : null}
       </div>
       {onDismiss ? (

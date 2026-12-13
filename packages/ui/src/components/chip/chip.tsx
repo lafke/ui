@@ -24,11 +24,11 @@ export function Chip({
       <button
         type={type}
         className={cn(
-          "lafke-chip inline-flex items-center box-border h-8 py-0 px-3.5 border border-solid border-lafke-line rounded-2xl bg-lafke-surface text-lafke-primary font-lafke-sans font-normal text-sm cursor-pointer",
+          "lafke-chip inline-flex items-center box-border h-8 py-0 px-3.5 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer",
           "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
           "data-[selected]:border-lafke-primary data-[selected]:bg-lafke-primary data-[selected]:text-lafke-on-primary",
-          "disabled:bg-lafke-surface-muted disabled:text-lafke-disabled disabled:cursor-not-allowed peer",
-          "enabled:not-data-selected:hover:bg-lafke-brand-50 enabled:data-selected:hover:border-lafke-primary-hover enabled:data-selected:hover:bg-lafke-primary-hover",
+          "disabled:bg-lafke-surface-disabled disabled:text-lafke-disabled disabled:cursor-not-allowed peer",
+          "enabled:not-data-selected:hover:bg-lafke-surface-hover enabled:data-selected:hover:border-lafke-primary-hover enabled:data-selected:hover:bg-lafke-primary-hover",
           onRemove && "pr-8.5",
           className,
         )}
@@ -41,7 +41,7 @@ export function Chip({
       {onRemove ? (
         <button
           type="button"
-          className="lafke-chip__remove absolute right-2.5 inline-flex p-0 border-0 bg-transparent text-lafke-primary cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:rounded-full peer-data-selected:text-lafke-on-primary"
+          className="lafke-chip__remove absolute right-2.5 inline-flex p-0 border-0 bg-transparent text-lafke-default cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:rounded-full peer-data-selected:text-lafke-on-primary"
           aria-label={`Remove ${typeof children === "string" ? children : "chip"}`}
           disabled={props.disabled}
           onClick={onRemove}

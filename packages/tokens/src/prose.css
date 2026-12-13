@@ -15,7 +15,7 @@
 @import "./variables.css";
 
 .lafke-prose {
-  color: var(--lafke-brand-900);
+  color: var(--lafke-text);
   font-family: var(--lafke-font-sans);
   font-size: var(--lafke-text-base);
   line-height: calc(var(--lafke-spacing) * 7);
@@ -38,8 +38,8 @@
 
 /* Headings */
 .lafke-prose > :is(h1, h2, h3, h4) {
-  color: var(--lafke-brand-950);
-  font-weight: 500;
+  color: var(--lafke-text);
+  font-weight: 600;
   scroll-margin-top: calc(var(--lafke-spacing) * 28);
 }
 .lafke-prose > h1 {
@@ -95,16 +95,16 @@
   font-weight: 500;
 }
 .lafke-prose :is(p, ul, ol, blockquote, table, h1, h2, h3, h4) a {
-  color: var(--lafke-brand-600);
+  color: var(--lafke-primary);
   text-decoration: underline;
   text-decoration-skip-ink: none;
   text-underline-offset: 4px;
 }
 .lafke-prose :is(p, ul, ol, blockquote, table, h1, h2, h3, h4) a:hover {
-  color: var(--lafke-brand-700);
+  color: var(--lafke-primary-hover);
 }
 .lafke-prose :is(p, ul, ol, blockquote, table, h1, h2, h3, h4) code {
-  color: var(--lafke-brand-600);
+  color: var(--lafke-text);
   font-family: var(--lafke-font-mono);
   font-size: 0.875em;
   overflow-wrap: anywhere;
@@ -116,7 +116,7 @@
   padding: 1px calc(var(--lafke-spacing) * 1.5);
   border: 1px solid var(--lafke-border);
   border-radius: var(--lafke-radius-sm);
-  background: var(--lafke-brand-50);
+  background: var(--lafke-surface-muted);
   color: var(--lafke-text);
   font: 400 0.8125em/1.5 var(--lafke-font-sans);
 }
@@ -133,7 +133,7 @@
   list-style: decimal;
 }
 .lafke-prose :is(ul, ol) li::marker {
-  color: var(--lafke-brand-900);
+  color: var(--lafke-text);
 }
 .lafke-prose > :is(ul, ol) :is(ul, ol) {
   margin-top: var(--lafke-spacing);
@@ -146,13 +146,13 @@
  */
 .lafke-prose > blockquote {
   padding: var(--lafke-spacing) calc(var(--lafke-spacing) * 6);
-  border-left: 4px solid var(--lafke-brand-600);
+  border-left: 2px solid var(--lafke-line-strong);
 }
 .lafke-prose > blockquote > * + * {
   margin-top: calc(var(--lafke-spacing) * 3);
 }
 .lafke-prose > blockquote p {
-  color: var(--lafke-brand-950);
+  color: var(--lafke-text);
 }
 .lafke-prose > blockquote > p:first-child:nth-last-child(2),
 .lafke-prose > blockquote.lafke-quote > p:first-child {
@@ -161,7 +161,7 @@
   line-height: var(--lafke-text-lg--line-height);
 }
 .lafke-prose > blockquote > p:last-child:nth-child(2) {
-  color: var(--lafke-brand-900);
+  color: var(--lafke-text);
   font-size: var(--lafke-text-sm);
   line-height: var(--lafke-text-sm--line-height);
 }
@@ -177,14 +177,14 @@
   height: 1px;
   margin-block: calc(var(--lafke-spacing) * 7);
   border: 0;
-  background: var(--lafke-brand-100);
+  background: var(--lafke-border);
 }
 
 .lafke-prose > img {
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: var(--lafke-radius-lg);
+  border-radius: var(--lafke-radius-md);
 }
 
 /* Code blocks: a dark panel with the language on the left and a copy button on the right. */
@@ -192,9 +192,9 @@
   position: relative;
   overflow: hidden;
   padding: calc(var(--lafke-spacing) * 5) 0 0;
-  border-radius: var(--lafke-radius-lg);
+  border-radius: var(--lafke-radius-md);
   /* Syntax highlighters write their own background inline. */
-  background: var(--lafke-brand-950) !important;
+  background: var(--lafke-inverse) !important;
   color: #fff;
   font-family: var(--lafke-font-mono);
   font-size: var(--lafke-text-sm);
@@ -203,7 +203,7 @@
 .lafke-prose > pre::before {
   display: block;
   margin: 0 calc(var(--lafke-spacing) * 6) calc(var(--lafke-spacing) * 5);
-  color: var(--lafke-brand-200);
+  color: var(--lafke-inverse-muted);
   content: attr(data-language);
   font-family: var(--lafke-font-sans);
   font-size: var(--lafke-text-xs);
@@ -256,11 +256,11 @@
   transition: color 150ms var(--lafke-ease-in-out);
 }
 .lafke-prose__copy:hover {
-  color: var(--lafke-brand-300);
+  color: var(--lafke-inverse-muted);
 }
 .lafke-prose__copy:focus-visible {
   border-radius: var(--lafke-radius-sm);
-  outline: 2px solid var(--lafke-brand-300);
+  outline: 2px solid var(--lafke-inverse-muted);
   outline-offset: 2px;
 }
 .lafke-prose__copy-icons {
@@ -328,13 +328,13 @@
 }
 .lafke-prose > table :is(th, td) {
   padding: calc(var(--lafke-spacing) * 3) calc(var(--lafke-spacing) * 4);
-  border-bottom: 1px solid var(--lafke-brand-100);
-  color: var(--lafke-brand-950);
+  border-bottom: 1px solid var(--lafke-border);
+  color: var(--lafke-text);
   text-align: left;
   vertical-align: top;
 }
 .lafke-prose > table th {
-  background: var(--lafke-brand-50);
+  background: var(--lafke-surface-muted);
   font-weight: 500;
 }
 .lafke-prose > table td:first-child code {

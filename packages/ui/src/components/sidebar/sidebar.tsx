@@ -43,7 +43,7 @@ export function Sidebar({
       aria-label={label}
       data-collapsed={compact ? "" : undefined}
       className={cn(
-        "lafke-sidebar group/sidebar flex flex-col gap-1 box-border w-60 max-w-full p-3 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans text-sm data-collapsed:w-17",
+        "lafke-sidebar group/sidebar flex flex-col gap-1 box-border w-60 max-w-full p-3 border-0 bg-lafke-canvas text-lafke-default font-lafke-sans text-sm data-collapsed:w-17",
         "transition-[width] duration-200 ease-in-out motion-reduce:transition-none",
         className,
       )}
@@ -60,7 +60,7 @@ export function Sidebar({
             <IconButton
               tone="secondary"
               size="small"
-              className="flex-none border-transparent transition-[margin,background-color] duration-200 ease-in-out motion-reduce:transition-none group-data-collapsed/sidebar:mr-1.25"
+              className="flex-none bg-transparent border-transparent transition-[margin,background-color] duration-200 ease-in-out motion-reduce:transition-none group-data-collapsed/sidebar:mr-1.75"
               aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
               aria-expanded={!compact}
               onClick={() => {
@@ -86,10 +86,12 @@ export function Sidebar({
             title={compact ? item.label : undefined}
             onClick={item.disabled ? undefined : () => onNavigate?.(item)}
             className={cn(
-              "lafke-sidebar__link flex items-center gap-3 min-h-10 rounded-md text-lafke-default no-underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
-              "aria-[current=page]:bg-lafke-brand-50 aria-[current=page]:text-lafke-primary aria-[current=page]:font-medium",
+              "lafke-sidebar__link flex items-center gap-2.5 min-h-9 pointer-coarse:min-h-11 rounded-md text-lafke-default no-underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
+              "aria-[current=page]:bg-lafke-surface-selected aria-[current=page]:text-lafke-primary aria-[current=page]:font-medium",
               "px-3 overflow-hidden transition-colors duration-150 ease-in-out motion-reduce:transition-none",
-              item.disabled ? "text-lafke-disabled cursor-not-allowed" : "hover:bg-lafke-brand-50",
+              item.disabled
+                ? "text-lafke-disabled cursor-not-allowed"
+                : "[&:hover:not([aria-current])]:bg-lafke-surface-hover",
             )}
           >
             <Icon className="lafke-sidebar__icon flex-none" size={18} aria-hidden="true" />

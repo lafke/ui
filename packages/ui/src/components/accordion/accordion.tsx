@@ -12,7 +12,7 @@ const toggleIcon =
 const sizes = {
   small: { title: "text-sm", body: "text-sm" },
   medium: { title: "text-base", body: "text-sm" },
-  large: { title: "text-lg lg:text-xl", body: "text-base" },
+  large: { title: "text-lg", body: "text-sm" },
 } satisfies Record<AccordionSize, { title: string; body: string }>;
 
 const AccordionContext = createContext<{ variant: AccordionVariant; size: AccordionSize }>({
@@ -54,7 +54,7 @@ export function Accordion({
       <BaseAccordion.Root
         multiple={multiple}
         className={cn(
-          "lafke-accordion flex flex-col gap-3 font-lafke-sans data-[variant=minimal]:gap-2 group/accordion",
+          "lafke-accordion flex flex-col gap-2 font-lafke-sans data-[variant=minimal]:gap-2 group/accordion",
           className,
         )}
         data-variant={variant}
@@ -80,7 +80,7 @@ export function AccordionItem({ title, children, className, ...props }: Accordio
   return (
     <BaseAccordion.Item
       className={cn(
-        "lafke-accordion__item overflow-hidden rounded-lg bg-lafke-surface group/section group-data-bordered/accordion:border group-data-bordered/accordion:border-solid group-data-bordered/accordion:border-lafke-line",
+        "lafke-accordion__item overflow-hidden rounded-md bg-lafke-surface group/section group-data-bordered/accordion:border group-data-bordered/accordion:border-solid group-data-bordered/accordion:border-lafke-line",
         variant === "minimal" && "rounded-none",
         className,
       )}
@@ -89,20 +89,20 @@ export function AccordionItem({ title, children, className, ...props }: Accordio
       <BaseAccordion.Header className="lafke-accordion__header m-0">
         <BaseAccordion.Trigger
           className={cn(
-            "lafke-accordion__trigger group/trigger flex items-center justify-between gap-3 box-border w-full min-h-14 py-0 px-5 border-0 rounded-lg bg-transparent text-lafke-default font-lafke-sans font-medium",
+            "lafke-accordion__trigger group/trigger flex items-center justify-between gap-3 box-border w-full min-h-11 py-0 px-5 border-0 rounded-md bg-transparent text-lafke-default font-lafke-sans font-medium",
             "text-left cursor-pointer transition-[background-color] duration-150 ease-in-out",
             "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
             "group-data-disabled/section:text-lafke-disabled group-data-disabled/section:cursor-not-allowed",
             sizes[size].title,
             variant === "minimal"
               ? "rounded-none min-h-0 gap-5 py-3.5 px-0 focus-visible:outline-offset-2 focus-visible:rounded-sm"
-              : "not-data-disabled:hover:bg-lafke-brand-50",
+              : "not-data-disabled:hover:bg-lafke-surface-hover",
           )}
         >
           <span className="lafke-accordion__title flex-1">{title}</span>
           {variant === "minimal" ? (
             <span
-              className="lafke-accordion__toggle relative flex-none size-5 text-lafke-primary"
+              className="lafke-accordion__toggle relative flex-none size-5 text-lafke-muted"
               aria-hidden="true"
             >
               <Plus
@@ -124,7 +124,7 @@ export function AccordionItem({ title, children, className, ...props }: Accordio
             </span>
           ) : (
             <ChevronDown
-              className="lafke-accordion__chevron flex-none text-lafke-primary transition-[rotate] group-data-panel-open/trigger:rotate-180 motion-reduce:transition-none duration-150 ease-in-out group-data-disabled/section:text-lafke-disabled"
+              className="lafke-accordion__chevron flex-none text-lafke-muted transition-[rotate] group-data-panel-open/trigger:rotate-180 motion-reduce:transition-none duration-150 ease-in-out group-data-disabled/section:text-lafke-disabled"
               size={16}
               aria-hidden="true"
             />
@@ -136,7 +136,7 @@ export function AccordionItem({ title, children, className, ...props }: Accordio
           className={cn(
             "lafke-accordion__content pt-0 pb-5 px-5 text-lafke-muted",
             sizes[size].body,
-            variant === "minimal" && "px-0 pb-6 text-lafke-brand-900",
+            variant === "minimal" && "px-0 pb-6 text-lafke-default",
           )}
         >
           {children}

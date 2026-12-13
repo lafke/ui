@@ -5,7 +5,7 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
 const menuItemClasses =
-  "lafke-menu__item flex items-center gap-3 box-border min-h-10 py-0 px-3 rounded-md text-lafke-default text-sm cursor-pointer outline-none data-[highlighted]:bg-lafke-brand-50 data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed data-[danger]:text-lafke-danger";
+  "lafke-menu__item flex items-center gap-2 box-border min-h-8 pointer-coarse:min-h-11 py-0 px-2 rounded-sm text-lafke-default text-sm cursor-pointer outline-none data-[highlighted]:bg-lafke-surface-hover data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed data-[danger]:text-lafke-danger";
 
 type WithClass<T extends { className?: unknown }> = Omit<T, "className"> & { className?: string };
 
@@ -41,7 +41,7 @@ export function DropdownMenu({
         >
           <BaseMenu.Popup
             className={cn(
-              "lafke-menu box-border min-w-[260px] p-2 border border-solid border-lafke-line rounded-lg bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans outline-none",
+              "lafke-menu box-border min-w-[260px] p-2 border border-solid border-lafke-line rounded-md bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans outline-none",
               popupMotion,
             )}
           >
@@ -98,7 +98,7 @@ export function MenuCheckboxItem({
   return (
     <BaseMenu.CheckboxItem className={cn(menuItemClasses, className)} {...props}>
       <BaseMenu.CheckboxItemIndicator
-        className="lafke-menu__check inline-flex w-3.5 text-lafke-primary data-[unchecked]:invisible"
+        className="lafke-menu__check inline-flex w-3.5 text-lafke-default data-[unchecked]:invisible"
         keepMounted
       >
         <Check size={14} aria-hidden="true" />

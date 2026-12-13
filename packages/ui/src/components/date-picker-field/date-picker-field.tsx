@@ -77,7 +77,7 @@ export function DatePickerField({
             <BasePopover.Positioner sideOffset={4} align="start" className={popupPositionerClasses}>
               <BasePopover.Popup
                 className={cn(
-                  "lafke-date__popup shadow-(--lafke-shadow-lg) rounded-lg outline-none",
+                  "lafke-date__popup shadow-(--lafke-shadow-lg) rounded-md outline-none",
                   popupMotion,
                 )}
               >

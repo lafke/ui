@@ -34,14 +34,14 @@ it("keeps button state styles and legacy hooks when overriding defaults", () => 
     expect.arrayContaining([
       "lafke-button",
       "bg-lafke-danger",
-      "disabled:bg-lafke-surface-muted",
+      "disabled:bg-lafke-surface-disabled",
       "px-2",
       "text-lg",
       "text-lafke-default",
       "focus-visible:outline-lafke-focus",
     ]),
   );
-  for (const original of ["bg-lafke-surface", "px-6", "text-sm"])
+  for (const original of ["bg-lafke-surface", "px-5", "text-sm"])
     expect(classes).not.toContain(original);
 });
 

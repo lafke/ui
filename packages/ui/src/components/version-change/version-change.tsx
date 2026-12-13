@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { HTMLAttributes } from "react";
 import { cn } from "../../utils/cn";
 
@@ -10,14 +10,14 @@ export interface VersionChangeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 /**
- * `4.17.20 → 4.17.21` for an update, or `4.17.21 ↓` for the version a finding is fixed in.
+ * `4.17.20 → 4.17.21` for an update, or `Fixed in 4.17.21` for the version a finding is fixed in.
  * Screen readers get "from 4.17.20 to 4.17.21" instead of the arrow.
  */
 export function VersionChange({ from, to, className, ...props }: VersionChangeProps) {
   return (
     <span
       className={cn(
-        "lafke-version inline-flex font-lafke-sans font-medium text-sm whitespace-nowrap data-[variant=change]:text-lafke-default data-[variant=fix]:text-lafke-primary data-[variant=fix]:text-sm",
+        "lafke-version inline-flex font-lafke-sans font-medium text-sm tabular-nums whitespace-nowrap text-lafke-default",
         className,
       )}
       data-variant={from ? "change" : "fix"}
@@ -43,8 +43,10 @@ export function VersionChange({ from, to, className, ...props }: VersionChangePr
           </>
         ) : (
           <>
+            <span className="lafke-version__label text-xs font-normal text-lafke-muted">
+              Fixed in
+            </span>
             <span className="lafke-version__to">{to}</span>
-            <ArrowDown size={14} />
           </>
         )}
       </span>

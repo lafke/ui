@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { selectedRowMarker } from "../../utils/slots";
 import { Skeleton } from "../skeleton";
 import { initials } from "../avatar/avatar";
 
@@ -28,10 +29,11 @@ export function ListItem({
     <button
       type={type}
       className={cn(
-        "lafke-list-item flex items-center gap-4 box-border w-full p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans text-left cursor-pointer",
-        "enabled:hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
-        "data-[selected]:border-lafke-primary data-[selected]:bg-lafke-brand-50 disabled:text-lafke-disabled disabled:cursor-not-allowed",
+        "lafke-list-item flex items-center gap-3 box-border w-full py-2.5 px-3 border-0 border-b border-solid border-lafke-line bg-transparent text-lafke-default font-lafke-sans text-left cursor-pointer",
+        "enabled:not-data-selected:hover:bg-lafke-surface-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
+        "data-[selected]:bg-lafke-surface-selected disabled:text-lafke-disabled disabled:cursor-not-allowed",
         "group/item",
+        selected && selectedRowMarker,
         className,
       )}
       aria-current={selected || undefined}
@@ -40,7 +42,7 @@ export function ListItem({
       {...props}
     >
       <span
-        className="lafke-list-item__leading inline-flex flex-none items-center justify-center size-8 rounded-md bg-lafke-brand-50 text-lafke-primary text-xs leading-[normal] font-medium group-disabled/item:bg-lafke-surface-muted group-disabled/item:text-lafke-disabled"
+        className="lafke-list-item__leading inline-flex flex-none items-center justify-center size-8 rounded-md bg-lafke-canvas text-lafke-muted text-xs font-medium group-disabled/item:bg-lafke-surface-disabled group-disabled/item:text-lafke-disabled"
         aria-hidden="true"
       >
         {lead}
@@ -63,7 +65,7 @@ export function ListItem({
         )}
       </span>
       <ChevronRight
-        className="lafke-list-item__chevron flex-none text-lafke-primary group-disabled/item:text-lafke-disabled"
+        className="lafke-list-item__chevron flex-none text-lafke-muted group-disabled/item:text-lafke-disabled"
         size={16}
         aria-hidden="true"
       />

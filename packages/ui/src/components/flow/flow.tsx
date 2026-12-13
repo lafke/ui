@@ -204,7 +204,7 @@ function Diagram({
           <div className="lafke-flow__diagram relative">
             <svg
               aria-hidden="true"
-              className="lafke-flow__lines pointer-events-none absolute inset-0 size-full overflow-visible text-lafke-primary"
+              className="lafke-flow__lines pointer-events-none absolute inset-0 size-full overflow-visible text-lafke-muted"
               fill="none"
               stroke="currentColor"
               strokeWidth={1.5}

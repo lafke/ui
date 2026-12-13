@@ -31,7 +31,7 @@ export function Tab({ className, ...props }: WithClass<ComponentProps<typeof Bas
   return (
     <BaseTabs.Tab
       className={cn(
-        "lafke-tabs__tab hover:not-data-[disabled]:text-lafke-primary py-3 px-2 border-0 bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2 focus-visible:rounded-sm data-[active]:text-lafke-primary data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed",
+        "lafke-tabs__tab hover:not-data-[disabled]:text-lafke-default py-2.5 px-2 border-0 bg-transparent text-lafke-muted font-lafke-sans font-medium text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2 focus-visible:rounded-sm data-[active]:text-lafke-primary data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed",
         className,
       )}
       {...props}

@@ -23,7 +23,7 @@ export function KeyboardKey({
   return (
     <kbd
       className={cn(
-        "lafke-kbd inline-flex items-center justify-center box-border py-0 border border-solid border-transparent rounded-sm bg-lafke-brand-50 text-lafke-default font-lafke-sans font-normal whitespace-nowrap data-[bordered]:border-lafke-line",
+        "lafke-kbd inline-flex items-center justify-center box-border py-0 border border-solid border-transparent rounded-sm bg-lafke-canvas text-lafke-default font-lafke-sans font-normal whitespace-nowrap data-[bordered]:border-lafke-line",
         sizes[size],
         className,
       )}

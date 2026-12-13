@@ -2,9 +2,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "../../utils/cn";
 
 const paginationButtonClasses = cn(
-  "lafke-pagination__button inline-flex items-center justify-center box-border min-w-10 h-10 p-0 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal",
+  "lafke-pagination__button inline-flex items-center justify-center box-border min-w-(--lafke-control-md) h-(--lafke-control-md) tabular-nums p-0 border border-solid border-transparent rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal",
   "text-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
-  "disabled:text-lafke-disabled disabled:cursor-not-allowed [&:enabled:hover:not([aria-current])]:bg-lafke-brand-50",
+  "disabled:text-lafke-disabled disabled:cursor-not-allowed [&:enabled:hover:not([aria-current])]:bg-lafke-surface-hover",
   "aria-[current=page]:border-lafke-primary aria-[current=page]:bg-lafke-primary aria-[current=page]:text-lafke-on-primary",
 );
 
@@ -31,10 +31,13 @@ export function Pagination({
   className,
 }: PaginationProps) {
   return (
-    <nav aria-label="Pagination" className={cn("lafke-pagination inline-flex gap-2", className)}>
+    <nav
+      aria-label="Pagination"
+      className={cn("lafke-pagination inline-flex gap-1 flex-wrap", className)}
+    >
       <button
         type="button"
-        className={cn(paginationButtonClasses, "lafke-pagination__arrow text-lafke-primary")}
+        className={cn(paginationButtonClasses, "lafke-pagination__arrow")}
         aria-label="Previous page"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
@@ -55,7 +58,7 @@ export function Pagination({
       ))}
       <button
         type="button"
-        className={cn(paginationButtonClasses, "lafke-pagination__arrow text-lafke-primary")}
+        className={cn(paginationButtonClasses, "lafke-pagination__arrow")}
         aria-label="Next page"
         disabled={page >= pageCount}
         onClick={() => onPageChange(page + 1)}

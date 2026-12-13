@@ -27,13 +27,13 @@ export function Slider({ label, error, className, ...props }: SliderProps) {
       data-invalid={error ? "" : undefined}
       {...props}
     >
-      <div className="lafke-slider__header flex justify-between mb-3.5">
+      <div className="lafke-slider__header flex justify-between mb-1">
         <BaseSlider.Label className="lafke-slider__label text-lafke-default text-sm">
           {label}
         </BaseSlider.Label>
-        <BaseSlider.Value className="lafke-slider__value text-lafke-muted text-xs" />
+        <BaseSlider.Value className="lafke-slider__value tabular-nums text-lafke-muted text-xs" />
       </div>
-      <BaseSlider.Control className="lafke-slider__control flex items-center h-4.5 touch-none">
+      <BaseSlider.Control className="lafke-slider__control flex items-center h-6 pointer-coarse:h-11 touch-none">
         <BaseSlider.Track className="lafke-slider__track relative w-full h-1 rounded-xs bg-lafke-surface-muted">
           <BaseSlider.Indicator className="lafke-slider__indicator rounded-xs bg-lafke-primary group-data-disabled/slider:bg-lafke-disabled" />
           {Array.from({ length: thumbs }, (_, index) => (

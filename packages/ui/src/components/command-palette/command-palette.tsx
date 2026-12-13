@@ -18,9 +18,7 @@ export interface Command {
   id: string;
   label: string;
   /**
-   * A second line under the label, such as the summary of an article. A command with a
-   * description is shown as a search result: a larger row with an icon, the label in blue and the
-   * description below it.
+   * A description adds an icon and a second line under the command label.
    */
   description?: string;
   /** The icon of a search result. Defaults to a document icon. */
@@ -148,7 +146,7 @@ export function CommandPalette({
         >
           <div className="lafke-command__search flex items-center gap-3 m-2 py-0 px-3 border border-solid border-lafke-line rounded-md focus-within:border-lafke-primary">
             <input
-              className="lafke-command__input box-content placeholder:[color:GrayText] py-px px-0.5 flex-1 h-10 border-0 outline-none bg-transparent text-lafke-default font-lafke-sans font-normal text-sm"
+              className="lafke-command__input box-content placeholder:text-lafke-muted py-px px-0.5 flex-1 h-10 border-0 outline-none bg-transparent text-lafke-default font-lafke-sans font-normal text-sm"
               role="combobox"
               aria-expanded="true"
               aria-controls={listId}
@@ -172,15 +170,15 @@ export function CommandPalette({
             <KeyboardKey bordered={false}>Esc</KeyboardKey>
           </div>
           {results.length === 0 ? (
-            <div className="lafke-command__empty py-10 px-4 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-sm leading-[normal] text-center [&_p]:m-0">
-              <p className="lafke-command__empty-title mb-2 text-lafke-default text-sm leading-[normal] font-medium">
+            <div className="lafke-command__empty py-10 px-4 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-sm text-center [&_p]:m-0">
+              <p className="lafke-command__empty-title mb-2 text-lafke-default text-sm font-medium">
                 No commands found
               </p>
               <p>Try a different search term.</p>
             </div>
           ) : (
             <div className="lafke-command__group">
-              <p className="lafke-command__heading m-0 pt-3 pb-1 px-5 text-lafke-muted text-xs leading-[normal] tracking-wider uppercase">
+              <p className="lafke-command__heading m-0 pt-3 pb-1 px-5 text-lafke-muted text-xs tracking-wider uppercase">
                 {heading}
               </p>
               <ul
@@ -194,7 +192,7 @@ export function CommandPalette({
                     id={`${listId}-${index}`}
                     role="option"
                     aria-selected={index === current}
-                    className="lafke-command__item flex items-center justify-between h-9 py-0 px-3 rounded-md text-lafke-default text-sm leading-[normal] cursor-pointer data-[detailed]:items-start data-[detailed]:gap-3 data-[detailed]:h-auto data-[detailed]:p-3.5 group/command aria-selected:bg-lafke-brand-50 [&_svg]:text-lafke-primary"
+                    className="lafke-command__item flex items-center justify-between h-9 py-0 px-2 rounded-sm text-lafke-default text-sm cursor-pointer data-[detailed]:items-start data-[detailed]:gap-3 data-[detailed]:h-auto data-[detailed]:p-3.5 group/command aria-selected:bg-lafke-surface-selected aria-selected:text-lafke-primary [&_svg]:text-lafke-default"
                     data-detailed={command.description ? "" : undefined}
                     onPointerMove={() => setActive(index)}
                     onClick={() => choose(command)}
@@ -208,10 +206,10 @@ export function CommandPalette({
                           {command.icon ?? <FileCode size={16} />}
                         </span>
                         <span className="lafke-command__text flex flex-1 flex-col gap-1 min-w-0">
-                          <span className="lafke-command__label text-lafke-default text-base font-medium group-aria-selected/command:text-lafke-primary">
+                          <span className="lafke-command__label text-lafke-default text-sm font-medium group-aria-selected/command:text-lafke-primary">
                             {command.label}
                           </span>
-                          <span className="lafke-command__description text-lafke-muted text-sm">
+                          <span className="lafke-command__description text-lafke-muted text-xs">
                             {command.description}
                           </span>
                         </span>
@@ -224,7 +222,11 @@ export function CommandPalette({
                     ) : (
                       <>
                         {command.label}
-                        <CornerDownLeft size={14} aria-hidden="true" />
+                        <CornerDownLeft
+                          className="lafke-command__enter invisible group-aria-selected/command:visible"
+                          size={14}
+                          aria-hidden="true"
+                        />
                       </>
                     )}
                   </li>
@@ -233,7 +235,7 @@ export function CommandPalette({
             </div>
           )}
           <div
-            className="lafke-command__footer flex gap-4 py-2.5 px-5 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-xs leading-[normal]"
+            className="lafke-command__footer flex gap-4 py-2.5 px-5 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-xs"
             aria-hidden="true"
           >
             <span>↑ ↓ Navigate</span>

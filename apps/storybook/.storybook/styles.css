@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "@lafke/ui/styles/tailwind";
 
-/* Keep the original canvas metrics for examples with inline controls. */
 #storybook-root {
-  font-family: serif;
-  line-height: normal;
+  font-family: var(--lafke-font-sans);
+  font-size: var(--lafke-text-sm);
+  line-height: var(--lafke-text-sm--line-height);
+  color: var(--lafke-text);
 }

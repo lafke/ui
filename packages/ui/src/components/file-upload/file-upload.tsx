@@ -46,7 +46,7 @@ export function FileUpload({
   return (
     <div
       className={cn(
-        "lafke-upload flex flex-col items-center gap-2 box-border p-6 border border-solid border-lafke-line rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans text-center data-[dragging]:border-lafke-primary data-[invalid]:border-lafke-danger data-[disabled]:bg-lafke-surface-muted data-[disabled]:text-lafke-disabled group/upload",
+        "lafke-upload flex flex-col items-center gap-2 box-border p-6 border border-solid border-lafke-line rounded-md bg-lafke-canvas text-lafke-default font-lafke-sans text-center data-[dragging]:border-lafke-primary data-[invalid]:border-lafke-danger data-[disabled]:bg-lafke-surface-disabled data-[disabled]:text-lafke-disabled group/upload",
         className,
       )}
       data-dragging={dragging ? "" : undefined}
@@ -61,7 +61,7 @@ export function FileUpload({
     >
       <ArrowUp
         size={20}
-        className="lafke-upload__icon text-lafke-primary group-data-disabled/upload:text-lafke-disabled"
+        className="lafke-upload__icon text-lafke-muted group-data-disabled/upload:text-lafke-disabled"
         aria-hidden="true"
       />
       <p className="lafke-upload__title m-0 mt-1 text-sm font-medium">

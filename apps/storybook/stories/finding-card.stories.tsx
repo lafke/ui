@@ -104,7 +104,7 @@ export const List: Story = {
   render: () => {
     const [selected, setSelected] = useState("lodash");
     return (
-      <div style={{ display: "grid", gap: 8 }}>
+      <div style={{ display: "grid" }}>
         {findings.map(({ id, ...finding }) => (
           <FindingRow
             key={id}

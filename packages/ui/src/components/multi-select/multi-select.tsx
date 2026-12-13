@@ -62,7 +62,7 @@ export function MultiSelect({
           {...state}
         >
           <BaseCombobox.Chips
-            className={cn(controlClasses, "lafke-multi flex-wrap gap-1.5 py-1.5 px-2")}
+            className={cn(controlClasses, "lafke-multi flex-wrap gap-1.5 py-1 px-2")}
           >
             <BaseCombobox.Value>
               {(selected: Option[]) => (
@@ -70,7 +70,7 @@ export function MultiSelect({
                   {selected.map((item) => (
                     <BaseCombobox.Chip
                       key={item.value}
-                      className="lafke-multi__chip inline-flex items-center gap-2 h-7 py-0 pr-2 pl-2.5 rounded-sm bg-lafke-brand-50 text-lafke-primary text-xs"
+                      className="lafke-multi__chip inline-flex items-center gap-2 h-6 py-0 pr-2 pl-2.5 rounded-sm bg-lafke-surface-muted text-lafke-default text-xs"
                     >
                       {item.label}
                       <BaseCombobox.ChipRemove
@@ -83,7 +83,7 @@ export function MultiSelect({
                   ))}
                   <BaseCombobox.Input
                     id={inputId}
-                    className={cn(controlInputClasses, "lafke-multi__input min-w-15 h-7")}
+                    className={cn(controlInputClasses, "lafke-multi__input min-w-15 h-6")}
                     placeholder={selected.length ? "" : placeholder}
                     aria-invalid={invalid || undefined}
                     aria-describedby={describedBy}

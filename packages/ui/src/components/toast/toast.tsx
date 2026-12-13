@@ -30,7 +30,7 @@ function ToastList() {
             key={toast.id}
             toast={toast}
             className={cn(
-              "lafke-toast box-border overflow-hidden h-[var(--toast-height,_auto)] mt-3 p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans",
+              "lafke-toast box-border overflow-hidden h-[var(--toast-height,_auto)] mt-3 p-4 border border-solid border-lafke-line rounded-md bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans",
               "translate-y-[var(--toast-swipe-movement-y,0px)] transition-[opacity,translate,height,margin-top,padding,border-width] duration-200 ease-in-out",
               "data-starting-style:opacity-0 motion-safe:data-starting-style:translate-y-4",
               "data-ending-style:opacity-0 motion-safe:data-ending-style:translate-y-2 data-ending-style:h-0 data-ending-style:mt-0 data-ending-style:py-0 data-ending-style:border-0",

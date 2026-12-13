@@ -9,7 +9,7 @@ export interface InputGroupProps extends Omit<
   suffix?: ReactNode;
 }
 const addon =
-  "lafke-input-group__addon inline-flex flex-none items-center self-stretch px-3 border-0 border-solid border-lafke-line bg-lafke-brand-50 text-lafke-muted text-sm group-data-disabled/field:text-lafke-disabled";
+  "lafke-input-group__addon inline-flex flex-none items-center self-stretch px-3 border-0 border-solid border-lafke-line bg-lafke-canvas text-lafke-muted text-sm group-data-disabled/field:text-lafke-disabled";
 export function InputGroup({ prefix, suffix, className, ...props }: InputGroupProps) {
   return (
     <TextField

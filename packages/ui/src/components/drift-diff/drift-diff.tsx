@@ -3,7 +3,7 @@ import { cn } from "../../utils/cn";
 import { Badge, type BadgeTone } from "../badge";
 
 const driftClasses =
-  "lafke-drift overflow-hidden border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans";
+  "lafke-drift overflow-hidden border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans";
 const driftValueClasses =
   "lafke-drift__value flex gap-2.5 py-0 px-2 rounded-sm font-lafke-mono font-normal text-sm no-underline [overflow-wrap:anywhere] data-[kind=before]:bg-lafke-danger-subtle data-[kind=before]:text-lafke-danger data-[kind=after]:bg-lafke-success-subtle data-[kind=after]:text-lafke-success";
 const driftSrClasses = "lafke-drift__sr absolute size-px overflow-hidden [clip-path:inset(50%)]";
@@ -69,7 +69,7 @@ export function DriftDiff({
               key={index}
               className="lafke-drift__entry not-first:border-0 not-first:border-t not-first:border-solid not-first:border-t-lafke-line"
             >
-              <div className="lafke-drift__header flex items-center gap-3 py-3 px-4 bg-lafke-brand-50">
+              <div className="lafke-drift__header flex items-center gap-3 py-3 px-4 bg-lafke-canvas">
                 <span className="lafke-drift__name text-sm font-medium">{entry.name}</span>
                 {entry.ecosystem ? (
                   <span className="lafke-drift__ecosystem flex-1 text-lafke-muted text-xs">

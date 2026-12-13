@@ -41,10 +41,10 @@ export function Avatar({
     >
       <BaseAvatar.Root
         className={cn(
-          "lafke-avatar inline-flex items-center justify-center overflow-hidden box-border border border-solid border-lafke-line rounded-full bg-lafke-brand-50 text-lafke-primary font-lafke-sans font-medium align-middle",
+          "lafke-avatar inline-flex items-center justify-center overflow-hidden box-border border border-solid border-lafke-line rounded-full bg-lafke-surface-muted text-lafke-default font-lafke-sans font-medium align-middle",
           avatarSizes[size],
           size === "large" ? "text-sm" : "text-xs",
-          "leading-[normal]",
+          "leading-none",
         )}
         role="img"
         aria-label={name}

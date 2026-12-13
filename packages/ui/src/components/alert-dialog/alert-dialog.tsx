@@ -1,6 +1,5 @@
 import { cn } from "../../utils/cn";
 import {
-  feedbackTones,
   dialogBackdropClasses,
   dialogClasses,
   dialogTitleClasses,
@@ -42,18 +41,21 @@ export function AlertDialog({
       <BaseAlertDialog.Portal>
         <BaseAlertDialog.Backdrop className={dialogBackdropClasses} />
         <BaseAlertDialog.Popup className={cn(dialogClasses, "lafke-alert-dialog")} data-tone={tone}>
-          <span
-            className={cn(
-              "lafke-alert-dialog__icon inline-flex items-center justify-center size-10 rounded-full",
-              feedbackTones[tone === "danger" ? "error" : "warning"],
-            )}
-            aria-hidden="true"
-          >
-            <TriangleAlert size={18} />
-          </span>
           <BaseAlertDialog.Title
-            className={cn(dialogTitleClasses, "lafke-alert-dialog__title m-0 mt-4")}
+            className={cn(
+              dialogTitleClasses,
+              "lafke-alert-dialog__title flex items-center gap-2 mr-0",
+            )}
           >
+            <span
+              className={cn(
+                "lafke-alert-dialog__icon inline-flex items-center justify-center flex-none",
+                tone === "danger" ? "text-lafke-danger" : "text-lafke-warning",
+              )}
+              aria-hidden="true"
+            >
+              <TriangleAlert size={18} />
+            </span>
             {title}
           </BaseAlertDialog.Title>
           {description ? (

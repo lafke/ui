@@ -54,13 +54,13 @@ export function ScanProgress({
   return (
     <section
       className={cn(
-        "lafke-scan flex flex-col items-stretch gap-6 box-border py-9 px-10 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans [@media(max-width:40rem)]:py-6 [@media(max-width:40rem)]:px-5",
+        "lafke-scan flex flex-col items-stretch gap-4 box-border text-lafke-default font-lafke-sans",
         className,
       )}
       aria-busy={known ? value < 100 : true}
       {...props}
     >
-      <h2 id={titleId} className="lafke-scan__title m-0 text-3xl font-medium">
+      <h2 id={titleId} className="lafke-scan__title m-0 text-lg font-semibold tracking-tight">
         {title}
       </h2>
       <Progress
@@ -72,7 +72,7 @@ export function ScanProgress({
         }
         status={
           known ? (
-            <span className="lafke-scan__percent text-lafke-primary text-base font-medium">
+            <span className="lafke-scan__percent tabular-nums text-sm font-medium">
               {Math.round(value)}%
             </span>
           ) : undefined
@@ -80,14 +80,14 @@ export function ScanProgress({
         value={known ? value : null}
         size="large"
       />
-      <ol className="lafke-scan__steps flex flex-col gap-3 m-0 p-0 list-none">
+      <ol className="lafke-scan__steps flex flex-col gap-1 m-0 p-0 list-none">
         {steps.map((step, index) => {
           const status = step.status ?? "pending";
           const Icon = icons[status];
           return (
             <li
               key={index}
-              className="lafke-scan__step flex items-center gap-3 py-2.5 px-3 rounded-md text-lafke-default text-sm font-medium data-[status=active]:bg-lafke-brand-50 data-[status=active]:text-lafke-primary data-[status=error]:text-lafke-danger"
+              className="lafke-scan__step flex items-center gap-3 py-2.5 px-3 rounded-md text-lafke-default text-sm font-medium data-[status=active]:bg-lafke-surface-selected data-[status=active]:text-lafke-primary data-[status=error]:text-lafke-danger"
               data-status={status}
               aria-current={status === "active" ? "step" : undefined}
             >

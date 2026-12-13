@@ -1,14 +1,15 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { selectedRowMarker } from "../../utils/slots";
 import { CodeBlock } from "../code-block";
 import { SeverityBadge, type Severity } from "../severity-badge";
 import { VersionChange } from "../version-change";
 
 const findingRowClasses = cn(
-  "lafke-finding-row grid [grid-template-columns:calc(var(--spacing)_*_55)_calc(var(--spacing)_*_35)_minmax(0,_1fr)_auto] items-start gap-6 box-border w-full p-4 border border-solid border-lafke-line",
-  "rounded-md bg-lafke-brand-50 text-lafke-default font-lafke-sans text-left data-[clickable]:cursor-pointer",
-  "data-[selected]:border-lafke-primary data-[selected]:bg-lafke-surface data-clickable:hover:border-lafke-primary data-clickable:focus-visible:outline-2 data-clickable:focus-visible:outline-solid",
+  "lafke-finding-row grid [grid-template-columns:minmax(0,1fr)_6rem_minmax(0,_1.8fr)_7rem] items-center gap-3 box-border w-full py-2.5 px-3 border-0 border-b border-solid border-lafke-line",
+  "bg-transparent text-lafke-default font-lafke-sans text-left data-[clickable]:cursor-pointer",
+  "data-selected:bg-lafke-surface-selected data-clickable:not-data-selected:hover:bg-lafke-surface-hover data-clickable:focus-visible:outline-2 data-clickable:focus-visible:outline-solid",
   "data-clickable:focus-visible:outline-lafke-focus data-clickable:focus-visible:outline-offset-1",
   "[@media(max-width:48rem)]:grid-cols-[minmax(0,1fr)_auto] [@media(max-width:48rem)]:gap-x-4 [@media(max-width:48rem)]:gap-y-2",
 );
@@ -26,7 +27,7 @@ export interface FindingRowProps extends Omit<
   severity: Severity;
   /** What is wrong, such as "Command injection". */
   summary: ReactNode;
-  /** The first fixed version. Shown as "4.17.21 ↓". */
+  /** The first fixed version. Shown as "Fixed in 4.17.21". */
   fixedVersion?: string;
   selected?: boolean;
 }
@@ -46,28 +47,32 @@ export function FindingRow({
   const content = (
     <>
       <span className="lafke-finding-row__package flex flex-col gap-0.5 min-w-0 [@media(max-width:48rem)]:col-[1]">
-        <span className="lafke-finding-row__title overflow-hidden text-base font-medium text-ellipsis whitespace-nowrap">
+        <span className="lafke-finding-row__title overflow-hidden text-sm font-medium text-ellipsis whitespace-nowrap">
           {title}
         </span>
         {meta ? (
-          <span className="lafke-finding-row__meta text-lafke-muted text-xs">{meta}</span>
+          <span className="lafke-finding-row__meta tabular-nums text-lafke-muted text-xs">
+            {meta}
+          </span>
         ) : null}
       </span>
       <span className="lafke-finding-row__severity flex [@media(max-width:48rem)]:col-[2] [@media(max-width:48rem)]:row-[1]">
         <SeverityBadge severity={severity} />
       </span>
-      <span className="lafke-finding-row__summary text-sm [@media(max-width:48rem)]:col-span-full">
+      <span className="lafke-finding-row__summary wrap-anywhere text-sm [@media(max-width:48rem)]:col-span-full">
         {summary}
       </span>
-      <span className="lafke-finding-row__fix flex [@media(max-width:48rem)]:col-span-full">
-        {fixedVersion ? <VersionChange to={fixedVersion} /> : null}
+      <span className="lafke-finding-row__fix flex empty:hidden [@media(max-width:48rem)]:col-span-full">
+        {fixedVersion ? (
+          <VersionChange to={fixedVersion} className="whitespace-normal wrap-anywhere" />
+        ) : null}
       </span>
     </>
   );
   if (!clickable) {
     return (
       <div
-        className={cn(findingRowClasses, className)}
+        className={cn(findingRowClasses, selected && selectedRowMarker, className)}
         data-selected={selected ? "" : undefined}
         {...(props as HTMLAttributes<HTMLDivElement>)}
       >
@@ -78,7 +83,7 @@ export function FindingRow({
   return (
     <button
       type="button"
-      className={cn(findingRowClasses, className)}
+      className={cn(findingRowClasses, selected && selectedRowMarker, className)}
       aria-pressed={selected ?? false}
       data-selected={selected ? "" : undefined}
       data-clickable=""
@@ -118,22 +123,26 @@ export function FindingCard({
   return (
     <article
       className={cn(
-        "lafke-finding flex flex-col items-start gap-4 box-border py-6 px-7 rounded-lg bg-lafke-brand-50 text-lafke-default font-lafke-sans *:max-w-full",
+        "lafke-finding flex flex-col items-start gap-4 box-border min-w-0 text-lafke-default font-lafke-sans *:max-w-full",
         className,
       )}
       {...props}
     >
-      <header className="lafke-finding__header flex items-start justify-between gap-3 w-full">
-        <h3 className="lafke-finding__title m-0 text-2xl font-medium">{title}</h3>
+      <header className="lafke-finding__header flex flex-wrap items-center justify-between gap-3 w-full">
+        <h3 className="lafke-finding__title wrap-anywhere m-0 text-lg font-semibold tracking-tight">
+          {title}
+        </h3>
         <SeverityBadge severity={severity} />
       </header>
-      {reference ? (
-        <p className="lafke-finding__reference m-0 text-lafke-muted text-xs">{reference}</p>
-      ) : null}
-      {location ? (
-        <p className="lafke-finding__location m-0 text-lafke-muted text-sm font-medium">
-          {location}
-        </p>
+      {reference || location ? (
+        <div className="lafke-finding__meta flex flex-wrap gap-x-3 gap-y-1 text-xs text-lafke-muted wrap-anywhere">
+          {reference ? (
+            <p className="lafke-finding__reference m-0 text-lafke-muted text-xs">{reference}</p>
+          ) : null}
+          {location ? (
+            <p className="lafke-finding__location m-0 font-lafke-mono">{location}</p>
+          ) : null}
+        </div>
       ) : null}
       {children}
       {link ? (
@@ -159,8 +168,8 @@ export function FindingCardSection({
   ...props
 }: Omit<HTMLAttributes<HTMLDivElement>, "title"> & { title: ReactNode }) {
   return (
-    <div className={cn("lafke-finding__section flex flex-col gap-4 w-full", className)} {...props}>
-      <h4 className="lafke-finding__section-title m-0 text-sm font-medium">{title}</h4>
+    <div className={cn("lafke-finding__section flex flex-col gap-2 w-full", className)} {...props}>
+      <h4 className="lafke-finding__section-title m-0 text-base font-semibold">{title}</h4>
       {children}
     </div>
   );

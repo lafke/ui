@@ -7,6 +7,12 @@ type Swatch = { name: string; token: string };
 
 const groups: Array<{ title: string; swatches: Swatch[] }> = [
   {
+    title: "Zinc",
+    swatches: ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].map(
+      (step) => ({ name: step, token: `--lafke-zinc-${step}` }),
+    ),
+  },
+  {
     title: "Brand",
     swatches: ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].map(
       (step) => ({ name: step, token: `--lafke-brand-${step}` }),
@@ -15,6 +21,12 @@ const groups: Array<{ title: string; swatches: Swatch[] }> = [
   {
     title: "Surface and text",
     swatches: [
+      { name: "Canvas", token: "--lafke-canvas" },
+      { name: "Control border", token: "--lafke-control-line" },
+      { name: "Hover", token: "--lafke-surface-hover" },
+      { name: "Active", token: "--lafke-surface-active" },
+      { name: "Selected", token: "--lafke-surface-selected" },
+      { name: "Disabled", token: "--lafke-surface-disabled" },
       { name: "Surface", token: "--lafke-surface" },
       { name: "Surface muted", token: "--lafke-surface-muted" },
       { name: "Border", token: "--lafke-border" },
@@ -32,6 +44,7 @@ const groups: Array<{ title: string; swatches: Swatch[] }> = [
       { name: "Success subtle", token: "--lafke-success-subtle" },
       { name: "Warning", token: "--lafke-warning" },
       { name: "Warning subtle", token: "--lafke-warning-subtle" },
+      { name: "Critical", token: "--lafke-critical" },
       { name: "Danger", token: "--lafke-danger" },
       { name: "Danger hover", token: "--lafke-danger-hover" },
       { name: "Danger subtle", token: "--lafke-danger-subtle" },
@@ -45,21 +58,28 @@ export const Palette: StoryObj = {
       style={{
         display: "flex",
         flexDirection: "column",
-        gap: 48,
+        gap: 32,
         fontFamily: "var(--lafke-font-sans)",
         color: "var(--lafke-text)",
       }}
     >
       {groups.map((group) => (
         <section key={group.title}>
-          <h3 style={{ margin: "0 0 20px", fontSize: 20, fontWeight: 500, lineHeight: "28px" }}>
+          <h3
+            style={{
+              margin: "0 0 12px",
+              fontSize: "var(--lafke-text-lg)",
+              fontWeight: 600,
+              lineHeight: "var(--lafke-text-lg--line-height)",
+            }}
+          >
             {group.title}
           </h3>
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
-              gap: 24,
+              gap: 16,
             }}
           >
             {group.swatches.map((s) => (
@@ -68,13 +88,13 @@ export const Palette: StoryObj = {
                 style={{
                   overflow: "hidden",
                   border: "1px solid var(--lafke-border)",
-                  borderRadius: 8,
+                  borderRadius: "var(--lafke-radius-md)",
                   background: "var(--lafke-surface)",
                 }}
               >
                 <div
                   style={{
-                    height: 72,
+                    height: 48,
                     boxSizing: "content-box",
                     background: `var(${s.token})`,
                     borderBottom: "1px solid var(--lafke-border)",
@@ -92,9 +112,9 @@ export const Palette: StoryObj = {
                   <code
                     style={{
                       fontFamily: "var(--lafke-font-mono)",
-                      fontSize: 11,
+                      fontSize: "var(--lafke-text-xs)",
                       lineHeight: "16px",
-                      color: "var(--lafke-text-disabled)",
+                      color: "var(--lafke-text-muted)",
                       wordBreak: "break-all",
                     }}
                   >

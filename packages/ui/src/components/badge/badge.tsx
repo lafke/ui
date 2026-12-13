@@ -11,8 +11,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const tones = {
   neutral: {
-    subtle: "bg-lafke-surface-muted text-lafke-brand-900",
-    solid: "bg-lafke-brand-900 text-lafke-on-primary",
+    subtle: "bg-lafke-surface-muted text-lafke-default",
+    solid: "bg-lafke-inverse text-lafke-on-primary",
   },
   info: {
     subtle: "bg-lafke-info-subtle text-lafke-info",
@@ -35,7 +35,7 @@ export function Badge({ tone = "neutral", variant = "subtle", className, ...prop
   return (
     <span
       className={cn(
-        "lafke-badge inline-flex items-center justify-center text-center box-border h-6.5 py-0 px-3 rounded-sm font-lafke-sans font-medium text-xs whitespace-nowrap",
+        "lafke-badge inline-flex items-center justify-center text-center box-border h-5 py-0 px-2 rounded-sm font-lafke-sans font-medium text-xs whitespace-nowrap",
         tones[tone][variant],
         className,
       )}

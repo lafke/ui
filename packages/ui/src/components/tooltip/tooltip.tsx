@@ -29,8 +29,8 @@ export function Tooltip({
             <BaseTooltip.Popup
               className={cn(
                 "lafke-tooltip [--offset:var(--spacing)] relative box-border max-w-[280px] py-1.5 px-3 border border-solid border-(--tip-border) rounded-md bg-(--tip-bg) text-lafke-on-primary font-lafke-sans font-normal",
-                "text-sm data-[tone=light]:text-lafke-default [--tip-bg:var(--lafke-brand-950)]",
-                "[--tip-border:var(--lafke-brand-950)] data-[tone=light]:[--tip-bg:var(--lafke-surface)] data-[tone=light]:[--tip-border:var(--lafke-border)]",
+                "text-sm data-[tone=light]:text-lafke-default [--tip-bg:var(--lafke-inverse)]",
+                "[--tip-border:var(--lafke-inverse)] data-[tone=light]:[--tip-bg:var(--lafke-surface)] data-[tone=light]:[--tip-border:var(--lafke-border)]",
                 popupMotion,
                 previewMotion,
               )}

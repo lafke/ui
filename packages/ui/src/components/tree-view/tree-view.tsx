@@ -62,7 +62,7 @@ export function TreeView({
           aria-disabled={node.disabled || undefined}
         >
           <div
-            className="lafke-tree__row hover:not-data-[disabled]:bg-lafke-brand-50 flex items-center gap-2 min-h-8 py-0 px-2 rounded-md text-lafke-muted text-sm cursor-pointer data-[branch]:text-lafke-default data-[branch]:font-medium focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2 data-[selected]:bg-lafke-brand-50 data-[selected]:text-lafke-primary data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed"
+            className="lafke-tree__row hover:not-data-[disabled]:bg-lafke-surface-hover flex items-center gap-2 min-h-8 py-0 px-2 rounded-md text-lafke-muted text-sm cursor-pointer data-[branch]:text-lafke-default data-[branch]:font-medium focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2 data-[selected]:bg-lafke-surface-selected data-[selected]:text-lafke-primary data-[disabled]:text-lafke-disabled data-[disabled]:cursor-not-allowed"
             tabIndex={node.disabled ? -1 : 0}
             data-selected={node.id === selectedId ? "" : undefined}
             data-branch={branch ? "" : undefined}
@@ -101,7 +101,7 @@ export function TreeView({
       role="tree"
       aria-label={label}
       className={cn(
-        "lafke-tree m-0 list-none font-lafke-sans box-border p-2 border border-solid border-lafke-line rounded-lg bg-lafke-surface",
+        "lafke-tree m-0 list-none font-lafke-sans box-border p-2 border border-solid border-lafke-line rounded-md bg-lafke-surface",
         className,
       )}
     >

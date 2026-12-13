@@ -39,10 +39,22 @@ shows its language from `data-language` on the `<pre>`. It needs no JavaScript a
 The same CSS works in Astro with the Tailwind Vite plugin. No React or UI package is needed.
 See Foundations → Tokens in Storybook for the complete variable list and computed scales.
 
+Zinc and brand scales are primitives. Use semantic roles in product UI. Reserve brand blue
+for actions, links, selection and focus. Use a neutral canvas around white content, 0–6px
+corners and thin dividers. Use feedback colors only for meaningful states.
+
+At the default root size, `--lafke-control-sm`, `--lafke-control-md` and `--lafke-control-lg`
+give 28, 36 and 44px controls. Fields use medium. `--lafke-row-height` gives 42px table
+rows that can grow with content. Coarse pointers use 36, 44 and 48px controls and 48px rows.
+Override these properties together on a container for local density changes.
+
 | Purpose             | Utility examples and available names                                                                                                                          |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions             | `bg-lafke-primary`, `hover:bg-lafke-primary-hover`, `text-lafke-on-primary`, `outline-lafke-focus`                                                            |
+| Actions             | `bg-lafke-primary`, `hover:bg-lafke-primary-hover`, `active:bg-lafke-primary-active`, `text-lafke-on-primary`, `outline-lafke-focus`                          |
 | Containers          | `bg-lafke-surface`, `bg-lafke-surface-muted`, `border-lafke-line`, `bg-lafke-backdrop`, `border-lafke-divider-inverse`                                        |
+| Interactions        | `bg-lafke-surface-hover`, `bg-lafke-surface-active`, `bg-lafke-surface-selected`, `bg-lafke-surface-disabled`                                                 |
+| Boundaries          | `bg-lafke-canvas`, `border-lafke-control-line`, `border-lafke-line-hover`, `border-lafke-line-strong`                                                         |
+| Contrast            | `bg-lafke-inverse`, `text-lafke-inverse-muted`, `bg-lafke-critical`                                                                                           |
 | Text                | `text-lafke-default`, `text-lafke-muted`, `text-lafke-disabled`                                                                                               |
 | Feedback            | `text-lafke-danger`, `bg-lafke-danger-subtle`. The same pair exists for info, success and warning. Also danger-hover and warning-solid.                       |
 | Code                | `bg-lafke-code-highlight`, `text-lafke-code-highlight-text`                                                                                                   |
@@ -59,9 +71,9 @@ over a brand shade. To theme an area, override the existing properties after the
 
 ```css
 [data-theme="contrast"] {
-  --lafke-surface: var(--lafke-brand-950);
-  --lafke-text: var(--lafke-brand-50);
-  --lafke-border: var(--lafke-brand-300);
+  --lafke-surface: var(--lafke-zinc-950);
+  --lafke-text: var(--lafke-zinc-50);
+  --lafke-border: var(--lafke-zinc-300);
 }
 ```
 

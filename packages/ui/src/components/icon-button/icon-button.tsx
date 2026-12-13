@@ -10,14 +10,15 @@ export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>
 }
 
 const tones = {
-  primary: "bg-lafke-primary text-lafke-on-primary enabled:hover:bg-lafke-primary-hover",
+  primary:
+    "bg-lafke-primary text-lafke-on-primary enabled:hover:bg-lafke-primary-hover enabled:active:bg-lafke-primary-active",
   secondary:
-    "bg-lafke-surface border-lafke-line text-lafke-primary enabled:hover:bg-lafke-brand-50",
+    "bg-lafke-surface border-lafke-line-strong text-lafke-default enabled:hover:bg-lafke-surface-hover enabled:active:bg-lafke-surface-active",
 } satisfies Record<NonNullable<IconButtonProps["tone"]>, string>;
-const sizes = { small: "size-8", medium: "size-11" } satisfies Record<
-  NonNullable<IconButtonProps["size"]>,
-  string
->;
+const sizes = {
+  small: "size-(--lafke-control-sm)",
+  medium: "size-(--lafke-control-md)",
+} satisfies Record<NonNullable<IconButtonProps["size"]>, string>;
 export function IconButton({
   tone = "primary",
   size = "medium",

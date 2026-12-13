@@ -110,7 +110,7 @@ export function CopyButton({
         aria-label={name}
         onClick={copy}
         className={cn(
-          "lafke-copy-button lafke-code__copy inline-flex items-center gap-2 p-0 border-0 bg-transparent text-lafke-on-primary font-lafke-sans font-normal text-xs cursor-pointer motion-reduce:transition-none transition-[color] duration-150 ease-in-out enabled:hover:text-lafke-brand-300 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-brand-300 focus-visible:-outline-offset-2 focus-visible:rounded-sm disabled:cursor-not-allowed disabled:opacity-50",
+          "lafke-copy-button lafke-code__copy inline-flex items-center gap-2 p-0 border-0 bg-transparent text-lafke-on-primary font-lafke-sans font-normal text-xs cursor-pointer motion-reduce:transition-none transition-[color] duration-150 ease-in-out enabled:hover:text-lafke-inverse-muted focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-inverse-muted focus-visible:-outline-offset-2 focus-visible:rounded-sm disabled:cursor-not-allowed disabled:opacity-50",
           !showLabel && "lafke-code__copy--icon size-6 justify-center",
           className,
         )}

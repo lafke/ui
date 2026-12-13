@@ -42,7 +42,7 @@ export function AppShell({
         <Sidebar {...navigation} className={cn("border-0 rounded-none", navigation.className)} />
       </div>
       <div className="lafke-app-shell__page min-w-0 flex-1">
-        <header className="lafke-app-shell__header flex items-center gap-3 min-h-16 px-4 md:px-6 border-0 border-b border-solid border-lafke-line">
+        <header className="lafke-app-shell__header flex items-center gap-3 min-h-14 px-4 md:px-6 border-0 border-b border-solid border-lafke-line">
           <Drawer
             side="left"
             title={navigation.label ?? "Navigation"}
@@ -70,7 +70,7 @@ export function AppShell({
               }}
             />
           </Drawer>
-          <div className="lafke-app-shell__title min-w-0 flex-1 truncate text-base font-semibold">
+          <div className="lafke-app-shell__title min-w-0 flex-1 truncate text-lg font-semibold tracking-tight md:text-2xl">
             {header}
           </div>
           {actions && (

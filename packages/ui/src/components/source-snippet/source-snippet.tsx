@@ -36,7 +36,7 @@ export function SourceSnippet({
   return (
     <div
       className={cn(
-        "lafke-snippet box-border w-full overflow-hidden rounded-md bg-lafke-brand-950 text-lafke-on-primary font-lafke-mono text-sm",
+        "lafke-snippet box-border w-full overflow-hidden rounded-md bg-lafke-inverse text-lafke-on-primary font-lafke-mono text-sm",
         className,
       )}
       data-numbered={lineNumbers ? "" : undefined}
@@ -45,7 +45,7 @@ export function SourceSnippet({
     >
       <pre
         className={cn(
-          "lafke-snippet__pre m-0 overflow-x-auto [font:inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-brand-300 focus-visible:-outline-offset-4",
+          "lafke-snippet__pre m-0 overflow-x-auto [font:inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-inverse-muted focus-visible:-outline-offset-4",
           lineNumbers ? "min-w-max py-3 px-0" : "p-5",
         )}
         tabIndex={0}
@@ -64,7 +64,7 @@ export function SourceSnippet({
             >
               {lineNumbers ? (
                 <span
-                  className="lafke-snippet__number flex-none w-6 text-lafke-brand-300 select-none"
+                  className="lafke-snippet__number flex-none w-6 text-lafke-inverse-muted select-none"
                   aria-hidden="true"
                 >
                   {number}

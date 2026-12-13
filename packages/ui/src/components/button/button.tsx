@@ -13,16 +13,18 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const tones = {
-  primary: "bg-lafke-primary text-lafke-on-primary not-disabled:hover:bg-lafke-primary-hover",
+  primary:
+    "bg-lafke-primary text-lafke-on-primary not-disabled:hover:bg-lafke-primary-hover enabled:active:bg-lafke-primary-active",
   secondary:
-    "bg-lafke-surface border-lafke-line text-lafke-default not-disabled:hover:bg-lafke-brand-50",
-  ghost: "bg-transparent text-lafke-primary not-disabled:hover:bg-lafke-brand-50",
+    "bg-lafke-surface border-lafke-line-strong text-lafke-default not-disabled:hover:bg-lafke-surface-hover enabled:active:bg-lafke-surface-active",
+  ghost:
+    "bg-transparent text-lafke-default not-disabled:hover:bg-lafke-surface-hover enabled:active:bg-lafke-surface-active",
   danger: "bg-lafke-danger text-lafke-on-primary not-disabled:hover:bg-lafke-danger-hover",
 } satisfies Record<ButtonTone, string>;
 const sizes = {
-  small: "h-8 px-3 text-xs/5",
-  medium: "h-11 px-4 text-sm",
-  large: "h-13 px-6 text-sm",
+  small: "h-(--lafke-control-sm) px-2.5 text-xs",
+  medium: "h-(--lafke-control-md) px-3.5 text-sm",
+  large: "h-(--lafke-control-lg) px-5 text-sm",
 } satisfies Record<ButtonSize, string>;
 export function buttonVariants({
   tone = "primary",

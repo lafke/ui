@@ -42,7 +42,7 @@ export function Skeleton({
           <div
             className={cn(
               skeletonClasses,
-              "lafke-skeleton--block h-[80px] rounded-md bg-lafke-brand-50",
+              "lafke-skeleton--block h-[80px] rounded-md bg-lafke-canvas",
             )}
           />
           <div className={skeletonClasses} style={{ width: "66%" }} />

@@ -1,6 +1,16 @@
 @import "./variables.css";
 
 @theme inline {
+  --color-lafke-line-strong: var(--lafke-line-strong);
+  --color-lafke-line-hover: var(--lafke-line-hover);
+  --color-lafke-control-line: var(--lafke-control-line);
+  --color-lafke-inverse-muted: var(--lafke-inverse-muted);
+  --color-lafke-inverse: var(--lafke-inverse);
+  --color-lafke-surface-disabled: var(--lafke-surface-disabled);
+  --color-lafke-surface-selected: var(--lafke-surface-selected);
+  --color-lafke-surface-active: var(--lafke-surface-active);
+  --color-lafke-surface-hover: var(--lafke-surface-hover);
+  --color-lafke-canvas: var(--lafke-canvas);
   --color-lafke-divider-inverse: var(--lafke-divider-inverse);
   --font-lafke-sans: var(--lafke-font-sans);
   --font-lafke-mono: var(--lafke-font-mono);
@@ -28,6 +38,7 @@
   --color-lafke-badge-flat-dark: var(--lafke-badge-flat-dark);
   --animate-lafke-progress: var(--lafke-animate-progress);
   --color-lafke-primary: var(--lafke-primary);
+  --color-lafke-primary-active: var(--lafke-primary-active);
   --color-lafke-primary-hover: var(--lafke-primary-hover);
   --color-lafke-focus: var(--lafke-focus-ring);
   --color-lafke-info: var(--lafke-info);
@@ -37,6 +48,7 @@
   --color-lafke-warning: var(--lafke-warning);
   --color-lafke-warning-subtle: var(--lafke-warning-subtle);
   --color-lafke-warning-solid: var(--lafke-warning-solid);
+  --color-lafke-critical: var(--lafke-critical);
   --color-lafke-danger: var(--lafke-danger);
   --color-lafke-danger-hover: var(--lafke-danger-hover);
   --color-lafke-danger-subtle: var(--lafke-danger-subtle);

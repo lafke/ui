@@ -20,19 +20,21 @@ function utility(name: string) {
   return name.replace(/^color-/, "bg-").replace(/^radius-/, "rounded-");
 }
 
-const rows = tokens.map(({ name, value }) => {
-  const examples = aliases
-    .filter((alias) => alias.value.includes(`var(${name})`))
-    .map((alias) => utility(alias.name.replace("--line-height", "")));
-  if (name === "--lafke-spacing") examples.push("gap-3, px-1.5, h-11 (Tailwind scale)");
-  if (name.startsWith("--lafke-duration-")) examples.push(name.replace("--lafke-", ""));
-  if (name.startsWith("--lafke-shadow-")) examples.push(`shadow-(${name})`);
-  if (!examples.length) {
-    const standard = name.replace("--lafke-", "").replace("--line-height", "");
-    if (/^(radius-|tracking-|ease-|text-)/.test(standard)) examples.push(utility(standard));
-  }
-  return { name, value, examples: examples.join(", ") };
-});
+const rows = tokens
+  .filter(({ name }, index) => tokens.findIndex((t) => t.name === name) === index)
+  .map(({ name, value }) => {
+    const examples = aliases
+      .filter((alias) => alias.value.includes(`var(${name})`))
+      .map((alias) => utility(alias.name.replace("--line-height", "")));
+    if (name === "--lafke-spacing") examples.push("gap-3, px-1.5, h-11 (Tailwind scale)");
+    if (name.startsWith("--lafke-duration-")) examples.push(name.replace("--lafke-", ""));
+    if (name.startsWith("--lafke-shadow-")) examples.push(`shadow-(${name})`);
+    if (!examples.length) {
+      const standard = name.replace("--lafke-", "").replace("--line-height", "");
+      if (/^(radius-|tracking-|ease-|text-)/.test(standard)) examples.push(utility(standard));
+    }
+    return { name, value, examples: examples.join(", ") };
+  });
 
 export const Reference: StoryObj = {
   render: () => (
@@ -47,7 +49,7 @@ export const Reference: StoryObj = {
       <h1
         style={{
           margin: 0,
-          fontWeight: 500,
+          fontWeight: 600,
           fontSize: "var(--lafke-text-2xl)",
           lineHeight: "var(--lafke-text-2xl--line-height)",
         }}

@@ -99,7 +99,12 @@ and `shadow-(--lafke-shadow-lg)`. Extend the merge configuration and tests for n
 - Use standard Tailwind spacing classes such as `gap-3`, `px-1.5` and `h-11`. Use `var(--spacing)` in arbitrary calculations. Plain tokens and prose retain `--lafke-spacing`. This holds
   for `gap`, `padding`, `margin`, and for widths, heights and offsets up to 64px. 1px hairlines
   stay `1px`; larger layout widths stay in `px`.
-- Use `rounded-xs` through `rounded-2xl` for radii, shadows are `--lafke-shadow-md`, `-lg`
+- Use neutral surfaces and separators for lists. Reserve blue for actions, links, selection
+  and focus. Use `bg-lafke-surface-hover`, `bg-lafke-surface-selected` and
+  `bg-lafke-surface-disabled` for their respective states. Use `border-lafke-control-line` on fields.
+- Match controls with `h-(--lafke-control-md)` or the sm and lg variants. Use `tabular-nums`
+  for comparisons and `font-lafke-mono` for code. See Product → Workspace in Storybook.
+- Prefer square corners through `rounded-md` and reserve shadows for overlays. Shadows are `--lafke-shadow-md`, `-lg`
   and `-xl`, and use the Tailwind utilities `ease-in`, `ease-out`, `ease-in-out`, plus `ease-lafke-sheet` for the drawer
   curve. Never use the CSS keywords `ease` or `ease-out`: they are different curves.
 - Durations are 75, 100, 150, 200, 300, 500, 700 or 1000ms.

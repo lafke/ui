@@ -4,8 +4,8 @@ import { cn } from "../../utils/cn";
 
 const dayClasses = cn(
   "lafke-calendar__day h-8 p-0 border-0 bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer",
-  "hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
-  "data-[today]:font-semibold data-[today]:text-lafke-primary data-[state=between]:bg-lafke-brand-50",
+  "hover:bg-lafke-surface-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
+  "data-[today]:font-semibold data-[today]:text-lafke-primary data-[state=between]:bg-lafke-surface-selected",
   "[&[data-state]:not([data-state=between])]:rounded-md [&[data-state]:not([data-state=between])]:bg-lafke-primary [&[data-state]:not([data-state=between])]:text-lafke-on-primary",
   "[&[data-state]:not([data-state=between])]:font-medium",
 );
@@ -36,9 +36,9 @@ function sameDay(a: Date, b: Date): boolean {
 }
 
 const calendarButton =
-  "lafke-calendar__action inline-flex items-center justify-center border-0 rounded-sm bg-transparent [font-family:inherit] font-normal leading-[normal] cursor-pointer";
-const navButton = cn(calendarButton, "size-7 p-0 text-lafke-brand-900 [font-size:inherit]");
-const footerButton = cn(calendarButton, "py-0.5 px-1 text-lafke-primary text-xs leading-[normal]");
+  "lafke-calendar__action inline-flex items-center justify-center border-0 rounded-sm bg-transparent [font-family:inherit] font-normal cursor-pointer";
+const navButton = cn(calendarButton, "size-7 p-0 text-lafke-default [font-size:inherit]");
+const footerButton = cn(calendarButton, "py-0.5 px-1 text-lafke-primary text-xs");
 
 /** Month grid that starts on Monday. */
 export function Calendar({
@@ -94,7 +94,7 @@ export function Calendar({
   return (
     <div
       className={cn(
-        "lafke-calendar leading-[normal] box-border w-[336px] max-w-full p-4 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans",
+        "lafke-calendar box-border w-[336px] max-w-full p-4 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans",
         className,
       )}
     >

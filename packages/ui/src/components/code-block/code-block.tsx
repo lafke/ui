@@ -3,7 +3,7 @@ import { cn } from "../../utils/cn";
 import { CopyButton } from "../copy-button";
 
 const codePreClasses =
-  "lafke-code__pre m-0 overflow-x-auto pt-0 pb-6 px-6 [font-family:inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-brand-300 focus-visible:-outline-offset-4";
+  "lafke-code__pre m-0 overflow-x-auto pt-0 pb-4 px-4 [font-family:inherit] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-inverse-muted focus-visible:-outline-offset-4";
 export interface CodeBlockProps {
   code: string;
   /** Shown at the top left, such as "Shell". */
@@ -42,7 +42,7 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "lafke-code [&_code]:[font-family:monospace] box-border overflow-hidden p-0 pt-5 rounded-lg bg-lafke-brand-950 text-lafke-on-primary font-lafke-mono text-sm data-[inline]:flex data-[inline]:items-center data-[inline]:gap-4 data-[inline]:py-3.5 data-[inline]:pr-4 data-[inline]:pl-5",
+        "lafke-code [&_code]:font-lafke-mono box-border overflow-hidden p-0 pt-4 rounded-md bg-lafke-inverse text-lafke-on-primary font-lafke-mono text-sm data-[inline]:flex data-[inline]:items-center data-[inline]:gap-4 data-[inline]:py-2.5 data-[inline]:pr-4 data-[inline]:pl-5",
         className,
       )}
       data-inline={inline ? "" : undefined}
@@ -52,20 +52,20 @@ export function CodeBlock({
         <>
           {prompt ? (
             <span
-              className="lafke-code__prompt text-lafke-brand-300 select-none"
+              className="lafke-code__prompt text-lafke-inverse-muted select-none"
               aria-hidden="true"
             >
               $
             </span>
           ) : null}
-          <pre className={cn(codePreClasses, "flex-1 min-w-0 p-0 text-base")} tabIndex={0}>
+          <pre className={cn(codePreClasses, "flex-1 min-w-0 p-0 text-sm")} tabIndex={0}>
             <code>{code}</code>
           </pre>
           {action}
         </>
       ) : (
         <>
-          <div className="lafke-code__header flex items-center justify-between mt-0 mb-5 mx-6 text-lafke-brand-200 font-lafke-sans font-normal text-xs">
+          <div className="lafke-code__header flex items-center justify-between mt-0 mb-3 mx-4 text-lafke-inverse-muted font-lafke-sans font-normal text-xs">
             <span>{language}</span>
             {action}
           </div>

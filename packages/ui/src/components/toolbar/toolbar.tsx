@@ -18,7 +18,7 @@ export function Toolbar({ title, selection, className, children, ...props }: Too
   return (
     <BaseToolbar.Root
       className={cn(
-        "lafke-toolbar flex items-center justify-between gap-4 box-border py-2 px-3 border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans data-[selection]:bg-lafke-brand-50",
+        "lafke-toolbar flex items-center justify-between gap-4 box-border py-2 px-3 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans data-[selection]:bg-lafke-surface-selected",
         className,
       )}
       data-selection={selection ? "" : undefined}
@@ -38,7 +38,7 @@ export function ToolbarButton({
   return (
     <BaseToolbar.Button
       className={cn(
-        "lafke-toolbar__button hover:not-data-[disabled]:bg-lafke-brand-50 h-8 py-0 px-3.5 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-primary font-lafke-sans font-normal text-xs cursor-pointer data-[danger]:text-lafke-danger focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
+        "lafke-toolbar__button hover:not-data-[disabled]:bg-lafke-surface-hover h-(--lafke-control-sm) py-0 px-2.5 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans font-normal text-xs cursor-pointer data-[danger]:text-lafke-danger focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:outline-offset-1",
         className,
       )}
       data-danger={danger ? "" : undefined}

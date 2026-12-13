@@ -14,7 +14,7 @@ export function PasswordField(props: PasswordFieldProps) {
       endAdornment={
         <button
           type="button"
-          className="lafke-password-toggle inline-flex flex-none items-center justify-center size-7 p-0 border-0 rounded-sm bg-transparent text-lafke-brand-900 cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus disabled:text-lafke-disabled disabled:cursor-not-allowed"
+          className="lafke-password-toggle inline-flex flex-none items-center justify-center size-7 p-0 border-0 rounded-sm bg-transparent text-lafke-default cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus disabled:text-lafke-disabled disabled:cursor-not-allowed"
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
           disabled={props.disabled}

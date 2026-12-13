@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
+import { selectedRowMarker } from "../../utils/slots";
 import { Skeleton } from "../skeleton";
 
 export interface DataTableColumn<Row> {
@@ -30,7 +31,7 @@ export interface DataTableProps<Row> {
 }
 
 const cellClasses =
-  "lafke-table__cell box-content h-13 py-0 px-4 border-0 border-t border-solid border-t-lafke-line text-sm leading-[normal]";
+  "lafke-table__cell box-border h-(--lafke-row-height) py-2 px-3 tabular-nums border-0 border-t border-solid border-t-lafke-line text-sm";
 export function DataTable<Row>({
   columns,
   rows,
@@ -46,10 +47,7 @@ export function DataTable<Row>({
 }: DataTableProps<Row>) {
   return (
     <div
-      className={cn(
-        "lafke-table overflow-hidden border border-solid border-lafke-line rounded-lg bg-lafke-surface text-lafke-default font-lafke-sans",
-        className,
-      )}
+      className={cn("lafke-table overflow-x-auto text-lafke-default font-lafke-sans", className)}
     >
       <table className="lafke-table__grid w-full border-collapse" aria-busy={loading || undefined}>
         {caption ? (
@@ -63,7 +61,7 @@ export function DataTable<Row>({
               const active = sort?.key === column.key ? sort : null;
               return (
                 <th
-                  className="lafke-table__header box-content leading-[normal] h-10 py-0 px-4 bg-lafke-brand-50 text-lafke-default text-xs font-medium text-left"
+                  className="lafke-table__header box-border h-9 py-0 px-3 bg-lafke-canvas text-lafke-muted text-xs font-medium text-left"
                   key={column.key}
                   scope="col"
                   style={{ width: column.width }}
@@ -74,7 +72,7 @@ export function DataTable<Row>({
                   {column.sortable ? (
                     <button
                       type="button"
-                      className="lafke-table__sort [&_svg]:text-lafke-primary inline-flex items-center gap-2 p-0 border-0 bg-transparent text-inherit [font:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus"
+                      className="lafke-table__sort [&_svg]:text-lafke-muted inline-flex items-center gap-2 p-0 border-0 bg-transparent text-inherit [font:inherit] cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus"
                       onClick={() =>
                         onSortChange?.({
                           key: column.key,
@@ -114,7 +112,7 @@ export function DataTable<Row>({
                 const id = getRowId(row);
                 return (
                   <tr
-                    className="lafke-table__row data-[selected]:bg-lafke-brand-50 data-[clickable]:cursor-pointer data-[clickable]:hover:bg-lafke-brand-50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2"
+                    className="lafke-table__row data-[selected]:bg-lafke-surface-selected data-[clickable]:cursor-pointer data-[clickable]:not-data-selected:hover:bg-lafke-surface-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2"
                     key={id}
                     data-selected={id === selectedId ? "" : undefined}
                     data-clickable={onRowClick ? "" : undefined}
@@ -132,8 +130,14 @@ export function DataTable<Row>({
                         : undefined
                     }
                   >
-                    {columns.map((column) => (
-                      <td className={cellClasses} key={column.key}>
+                    {columns.map((column, index) => (
+                      <td
+                        className={cn(
+                          cellClasses,
+                          index === 0 && id === selectedId && selectedRowMarker,
+                        )}
+                        key={column.key}
+                      >
                         {column.cell
                           ? column.cell(row)
                           : (row as Record<string, ReactNode>)[column.key]}
@@ -145,7 +149,7 @@ export function DataTable<Row>({
         </tbody>
       </table>
       {!loading && rows.length === 0 ? (
-        <p className="lafke-table__empty m-0 py-12 px-4 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-sm leading-[normal] text-center">
+        <p className="lafke-table__empty m-0 py-12 px-4 border-0 border-t border-solid border-t-lafke-line text-lafke-muted text-sm text-center">
           {emptyMessage}
         </p>
       ) : null}
