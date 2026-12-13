@@ -45,6 +45,10 @@ export function Rating({
   function onKeyDown(event: KeyboardEvent) {
     if (event.key === "ArrowRight" || event.key === "ArrowUp") set(current + 1);
     else if (event.key === "ArrowLeft" || event.key === "ArrowDown") set(current - 1);
+    else if (event.key === "Home") set(0);
+    else if (event.key === "End") set(max);
+    else if (/^\d$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey)
+      set(Number(event.key));
     else return;
     event.preventDefault();
   }
@@ -56,6 +60,7 @@ export function Rating({
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={current}
+      aria-valuetext={`${current} of ${max}`}
       aria-disabled={disabled || undefined}
       aria-readonly={readOnly || undefined}
       tabIndex={interactive ? 0 : -1}

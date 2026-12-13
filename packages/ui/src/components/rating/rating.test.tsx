@@ -22,3 +22,18 @@ it("previews a mouse rating without committing it and clears when clicked again"
   expect(highlighted()).toHaveLength(0);
   expect(onValueChange).toHaveBeenLastCalledWith(0);
 });
+
+it("jumps to either end or to a number, and reads the value out of the total", () => {
+  render(<Rating aria-label="Confidence" defaultValue={2} />);
+  const rating = screen.getByRole("slider", { name: "Confidence" });
+  const value = () => rating.getAttribute("aria-valuetext");
+  expect(value()).toBe("2 of 5");
+  fireEvent.keyDown(rating, { key: "End" });
+  expect(value()).toBe("5 of 5");
+  fireEvent.keyDown(rating, { key: "Home" });
+  expect(value()).toBe("0 of 5");
+  fireEvent.keyDown(rating, { key: "4" });
+  expect(value()).toBe("4 of 5");
+  fireEvent.keyDown(rating, { key: "1", metaKey: true });
+  expect(value()).toBe("4 of 5");
+});
