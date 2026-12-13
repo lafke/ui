@@ -1,3 +1,4 @@
+import { focusInput } from "../../utils/focus-input";
 import { controlClasses, controlInputClasses } from "../../utils/slots";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { cn } from "../../utils/cn";
@@ -36,7 +37,7 @@ export function TextField({
       className={className}
     >
       {({ id: inputId, describedBy, invalid }) => (
-        <div className={controlClasses}>
+        <div className={controlClasses} onClick={focusInput}>
           {startAdornment}
           <input
             id={inputId}
