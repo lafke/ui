@@ -57,6 +57,7 @@ export * from "./components/segmented-control";
 export * from "./components/select";
 export * from "./components/separator";
 export * from "./components/severity-badge";
+export * from "./components/severity-bar";
 export * from "./components/skeleton";
 export * from "./components/slider";
 export * from "./components/source-snippet";

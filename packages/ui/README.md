@@ -128,3 +128,7 @@ Use `<InputGroup label="Timeout" suffix="seconds" />` for text or controls separ
 ## KeyValueInput
 
 Use `<KeyValueInput label="Headers" defaultValue={[{key:"Accept",value:"application/json"}]} />`. Rows stay ordered and allow duplicate keys. Validate keys in the application before saving.
+
+## SeverityBar
+
+Use `<SeverityBar counts={{ critical: 2, high: 4, low: 9 }} />` for a proportional breakdown. Missing, negative and non-finite counts are treated as zero. Keep the legend visible when space allows.
