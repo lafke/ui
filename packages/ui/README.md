@@ -77,6 +77,18 @@ Instant transitions skip the animation. Reduced motion removes scaling and slidi
 previews, leaving a short fade. Keep custom animations such as indeterminate
 progress in the token package and use the corresponding `animate-*` utility.
 
+## Slider steps
+
+Use `step` to snap values from `min` and `showSteps` to display ticks. Choose a step that divides
+the range evenly. For more than 100 intervals the scale skips ticks without changing the step.
+Use `largeStep` for Page Up, Page Down and Shift + Arrow. On a range, `minStepsBetweenValues`
+sets the minimum gap in steps.
+
+```tsx
+<Slider label="Confidence threshold" min={0} max={100} step={10} showSteps defaultValue={60} />
+<RangeSlider label="Scan window" min={0} max={24} step={2} showSteps defaultValue={[8, 18]} />
+```
+
 ## Free-form tags
 
 Use `TagInput` for free text, `MultiSelect` for a fixed set of options, and `Chip` for
