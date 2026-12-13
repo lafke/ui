@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Select, type Option } from "../select";
 import { TextField } from "../text-field";
@@ -47,6 +47,19 @@ export function FilterBuilder({
 }: FilterBuilderProps) {
   const [internal, setInternal] = useState(defaultValue);
   const current = value ?? internal;
+  const root = useRef<HTMLFieldSetElement>(null);
+  const focusRule = useRef<number | null>(null);
+  // Adding starts on the new condition, and removing does not leave the focus on nothing.
+  useLayoutEffect(() => {
+    const index = focusRule.current;
+    if (index === null) return;
+    focusRule.current = null;
+    const rule = root.current?.querySelectorAll(".lafke-filters__rule")[index];
+    (
+      rule?.querySelector<HTMLElement>('[role="combobox"]') ??
+      root.current?.querySelector<HTMLElement>(".lafke-filters__add")
+    )?.focus();
+  }, [current.rules.length]);
   function update(next: FilterValue) {
     if (value === undefined) setInternal(next);
     onValueChange?.(next);
@@ -60,6 +73,7 @@ export function FilterBuilder({
   const first = fields[0];
   return (
     <fieldset
+      ref={root}
       disabled={disabled}
       className={cn(
         "lafke-filters @container min-w-0 p-0 m-0 border-0 text-lafke-default font-lafke-sans text-sm",
@@ -125,7 +139,10 @@ export function FilterBuilder({
               tone="secondary"
               disabled={disabled}
               aria-label={"Remove condition " + (i + 1)}
-              onClick={() => updateRules(current.rules.filter((_, j) => i !== j))}
+              onClick={() => {
+                focusRule.current = Math.min(i, current.rules.length - 2);
+                updateRules(current.rules.filter((_, j) => i !== j));
+              }}
             >
               <Trash2 size={16} aria-hidden="true" />
             </IconButton>
@@ -135,11 +152,12 @@ export function FilterBuilder({
       <Button
         size="small"
         tone="secondary"
-        className="mt-4 gap-2"
+        className="lafke-filters__add mt-4 gap-2"
         disabled={disabled || !first}
         onClick={() => {
-          if (first)
-            updateRules([...current.rules, { field: first.value, operator: "is", value: "" }]);
+          if (!first) return;
+          focusRule.current = current.rules.length;
+          updateRules([...current.rules, { field: first.value, operator: "is", value: "" }]);
         }}
       >
         <Plus size={14} aria-hidden="true" />
