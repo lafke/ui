@@ -1,4 +1,4 @@
-import type { FocusEvent, HTMLAttributes, ReactNode } from "react";
+import { useEffect, useRef, type FocusEvent, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "../../utils/cn";
 
 export type MarqueeOrientation = "horizontal" | "vertical";
@@ -19,6 +19,9 @@ export interface MarqueeProps extends HTMLAttributes<HTMLDivElement> {
   /** Stops the motion, for a page that offers its own control. */
   paused?: boolean;
 }
+
+const focusable =
+  "a[href],area[href],button,input,select,textarea,summary,iframe,[tabindex],[contenteditable]";
 
 // Each copy moves by its own length, so the second one lands where the first began.
 const copyClasses =
@@ -48,6 +51,15 @@ export function Marquee({
   ...props
 }: MarqueeProps) {
   const classes = orientations[orientation];
+  const second = useRef<HTMLDivElement>(null);
+
+  // The second copy must take clicks, since it is on screen as often as the first, so it cannot
+  // be inert. It only leaves the tab order.
+  useEffect(() => {
+    second.current?.querySelectorAll<HTMLElement>(focusable).forEach((element) => {
+      element.tabIndex = -1;
+    });
+  });
 
   // Keyboard focus lays the content out to be scrolled. Browsers leave a partly visible
   // item where it is, so bring the whole of it into view, and start over when focus leaves.
@@ -88,8 +100,9 @@ export function Marquee({
         >
           {children}
         </div>
-        {/* A second copy closes the loop. It is out of reach of pointers, focus and readers. */}
+        {/* A second copy closes the loop. It is hidden from readers and the keyboard. */}
         <div
+          ref={second}
           className={cn(
             copyClasses,
             classes.copy,
@@ -97,7 +110,10 @@ export function Marquee({
           )}
           style={{ animationDuration: `${duration}s` }}
           aria-hidden="true"
-          inert
+          // A click must not leave the focus on something that is hidden from readers.
+          onMouseDown={(event) => {
+            if ((event.target as Element).closest(focusable)) event.preventDefault();
+          }}
         >
           {children}
         </div>

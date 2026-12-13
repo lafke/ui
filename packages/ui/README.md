@@ -191,7 +191,7 @@ Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. E
 
 ### Children
 
-To close the loop, the children are rendered twice and both copies are mounted. Pass presentational content: text, badges, logos, images and links. Do not pass `id`s, which would repeat, or components that fetch, track, play, take input or keep state. Each of those would run twice and the copies could drift apart. The second copy is hidden from screen readers and ignores pointers and the keyboard, so a link there cannot be clicked until the first copy comes round again.
+To close the loop, the children are rendered twice and both copies are mounted. Pass presentational content: text, badges, logos, images and links. Do not pass `id`s, which would repeat, or components that fetch, track, play, take input or keep state. Each of those would run twice and the copies could drift apart. The second copy is hidden from screen readers and left out of the tab order, though its links can be clicked.
 
 ### Pausing
 

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Marquee } from "../..";
 
@@ -23,6 +23,11 @@ describe("Marquee", () => {
     expect(screen.getAllByRole("link")).toHaveLength(1);
     const copies = screen.getAllByText("Advisory");
     expect(copies).toHaveLength(2);
-    expect(copies[1]!.parentElement!.hasAttribute("inert")).toBe(true);
+    expect(copies[0]!.getAttribute("tabindex")).toBeNull();
+    expect(copies[1]!.getAttribute("tabindex")).toBe("-1");
+    expect(copies[1]!.parentElement!.hasAttribute("inert")).toBe(false);
+    // A click goes through, without moving the focus into the hidden copy.
+    expect(fireEvent.mouseDown(copies[1]!)).toBe(false);
+    expect(fireEvent.click(copies[1]!)).toBe(true);
   });
 });
