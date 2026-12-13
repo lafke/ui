@@ -1,3 +1,4 @@
+import { focusInput } from "../../utils/focus-input";
 import { controlClasses, controlIconClasses, controlInputClasses } from "../../utils/slots";
 import { Search } from "lucide-react";
 import type { InputHTMLAttributes, ReactNode } from "react";
@@ -58,7 +59,11 @@ export function SearchField({ shortcut, palette, className, ...props }: SearchFi
   }
 
   return (
-    <div className={cn(controlClasses, "lafke-search gap-3", className)} role="search">
+    <div
+      className={cn(controlClasses, "lafke-search gap-3", className)}
+      role="search"
+      onClick={focusInput}
+    >
       <Search size={18} className={controlIconClasses} aria-hidden="true" />
       <input type="search" className={controlInputClasses} {...props} />
       {key}
