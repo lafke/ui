@@ -102,7 +102,7 @@ sets the minimum gap in steps.
 ## Free-form tags
 
 Use `TagInput` for free text, `MultiSelect` for a fixed set of options, and `Chip` for
-a single removable label. Enter or comma commits a tag. Backspace in an empty input
+a single removable label. Enter or comma commits a tag, as does leaving the box. Backspace in an empty input
 removes the last tag. Paste comma-separated or multiline text to add several tags.
 Whitespace is trimmed and duplicate additions are ignored (case-sensitive).
 

@@ -41,3 +41,20 @@ it("associates the error and disables editing and removal", () => {
   expect(input.getAttribute("aria-describedby")).toBe(screen.getByText("Invalid tag").id);
   expect(screen.getByRole("button").hasAttribute("disabled")).toBe(true);
 });
+
+it("adds the typed tag when focus leaves, but not when the window does", () => {
+  const change = vi.fn();
+  render(
+    <>
+      <TagInput label="Keywords" onValueChange={change} />
+      <button>Save</button>
+    </>,
+  );
+  const input = screen.getByRole("textbox", { name: "Keywords" });
+  input.focus();
+  fireEvent.change(input, { target: { value: "audit" } });
+  fireEvent.blur(input);
+  expect(change).not.toHaveBeenCalled();
+  screen.getByRole("button", { name: "Save" }).focus();
+  expect(change).toHaveBeenCalledExactlyOnceWith(["audit"]);
+});

@@ -101,6 +101,11 @@ export function TagInput({
             placeholder={tags.length ? "" : placeholder}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
+            // Leaving the box keeps what was typed, instead of dropping it on save.
+            onBlur={(event) => {
+              // Switching window also blurs, and the word may not be finished.
+              if (draft && document.activeElement !== event.target) commit(draft);
+            }}
             onKeyDown={(event) => {
               if (event.nativeEvent.isComposing || event.keyCode === 229) return;
               if (event.key === "Backspace" && !draft && tags.length) {
