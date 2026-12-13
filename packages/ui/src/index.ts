@@ -25,6 +25,7 @@ export * from "./components/data-table";
 export * from "./components/date-picker-field";
 export * from "./components/description-list";
 export * from "./components/dialog";
+export * from "./components/diff-viewer";
 export * from "./components/drawer";
 export * from "./components/drift-diff";
 export * from "./components/empty-state";
