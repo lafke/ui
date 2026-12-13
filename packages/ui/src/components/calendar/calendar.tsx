@@ -4,7 +4,7 @@ import { cn } from "../../utils/cn";
 
 const dayClasses = cn(
   "lafke-calendar__day aspect-square w-full min-w-0 tabular-nums p-0 border-0 bg-transparent text-lafke-default font-lafke-sans font-normal text-sm cursor-pointer",
-  "not-data-state:hover:bg-lafke-surface-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
+  "not-data-state:rounded-md not-data-state:hover:bg-lafke-surface-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-lafke-focus focus-visible:-outline-offset-2",
   "data-[today]:font-semibold data-[today]:text-lafke-primary data-[state=between]:bg-lafke-surface-selected",
   "data-[state=single]:rounded-md data-[state=start]:rounded-s-md data-[state=end]:rounded-e-md [&[data-state]:not([data-state=between])]:bg-lafke-primary [&[data-state]:not([data-state=between])]:text-lafke-on-primary",
   "[&[data-state]:not([data-state=between])]:font-medium",
@@ -101,12 +101,12 @@ export function Calendar({
   return (
     <div
       className={cn(
-        "lafke-calendar box-border w-64 pointer-coarse:w-84 max-w-full p-3 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans",
+        "lafke-calendar box-border w-70 pointer-coarse:w-84 max-w-full p-3 border border-solid border-lafke-line rounded-md bg-lafke-surface text-lafke-default font-lafke-sans",
         className,
       )}
     >
-      <div className="lafke-calendar__header flex items-center justify-between mb-1">
-        <span className="lafke-calendar__title ps-1 text-sm font-medium" aria-live="polite">
+      <div className="lafke-calendar__header flex items-center justify-between mb-2">
+        <span className="lafke-calendar__title ps-1 text-base font-semibold" aria-live="polite">
           {new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(month)}
         </span>
         <div className="lafke-calendar__nav flex gap-1">
@@ -128,11 +128,15 @@ export function Calendar({
           </button>
         </div>
       </div>
-      <div className="lafke-calendar__grid grid grid-cols-7" role="grid" aria-label="Calendar">
+      <div
+        className="lafke-calendar__grid grid grid-cols-7 gap-y-0.5"
+        role="grid"
+        aria-label="Calendar"
+      >
         {weekdays.map((name, i) => (
           <span
             key={i}
-            className="lafke-calendar__weekday py-1 text-lafke-muted text-xs text-center"
+            className="lafke-calendar__weekday py-1.5 text-lafke-muted text-xs text-center"
             role="columnheader"
           >
             {name}
