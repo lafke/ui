@@ -3,6 +3,7 @@ export { cn } from "./utils/cn";
 export * from "./components/accordion";
 export * from "./components/alert";
 export * from "./components/alert-dialog";
+export * from "./components/app-shell";
 export * from "./components/avatar";
 export * from "./components/badge";
 export * from "./components/banner";

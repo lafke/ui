@@ -144,3 +144,7 @@ Pass `fields` as an array of `{ value, label, options? }`. A field with options 
 ## Sidebar
 
 Pass `items` with `href`, `label` and a Lucide `icon`. Set `current` to the active href. Use `collapsed` with `onCollapsedChange` to control the rail, or `defaultCollapsed` for local state. Keep `collapsible={false}` for a fixed navigation list.
+
+## AppShell
+
+Use `AppShell` as the top-level layout. Pass Sidebar props to `navigation`, a page title to `header` and page content as children. Below 48rem, navigation opens in a Drawer and closes on link selection or Escape. The shell already includes a main landmark.

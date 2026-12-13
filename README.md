@@ -57,7 +57,7 @@ For projects without React, install `@lafke/tokens` directly. In an Astro projec
 
 ## Components
 
-81 component folders, every one shown in Storybook.
+82 component folders, every one shown in Storybook.
 
 | Group        | Components                                                                                                                                                                                                                                                                                                  |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -70,7 +70,7 @@ For projects without React, install `@lafke/tokens` directly. In an Astro projec
 | Security     | SecretField, SeverityBar, FindingCard, FindingRow, FixCommand, SourceSnippet, VersionChange, ScanProgress, DriftDiff                                                                                                                                                                                        |
 | Typography   | Prose, ProsePre                                                                                                                                                                                                                                                                                             |
 | Brand        | Logo, BrandBadge                                                                                                                                                                                                                                                                                            |
-| Layout       | Separator, ScrollArea, ResizablePanels                                                                                                                                                                                                                                                                      |
+| Layout       | AppShell, Separator, ScrollArea, ResizablePanels                                                                                                                                                                                                                                                            |
 
 Simple ones are written here; anything with focus handling, popups or keyboard behavior builds on
 [Base UI](https://base-ui.com). Icons are [Lucide](https://lucide.dev).
