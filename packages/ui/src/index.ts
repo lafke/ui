@@ -48,6 +48,7 @@ export * from "./components/number-input";
 export * from "./components/otp-input";
 export * from "./components/pagination";
 export * from "./components/password-field";
+export * from "./components/password-strength";
 export * from "./components/popover";
 export * from "./components/progress";
 export * from "./components/prose";

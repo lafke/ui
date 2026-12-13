@@ -178,3 +178,7 @@ Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. E
 ## Marquee
 
 `<Marquee aria-label="…">` scrolls its children in a loop, with `orientation`, `reverse` and `duration` (seconds per pass). It fades out at both ends, pauses on hover, and lays the content out statically for keyboard focus and reduced motion. Children are rendered twice to close the loop, so do not give them ids. It has no pause button. Content that keeps moving needs a way to stop it (WCAG 2.2.2), so add a control that drives `paused` where the content matters.
+
+## PasswordField strength and PasswordStrength
+
+`<PasswordField label="New password" strength />` adds a strength meter and a checklist. Pass `strength={{ mode: "popover" }}` to show them only while the field has focus, or set `rules`, `levels`, `levelLabel`, `title`, `showLevel` and `showRules`. `passwordRules({ minLength, specialCharacters, exclude })` builds the default rules; add your own `{ id, label, test }` objects to it. `passwordStrength(value, rules)` returns the same result for form validation, and `<PasswordStrength value={…} />` draws the meter beside any input. The meter is guidance only, so validate passwords on the server. NIST SP 800-63B advises length and a blocklist over character rules.

@@ -1,4 +1,4 @@
-import { PasswordField } from "@lafke/ui";
+import { PasswordField, passwordRules } from "@lafke/ui";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta = {
@@ -17,3 +17,14 @@ export const Invalid: Story = {
   args: { defaultValue: "short", error: "Please enter a valid value." },
 };
 export const Disabled: Story = { args: { disabled: true } };
+const signup = { label: "New password", description: undefined };
+export const Strength: Story = { args: { ...signup, strength: true, defaultValue: "lafke1" } };
+export const StrengthPopover: Story = { args: { ...signup, strength: { mode: "popover" } } };
+export const StrengthCustom: Story = {
+  args: {
+    ...signup,
+    strength: {
+      rules: passwordRules({ minLength: 12, specialCharacters: "&!@", exclude: ["lowercase"] }),
+    },
+  },
+};

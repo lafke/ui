@@ -22,6 +22,7 @@ export function TextField({
   className,
   required,
   disabled,
+  "aria-describedby": extraDescription,
   ...props
 }: TextFieldProps) {
   return (
@@ -41,7 +42,8 @@ export function TextField({
             id={inputId}
             className={cn(controlInputClasses)}
             aria-invalid={invalid || undefined}
-            aria-describedby={describedBy}
+            // Keep the field's own message when the caller describes it further.
+            aria-describedby={cn(describedBy, extraDescription) || undefined}
             required={required}
             disabled={disabled}
             {...props}
