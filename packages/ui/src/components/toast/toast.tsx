@@ -1,7 +1,7 @@
 import { cn } from "../../utils/cn";
 import { Toast as BaseToast } from "@base-ui/react/toast";
 import { CircleAlert, CircleCheck, Info, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 
 export type ToastTone = "info" | "success" | "warning" | "error";
 
@@ -85,8 +85,26 @@ export function ToastProvider({
   );
 }
 
+// A failure that fades by itself is easy to miss, so it stays and interrupts.
+const failure = { timeout: 0, priority: "high" } as const;
+
 /**
  * `add({ title, description, type: "success", actionProps: { children: "Undo", onClick } })`.
- * `type` is one of info, success, warning and error.
+ * `type` is one of info, success, warning and error. An error stays until it is dismissed;
+ * pass a `timeout` to change that.
  */
-export const useToast = BaseToast.useToastManager;
+export function useToast() {
+  const manager = BaseToast.useToastManager();
+  return useMemo(() => {
+    const add: typeof manager.add = (options) =>
+      manager.add(options.type === "error" ? { ...failure, ...options } : options);
+    const update: typeof manager.update = (id, options) =>
+      manager.update(
+        id,
+        typeof options !== "function" && options.type === "error"
+          ? { ...failure, ...options }
+          : options,
+      );
+    return { ...manager, add, update };
+  }, [manager]);
+}
