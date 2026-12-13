@@ -142,4 +142,31 @@ describe("TransferList", () => {
     expect(change).not.toHaveBeenCalled();
     expect(list("Available").tabIndex).toBe(-1);
   });
+
+  it("submits and reports only the values it shows", () => {
+    const change = vi.fn();
+    const field = (all: TransferListItem[]) => (
+      <form aria-label="Settings">
+        <TransferList
+          label="Ecosystems"
+          name="ecosystems"
+          items={all}
+          defaultValue={["npm", "deleted", "npm"]}
+          onValueChange={change}
+        />
+      </form>
+    );
+    const sent = () => new FormData(screen.getByRole<HTMLFormElement>("form")).getAll("ecosystems");
+    // Items that arrive after the value still show it.
+    const { rerender } = render(field([]));
+    expect(sent()).toEqual([]);
+    rerender(field(items));
+    expect(names("Chosen")).toEqual(["npm"]);
+    expect(sent()).toEqual(["npm"]);
+    fireEvent.click(screen.getByRole("option", { name: "pip" }));
+    fireEvent.click(button("Add selected"));
+    expect(change).toHaveBeenLastCalledWith(["npm", "pip"]);
+    rerender(field(items.filter((item) => item.value !== "pip")));
+    expect(sent()).toEqual(["npm"]);
+  });
 });

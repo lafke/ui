@@ -31,6 +31,7 @@ export interface TransferListProps {
   /** Helper text under the lists. Replaced by `error` while the field is invalid. */
   description?: ReactNode;
   error?: ReactNode;
+  /** Every item on either side. A value without one is not shown, submitted or reported. */
   items: readonly TransferListItem[];
   /** Values on the chosen side of a controlled list, in the order they are shown. */
   value?: readonly string[];
@@ -122,11 +123,13 @@ function Lists({
   field: FieldRenderProps;
 }) {
   const [own, setOwn] = useState<readonly string[]>(defaultValue ?? []);
-  const chosen = value ?? own;
   const [announcement, setAnnouncement] = useState("");
   const byValue = new Map(items.map((item) => [item.value, item]));
+  // What is shown is what is submitted. Other values are held until the next move, so that
+  // items which arrive after the value still show up.
+  const chosen = [...new Set(value ?? own)].filter((key) => byValue.has(key));
   const source = useList(items.filter((item) => !chosen.includes(item.value)));
-  const target = useList(chosen.flatMap((key) => byValue.get(key) ?? []));
+  const target = useList(chosen.map((key) => byValue.get(key)!));
 
   const move = (from: List, values: readonly string[]) => {
     if (disabled || !values.length) return;

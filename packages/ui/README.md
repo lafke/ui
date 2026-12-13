@@ -219,7 +219,7 @@ Content is parsed against a fixed list of elements, so scripts, event handlers, 
 
 ## TransferList
 
-`<TransferList label="…" items={…}>` moves items between an available list and a chosen one. `value` or `defaultValue` holds the chosen values in the order they were added, `searchable` adds a search box to each side, and `name` submits the values with a form. Disabled items stay where they are, and items hidden by a search are never moved. The lists stack when the component is narrow.
+`<TransferList label="…" items={…}>` moves items between an available list and a chosen one. `value` or `defaultValue` holds the chosen values in the order they were added, `searchable` adds a search box to each side, and `name` submits the values with a form. `items` is the whole list: a value without an item, such as one for something since deleted, is not shown, submitted or passed to `onValueChange`. Disabled items stay where they are, and items hidden by a search are never moved. The lists stack when the component is narrow.
 
 Use it for long lists, roughly twenty items or more, where people compare what they chose with what is left. For a shorter list, use checkboxes or `MultiSelect`.
 
