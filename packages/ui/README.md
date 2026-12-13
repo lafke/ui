@@ -181,4 +181,26 @@ Wrap messages in `<ChatList aria-label="…">`, a log that announces new ones. E
 
 ## PasswordField strength and PasswordStrength
 
-`<PasswordField label="New password" strength />` adds a strength meter and a checklist. Pass `strength={{ mode: "popover" }}` to show them only while the field has focus, or set `rules`, `levels`, `levelLabel`, `title`, `showLevel` and `showRules`. `passwordRules({ minLength, specialCharacters, exclude })` builds the default rules; add your own `{ id, label, test }` objects to it. `passwordStrength(value, rules)` returns the same result for form validation, and `<PasswordStrength value={…} />` draws the meter beside any input. The meter is guidance only, so validate passwords on the server. NIST SP 800-63B advises length and a blocklist over character rules.
+`<PasswordField label="New password" strength />` adds a strength meter and a checklist. Pass `strength={{ mode: "popover" }}` to show them only while the field has focus, or set `levels`, `levelLabel`, `title`, `showLevel` and `showRules`. `<PasswordStrength value={…} />` draws the meter beside any input.
+
+### Password rules
+
+`passwordRules` takes a policy object. It sets the [`passwordrules`](https://developer.apple.com/password-rules/) attribute that password managers read, the input's minimum length and the checklist. A rules string is not accepted.
+
+```tsx
+<PasswordField
+  label="New password"
+  strength
+  passwordRules={{ minLength: 12, required: ["upper", "digit", { characters: "-_!" }] }}
+/>
+```
+
+| Option           | Rule                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `minLength`      | 8 or more, the default                                                              |
+| `maxLength`      | 64 or more. It does not truncate what is typed                                      |
+| `required`       | `lower`, `upper`, `digit`, `special` or `{ characters }`. All four names by default |
+| `allowed`        | Limits passwords to these and the required characters, at least 26 different in all |
+| `maxConsecutive` | How many times one character may repeat in a row                                    |
+
+An invalid or weaker policy throws, because password managers would otherwise ignore the mistake silently. Do not build a policy from input that a user controls. Classes are ASCII, and `special` includes the space. `passwordRules(policy)` returns the checklist, so `strength.rules` can add `{ id, label, test }` objects to it, and `passwordStrength(value, rules)` runs the same check for form validation. `passwordRulesAttribute(policy)` builds the attribute for other inputs. All of this is guidance in the browser, so validate passwords on the server. NIST SP 800-63B advises length and a blocklist over character rules; `required: []` asks for length only.

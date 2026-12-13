@@ -1,9 +1,10 @@
 export { PasswordStrength } from "./password-strength";
 export type { PasswordStrengthProps } from "./password-strength";
-export { passwordRules, passwordStrength } from "./rules";
+export { passwordRules, passwordRulesAttribute, passwordStrength } from "./policy";
 export type {
-  DefaultPasswordRuleId,
+  PasswordCharacterClass,
+  PasswordCharacters,
+  PasswordPolicy,
   PasswordRule,
-  PasswordRuleOptions,
   PasswordStrengthResult,
-} from "./rules";
+} from "./policy";

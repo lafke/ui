@@ -9,7 +9,13 @@ import {
   type KeyboardEvent,
 } from "react";
 import { cn } from "../../utils/cn";
-import { PasswordStrength, type PasswordStrengthProps } from "../password-strength";
+import {
+  PasswordStrength,
+  passwordRules,
+  passwordRulesAttribute,
+  type PasswordPolicy,
+  type PasswordStrengthProps,
+} from "../password-strength";
 import { TextField, type TextFieldProps } from "../text-field";
 
 export interface PasswordStrengthOptions extends Omit<
@@ -23,9 +29,19 @@ export interface PasswordStrengthOptions extends Omit<
 export type PasswordFieldProps = Omit<TextFieldProps, "type" | "endAdornment"> & {
   /** Shows how strong a new password is. Pass options to change its rules and text. */
   strength?: boolean | PasswordStrengthOptions;
+  /**
+   * What a new password must look like. Sets `passwordrules` for password managers, the
+   * minimum length, and the strength checklist. A rules string is not accepted.
+   */
+  passwordRules?: PasswordPolicy;
 };
 
-export function PasswordField({ strength, ...props }: PasswordFieldProps) {
+export function PasswordField({ strength, passwordRules: policy, ...rest }: PasswordFieldProps) {
+  // Only a checked policy may write the attribute, so a string that slipped past the types goes.
+  const props = Object.fromEntries(
+    Object.entries(rest).filter(([name]) => name.toLowerCase() !== "passwordrules"),
+  ) as typeof rest;
+  const attribute = policy === undefined ? undefined : passwordRulesAttribute(policy);
   const [visible, setVisible] = useState(false);
   const [typed, setTyped] = useState(() => String(props.defaultValue ?? ""));
   const [dismissed, setDismissed] = useState(false);
@@ -45,8 +61,9 @@ export function PasswordField({ strength, ...props }: PasswordFieldProps) {
   }, [metered, props.defaultValue]);
 
   const shared = {
-    autoComplete: strength ? "new-password" : "current-password",
+    autoComplete: strength || policy ? "new-password" : "current-password",
     ...props,
+    ...(policy && { passwordrules: attribute, minLength: policy.minLength ?? 8 }),
     type: visible ? "text" : "password",
     endAdornment: (
       <button
@@ -66,7 +83,8 @@ export function PasswordField({ strength, ...props }: PasswordFieldProps) {
   const { mode = "inline", ...meter } = strength === true ? {} : strength;
   const popover = mode === "popover";
   const value = props.value === undefined ? typed : String(props.value);
-  const panel = <PasswordStrength {...meter} value={value} rulesId={rulesId} />;
+  const rules = meter.rules ?? passwordRules(policy);
+  const panel = <PasswordStrength {...meter} rules={rules} value={value} rulesId={rulesId} />;
 
   return (
     <div

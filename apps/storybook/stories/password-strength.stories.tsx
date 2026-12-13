@@ -21,7 +21,7 @@ export const CustomRules: Story = {
     title: "Passphrase requirements:",
     levels: ["None", "Short", "Almost", "Ready"],
     rules: [
-      ...passwordRules({ minLength: 14, exclude: ["lowercase", "uppercase", "number", "special"] }),
+      ...passwordRules({ minLength: 14, required: [] }),
       { id: "spaces", label: "At least two spaces", test: (value) => value.split(" ").length > 2 },
       { id: "name", label: "Not the product name", test: (value) => !/lafke/i.test(value) },
     ],

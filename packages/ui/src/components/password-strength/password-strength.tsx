@@ -1,7 +1,7 @@
 import { Check, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "../../utils/cn";
-import { passwordRules, passwordStrength, type PasswordRule } from "./rules";
+import { passwordRules, passwordStrength, type PasswordRule } from "./policy";
 
 export interface PasswordStrengthProps {
   value: string;
