@@ -36,8 +36,16 @@
   border-top-color: var(--lafke-divider-inverse);
 }
 
-/* The focused or hovered button goes on top, so its ring and borders are not cut by a neighbour. */
-.lafke-button-group[data-attached] > :hover,
+/* Hover keeps the normal paint order. A focused button must paint both its ring
+   and the divider it covers when raised above the next button. */
 .lafke-button-group[data-attached] > :focus-visible {
   z-index: 1;
+}
+.lafke-button-group[data-attached][data-orientation="horizontal"]
+  > :focus-visible:has(+ :is([data-tone="primary"], [data-tone="danger"]):enabled) {
+  border-right-color: var(--lafke-divider-inverse);
+}
+.lafke-button-group[data-attached][data-orientation="vertical"]
+  > :focus-visible:has(+ :is([data-tone="primary"], [data-tone="danger"]):enabled) {
+  border-bottom-color: var(--lafke-divider-inverse);
 }
