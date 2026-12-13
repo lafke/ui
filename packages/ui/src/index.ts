@@ -17,6 +17,7 @@ export * from "./components/chat-bubble";
 export * from "./components/checkbox";
 export * from "./components/chip";
 export * from "./components/code-block";
+export * from "./components/collapsible";
 export * from "./components/color-picker-field";
 export * from "./components/combobox";
 export * from "./components/command-palette";
