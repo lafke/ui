@@ -57,7 +57,7 @@ For projects without React, install `@lafke/tokens` directly. In an Astro projec
 
 ## Components
 
-73 component folders, every one shown in Storybook.
+74 component folders, every one shown in Storybook.
 
 | Group        | Components                                                                                                                                                                                                                                                        |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -66,7 +66,7 @@ For projects without React, install `@lafke/tokens` directly. In an Astro projec
 | Navigation   | Tabs, SegmentedControl, Breadcrumb, Pagination, Stepper, DropdownMenu, Toolbar, TreeView                                                                                                                                                                          |
 | Feedback     | Alert, Banner, Toast, Progress, Spinner, Skeleton, EmptyState                                                                                                                                                                                                     |
 | Overlay      | Dialog, AlertDialog, Drawer, Popover, Tooltip, HoverCard, CommandPalette                                                                                                                                                                                          |
-| Data display | Badge, SeverityBadge, Chip, Avatar, AvatarGroup, Card, ListItem, DataTable, Flow, Timeline, Statistic, Accordion, CodeBlock, KeyboardKey                                                                                                                          |
+| Data display | StatusBadge, Badge, SeverityBadge, Chip, Avatar, AvatarGroup, Card, ListItem, DataTable, Flow, Timeline, Statistic, Accordion, CodeBlock, KeyboardKey                                                                                                             |
 | Security     | FindingCard, FindingRow, FixCommand, SourceSnippet, VersionChange, ScanProgress, DriftDiff                                                                                                                                                                        |
 | Typography   | Prose, ProsePre                                                                                                                                                                                                                                                   |
 | Brand        | Logo, BrandBadge                                                                                                                                                                                                                                                  |

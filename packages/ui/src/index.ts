@@ -59,6 +59,7 @@ export * from "./components/slider";
 export * from "./components/source-snippet";
 export * from "./components/spinner";
 export * from "./components/statistic";
+export * from "./components/status-badge";
 export * from "./components/stepper";
 export * from "./components/switch";
 export * from "./components/tabs";
