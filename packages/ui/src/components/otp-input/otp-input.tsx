@@ -49,9 +49,10 @@ export function OtpInput({
       id={id}
       className={className}
     >
-      {({ describedBy, invalid }) => (
+      {({ id: firstId, describedBy, invalid }) => (
         <BaseOtpField.Root
           key={resetKey}
+          id={firstId}
           length={length}
           disabled={disabled}
           className="lafke-otp flex gap-2"
@@ -63,7 +64,8 @@ export function OtpInput({
               key={index}
               ref={index ? undefined : first}
               className={cellClasses}
-              aria-label={`Digit ${index + 1} of ${length}`}
+              // Base UI names the first cell from the label and ignores an aria-label there.
+              aria-label={index ? `Digit ${index + 1} of ${length}` : undefined}
               aria-invalid={invalid || undefined}
               onKeyDown={(event) => {
                 if (!clearAllOnDelete || !invalid || index !== length - 1) return;

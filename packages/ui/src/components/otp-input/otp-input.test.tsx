@@ -30,6 +30,15 @@ async function press(index: number, key: string, props?: Partial<OtpInputProps>)
   return onValueChange;
 }
 
+describe("OtpInput", () => {
+  it("names the first cell with the label and the others by position", () => {
+    render(<OtpInput label="Code" length={4} />);
+    expect(screen.getByRole("textbox", { name: "Code" })).toBe(cells()[0]);
+    expect(screen.getByRole("textbox", { name: "Digit 2 of 4" })).toBe(cells()[1]);
+    expect(screen.getByText<HTMLLabelElement>("Code").control).toBe(cells()[0]);
+  });
+});
+
 describe("OtpInput clearAllOnDelete", () => {
   it.each(["Backspace", "Delete"])("empties a wrong code on %s in the last cell", async (key) => {
     const onValueChange = await press(3, key);
