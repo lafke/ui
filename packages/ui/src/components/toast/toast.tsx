@@ -31,9 +31,13 @@ function ToastList() {
             toast={toast}
             className={cn(
               "lafke-toast box-border overflow-hidden h-[var(--toast-height,_auto)] mt-3 p-4 border border-solid border-lafke-line rounded-md bg-lafke-surface shadow-(--lafke-shadow-lg) font-lafke-sans",
-              "translate-y-[var(--toast-swipe-movement-y,0px)] transition-[opacity,translate,height,margin-top,padding,border-width] duration-200 ease-in-out",
+              // Follows a swipe with translate alone: the inline transform would move it twice.
+              "transform-none! translate-x-[var(--toast-swipe-movement-x,0px)] translate-y-[var(--toast-swipe-movement-y,0px)] transition-[opacity,translate,height,margin-top,padding,border-width] duration-200 ease-in-out",
               "data-starting-style:opacity-0 motion-safe:data-starting-style:translate-y-4",
               "data-ending-style:opacity-0 motion-safe:data-ending-style:translate-y-2 data-ending-style:h-0 data-ending-style:mt-0 data-ending-style:py-0 data-ending-style:border-0",
+              // A swiped toast leaves the way it was thrown, from where it was let go.
+              "motion-safe:data-ending-style:data-[swipe-direction=right]:translate-x-[calc(var(--toast-swipe-movement-x,0px)_+_100%)] motion-safe:data-ending-style:data-[swipe-direction=right]:translate-y-0",
+              "motion-safe:data-ending-style:data-[swipe-direction=down]:translate-y-[calc(var(--toast-swipe-movement-y,0px)_+_2rem)]",
               "motion-reduce:transition-opacity motion-reduce:duration-150",
             )}
             data-tone={tone}
