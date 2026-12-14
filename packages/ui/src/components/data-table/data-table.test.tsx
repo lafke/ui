@@ -55,7 +55,10 @@ function checkableTable(props?: Partial<DataTableProps<(typeof projects)[number]
 }
 
 const box = (name: string) => screen.getByRole("checkbox", { name });
-const state = (name: string) => box(name).getAttribute("aria-checked");
+const state = (name: string) => {
+  const input = box(name) as HTMLInputElement;
+  return input.indeterminate ? "mixed" : String(input.checked);
+};
 
 it("checks rows one by one and all at once", () => {
   const onChange = vi.fn();
@@ -97,5 +100,18 @@ it("does not open a row when its checkbox is clicked", () => {
 
 it("cannot check all of an empty table", () => {
   render(checkableTable({ rows: [] }));
-  expect(box("Select all rows").getAttribute("aria-disabled")).toBe("true");
+  expect((box("Select all rows") as HTMLInputElement).disabled).toBe(true);
+});
+
+it("keeps its checkboxes out of a form around it", () => {
+  render(<form aria-label="Filter">{checkableTable({ defaultCheckedIds: ["1"] })}</form>);
+  expect((box("Select Website") as HTMLInputElement).form).toBeNull();
+  fireEvent.reset(screen.getByRole("form"));
+  expect(state("Select Website")).toBe("true");
+});
+
+it("stays partly checked when a controlled change is not taken", () => {
+  render(checkableTable({ checkedIds: ["1"] }));
+  fireEvent.click(box("Select all rows"));
+  expect(state("Select all rows")).toBe("mixed");
 });

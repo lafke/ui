@@ -1,9 +1,9 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { cn } from "../../utils/cn";
 import { selectedRowMarker } from "../../utils/slots";
-import { Checkbox } from "../checkbox";
 import { Skeleton } from "../skeleton";
+import { TableCheck } from "./table-check";
 
 export interface DataTableColumn<Row> {
   key: string;
@@ -45,9 +45,6 @@ const cellClasses =
   "lafke-table__cell box-border h-(--lafke-row-height) py-2 px-3 tabular-nums border-0 border-t border-solid border-t-lafke-line text-sm";
 const headerClasses =
   "lafke-table__header box-border h-9 py-0 px-3 bg-lafke-canvas text-lafke-muted text-xs font-medium text-left";
-// The hit area reaches past the box to the sides of its cell, but stays inside the row.
-const checkClasses =
-  "lafke-table__check relative gap-0 pointer-coarse:min-h-6 before:absolute before:-inset-x-3 before:-inset-y-2 pointer-coarse:before:-inset-y-2.5 before:content-['']";
 const controls = "a[href],button,input,select,textarea,label,summary,[tabindex]";
 
 /** A click that was meant for something in the row, or that ends a text selection. */
@@ -93,6 +90,11 @@ export function DataTable<Row>({
     onCheckedIdsChange?.(next);
   }
 
+  // The same function on every render, so a row's checkbox renders only when it changes.
+  const latestCheck = useRef(check);
+  latestCheck.current = check;
+  const checkRow = useCallback((id: string, on: boolean) => latestCheck.current([id], on), []);
+
   function rowLabel(row: Row, id: string) {
     if (getRowLabel) return getRowLabel(row);
     const value = (row as Record<string, unknown>)[columns[0]?.key ?? ""];
@@ -117,13 +119,13 @@ export function DataTable<Row>({
           <tr>
             {checkable ? (
               <th className={cn(headerClasses, "w-px")} scope="col">
-                <Checkbox
-                  className={checkClasses}
-                  label={<span className="lafke-table__check-label sr-only">Select all rows</span>}
+                <TableCheck
+                  id=""
+                  label="Select all rows"
                   checked={allChecked}
-                  indeterminate={checkedShown > 0 && !allChecked}
+                  mixed={checkedShown > 0 && !allChecked}
                   disabled={shownIds.length === 0}
-                  onCheckedChange={(on) => check(shownIds, on)}
+                  onCheck={(_, on) => check(shownIds, on)}
                 />
               </th>
             ) : null}
@@ -212,15 +214,11 @@ export function DataTable<Row>({
                   >
                     {checkable ? (
                       <td className={cn(cellClasses, "w-px", marked)}>
-                        <Checkbox
-                          className={checkClasses}
-                          label={
-                            <span className="lafke-table__check-label sr-only">
-                              Select {rowLabel(row, id)}
-                            </span>
-                          }
+                        <TableCheck
+                          id={id}
+                          label={`Select ${rowLabel(row, id)}`}
                           checked={isChecked.has(id)}
-                          onCheckedChange={(on) => check([id], on)}
+                          onCheck={checkRow}
                         />
                       </td>
                     ) : null}
