@@ -1,6 +1,7 @@
 import { ArrowDown, WrapText } from "lucide-react";
 import {
   memo,
+  useDeferredValue,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -201,7 +202,9 @@ export function LogViewer({
   const [below, setBelow] = useState(false);
   const log = useRef<HTMLDivElement>(null);
   const stuck = useRef(follow);
-  const query = search.toLowerCase();
+  // The field takes the next key before a long log has caught up with the last one.
+  const term = useDeferredValue(search);
+  const query = term.toLowerCase();
 
   const shown = useMemo(
     () =>
@@ -234,6 +237,25 @@ export function LogViewer({
     }
     return found;
   }, [shown, wrap]);
+
+  // Made again only when a row changes, not on every key typed in the search field.
+  const rows = useMemo(
+    () =>
+      shown.map(({ line, number }) => (
+        <LogRow
+          key={number}
+          line={line}
+          number={lineNumbers ? number : undefined}
+          numberWidth={numberWidth}
+          levels={levels}
+          wrap={wrap}
+          query={query}
+          // Wrapped rows differ in height, which cannot be told before they are laid out.
+          skippable={!wrap && number !== widest}
+        />
+      )),
+    [shown, lineNumbers, numberWidth, levels, wrap, query, widest],
+  );
 
   useLayoutEffect(() => {
     const node = log.current;
@@ -288,24 +310,10 @@ export function LogViewer({
           }}
         >
           {shown.length ? (
-            <div className={cn("lafke-log__lines", !wrap && "w-max min-w-full")}>
-              {shown.map(({ line, number }) => (
-                <LogRow
-                  key={number}
-                  line={line}
-                  number={lineNumbers ? number : undefined}
-                  numberWidth={numberWidth}
-                  levels={levels}
-                  wrap={wrap}
-                  query={query}
-                  // Wrapped rows differ in height, which cannot be told before they are laid out.
-                  skippable={!wrap && number !== widest}
-                />
-              ))}
-            </div>
+            <div className={cn("lafke-log__lines", !wrap && "w-max min-w-full")}>{rows}</div>
           ) : (
             <p className="lafke-log__empty m-0 px-4 py-2 font-lafke-sans text-lafke-inverse-muted">
-              {lines.length ? `No lines match “${search}”.` : emptyText}
+              {lines.length ? `No lines match “${term}”.` : emptyText}
             </p>
           )}
         </div>
