@@ -6,7 +6,19 @@ const meta = {
   title: "Forms/OTP input",
   component: OtpInput,
   tags: ["autodocs"],
-  args: { label: "Verification code", description: "Enter the 6-digit code sent to your email." },
+  args: {
+    label: "Verification code",
+    description: "Enter the 6-digit code sent to your email.",
+    clearAllOnDelete: false,
+  },
+  argTypes: {
+    clearAllOnDelete: {
+      control: "boolean",
+      description:
+        "While there is an error, Backspace or Delete in the last cell empties every cell.",
+      table: { defaultValue: { summary: "false" } },
+    },
+  },
 } satisfies Meta<typeof OtpInput>;
 export default meta;
 type Story = StoryObj<typeof meta>;

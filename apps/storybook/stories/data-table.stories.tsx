@@ -20,7 +20,26 @@ const meta = {
   title: "Data display/Data table",
   component: DataTable<Row>,
   tags: ["autodocs"],
-  args: { columns, rows, getRowId: (row: Row) => row.id, caption: "Projects" },
+  args: {
+    columns,
+    rows,
+    getRowId: (row: Row) => row.id,
+    caption: "Projects",
+    bordered: true,
+    checkable: false,
+  },
+  argTypes: {
+    bordered: {
+      control: "boolean",
+      description: "A rounded frame around the table.",
+      table: { defaultValue: { summary: "true" } },
+    },
+    checkable: {
+      control: "boolean",
+      description: "A column of checkboxes, with one in the header for every row shown.",
+      table: { defaultValue: { summary: "false" } },
+    },
+  },
   decorators: [(Story) => <div style={{ width: "100%", maxWidth: 520 }}>{Story()}</div>],
 } satisfies Meta<typeof DataTable<Row>>;
 export default meta;
@@ -50,11 +69,12 @@ export const Selectable: Story = {
   },
 };
 export const Checkable: Story = {
+  args: { checkable: true },
   render: (args) => {
     const [checked, setChecked] = useState(["2"]);
     return (
       <>
-        <DataTable<Row> {...args} checkable checkedIds={checked} onCheckedIdsChange={setChecked} />
+        <DataTable<Row> {...args} checkedIds={checked} onCheckedIdsChange={setChecked} />
         <p aria-live="polite">
           {checked.length} of {args.rows.length} selected
         </p>

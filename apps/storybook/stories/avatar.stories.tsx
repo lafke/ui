@@ -16,7 +16,15 @@ const meta = {
   title: "Data display/Avatar",
   component: Avatar,
   tags: ["autodocs"],
-  args: { name: "Aki Kato" },
+  args: { name: "Aki Kato", hoverEffect: "none" },
+  argTypes: {
+    hoverEffect: {
+      control: "inline-radio",
+      options: ["none", "lift", "slide"],
+      description: "Moves the avatar under the pointer up or to the right.",
+      table: { defaultValue: { summary: "none" } },
+    },
+  },
 } satisfies Meta<typeof Avatar>;
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -5,7 +5,14 @@ const meta = {
   title: "Data display/Chip",
   component: Chip,
   tags: ["autodocs"],
-  args: { children: "JavaScript" },
+  args: { children: "JavaScript", pill: false },
+  argTypes: {
+    pill: {
+      control: "boolean",
+      description: "Rounds the ends all the way.",
+      table: { defaultValue: { summary: "false" } },
+    },
+  },
 } satisfies Meta<typeof Chip>;
 export default meta;
 type Story = StoryObj<typeof meta>;
