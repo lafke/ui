@@ -287,3 +287,21 @@ keeps what was typed into it and submits it with a form.
 ```tsx
 <OtpInput label="Verification code" error={error} clearAllOnDelete onValueChange={clearError} />
 ```
+
+## DataTable
+
+`checkable` adds a checkbox to every row and one in the header that checks all the rows shown.
+It is controlled with `checkedIds` and `onCheckedIdsChange`, or left alone with
+`defaultCheckedIds`. Ids that belong to no row shown are kept, so a selection survives paging.
+The table has a rounded frame; `bordered={false}` removes it.
+
+```tsx
+<DataTable
+  columns={columns}
+  rows={rows}
+  getRowId={(row) => row.id}
+  checkable
+  checkedIds={checked}
+  onCheckedIdsChange={setChecked}
+/>
+```

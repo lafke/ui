@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import { DataTable } from "./data-table";
+import { DataTable, type DataTableProps } from "./data-table";
 
 it("leaves the keys and clicks of a control in a row to that control", () => {
   const open = vi.fn();
@@ -35,4 +35,67 @@ it("is framed unless bordered is turned off", () => {
   expect(container.firstElementChild!.classList).toContain("rounded-md");
   rerender(table(false));
   expect(container.firstElementChild!.classList).not.toContain("rounded-md");
+});
+
+const projects = [
+  { id: "1", name: "Website" },
+  { id: "2", name: "API service" },
+];
+
+function checkableTable(props?: Partial<DataTableProps<(typeof projects)[number]>>) {
+  return (
+    <DataTable
+      columns={[{ key: "name", header: "Name" }]}
+      rows={projects}
+      getRowId={(row) => row.id}
+      checkable
+      {...props}
+    />
+  );
+}
+
+const box = (name: string) => screen.getByRole("checkbox", { name });
+const state = (name: string) => box(name).getAttribute("aria-checked");
+
+it("checks rows one by one and all at once", () => {
+  const onChange = vi.fn();
+  render(checkableTable({ onCheckedIdsChange: onChange }));
+  expect(state("Select all rows")).toBe("false");
+
+  fireEvent.click(box("Select API service"));
+  expect(onChange).toHaveBeenLastCalledWith(["2"]);
+  expect(state("Select all rows")).toBe("mixed");
+
+  fireEvent.click(box("Select all rows"));
+  expect(onChange).toHaveBeenLastCalledWith(["1", "2"]);
+  expect(state("Select Website")).toBe("true");
+  expect(state("Select all rows")).toBe("true");
+
+  fireEvent.click(box("Select all rows"));
+  expect(onChange).toHaveBeenLastCalledWith([]);
+  expect(state("Select API service")).toBe("false");
+});
+
+it("keeps the checked ids of rows that are not shown", () => {
+  const onChange = vi.fn();
+  render(checkableTable({ checkedIds: ["9"], onCheckedIdsChange: onChange }));
+  expect(state("Select all rows")).toBe("false");
+  fireEvent.click(box("Select all rows"));
+  expect(onChange).toHaveBeenLastCalledWith(["9", "1", "2"]);
+  // Controlled: nothing changes until the ids do.
+  expect(state("Select Website")).toBe("false");
+});
+
+it("does not open a row when its checkbox is clicked", () => {
+  const open = vi.fn();
+  render(checkableTable({ onRowClick: open, getRowLabel: (row) => `project ${row.id}` }));
+  fireEvent.click(box("Select project 1"));
+  fireEvent.keyDown(box("Select project 1"), { key: " " });
+  expect(state("Select project 1")).toBe("true");
+  expect(open).not.toHaveBeenCalled();
+});
+
+it("cannot check all of an empty table", () => {
+  render(checkableTable({ rows: [] }));
+  expect(box("Select all rows").getAttribute("aria-disabled")).toBe("true");
 });

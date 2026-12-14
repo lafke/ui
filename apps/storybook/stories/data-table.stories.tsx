@@ -49,6 +49,19 @@ export const Selectable: Story = {
     );
   },
 };
+export const Checkable: Story = {
+  render: (args) => {
+    const [checked, setChecked] = useState(["2"]);
+    return (
+      <>
+        <DataTable<Row> {...args} checkable checkedIds={checked} onCheckedIdsChange={setChecked} />
+        <p aria-live="polite">
+          {checked.length} of {args.rows.length} selected
+        </p>
+      </>
+    );
+  },
+};
 export const Borderless: Story = { args: { bordered: false } };
 export const Empty: Story = { args: { rows: [], emptyMessage: "No projects found" } };
 export const Loading: Story = { args: { loading: true } };
