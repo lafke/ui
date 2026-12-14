@@ -7,6 +7,8 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
   label: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
+  /** Whether the reader can drag it taller. */
+  resizable?: boolean;
 }
 
 export function Textarea({
@@ -17,6 +19,7 @@ export function Textarea({
   className,
   required,
   disabled,
+  resizable = true,
   ...props
 }: TextareaProps) {
   return (
@@ -35,6 +38,7 @@ export function Textarea({
           className={cn(
             controlClasses,
             "lafke-textarea block min-h-[96px] p-3 resize-y font-lafke-sans font-normal text-sm placeholder:text-lafke-muted",
+            !resizable && "resize-none",
           )}
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
