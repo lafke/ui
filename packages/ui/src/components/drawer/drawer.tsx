@@ -76,6 +76,9 @@ export function Drawer({
               "lafke-drawer box-border flex flex-col overflow-auto max-w-[100vw] border border-solid border-lafke-line bg-lafke-surface text-lafke-default font-lafke-sans pointer-events-auto outline-none shadow-(--lafke-shadow-xl) transition-[translate]",
               timing,
               sides[side].popup,
+              // While swiping, Base UI also writes the movement to an inline transform. On top of
+              // translate that moves the sheet twice as far, and it jumps back on release.
+              "transform-none!",
               "[--bleed:3rem] [translate:var(--drawer-swipe-movement-x,0px)_var(--drawer-swipe-movement-y,0px)] will-change-[translate] data-starting-style:[translate:var(--exit)] data-ending-style:[translate:var(--exit)]",
             )}
             data-side={side}
