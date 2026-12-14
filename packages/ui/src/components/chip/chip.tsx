@@ -6,11 +6,14 @@ export interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   selected?: boolean;
   /** Shows a remove control that calls this handler. */
   onRemove?: () => void;
+  /** Rounds the ends all the way. */
+  pill?: boolean;
 }
 
 export function Chip({
   selected,
   onRemove,
+  pill,
   className,
   children,
   type = "button",
@@ -29,6 +32,7 @@ export function Chip({
           "data-[selected]:border-lafke-primary data-[selected]:bg-lafke-primary data-[selected]:text-lafke-on-primary",
           "disabled:bg-lafke-surface-disabled disabled:text-lafke-disabled disabled:cursor-not-allowed peer",
           "enabled:not-data-selected:hover:bg-lafke-surface-hover enabled:data-selected:hover:border-lafke-primary-hover enabled:data-selected:hover:bg-lafke-primary-hover",
+          pill && "rounded-full",
           onRemove && "pr-8.5",
           className,
         )}

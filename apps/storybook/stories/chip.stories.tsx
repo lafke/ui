@@ -14,3 +14,6 @@ export const Default: Story = {};
 export const Selected: Story = { args: { selected: true } };
 export const Removable: Story = { args: { onRemove: () => {} } };
 export const Disabled: Story = { args: { disabled: true } };
+export const Pill: Story = { args: { pill: true } };
+export const PillSelected: Story = { args: { pill: true, selected: true } };
+export const PillRemovable: Story = { args: { pill: true, onRemove: () => {} } };
