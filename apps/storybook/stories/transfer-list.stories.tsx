@@ -53,9 +53,11 @@ export const Disabled: Story = { args: { disabled: true, defaultValue: ["pnpm"] 
 function ControlledList(props: TransferListProps) {
   const [value, setValue] = useState<readonly string[]>(["yarn"]);
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <div style={{ display: "grid", gap: 8 }}>
       <TransferList {...props} value={value} onValueChange={setValue} />
-      <code>{value.join(", ") || "(none)"}</code>
+      <code className="font-lafke-mono text-lafke-muted text-xs">
+        {value.join(", ") || "(none)"}
+      </code>
     </div>
   );
 }

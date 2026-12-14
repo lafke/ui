@@ -33,7 +33,7 @@ export const WithHotkey: Story = {
   render: (args) => (
     <div style={{ display: "grid", gap: 12, width: 320, fontFamily: "var(--lafke-font-sans)" }}>
       <CommandPalette {...args} trigger={undefined} />
-      <p style={{ margin: 0, fontSize: 14 }}>
+      <p className="m-0 text-lafke-muted text-xs">
         Press <KeyboardKey>{formatHotkey("mod+k")}</KeyboardKey> to open the palette.
       </p>
     </div>

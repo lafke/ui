@@ -75,7 +75,7 @@ export const Checkable: Story = {
     return (
       <>
         <DataTable<Row> {...args} checkedIds={checked} onCheckedIdsChange={setChecked} />
-        <p aria-live="polite">
+        <p className="m-0 mt-2 text-lafke-muted text-xs tabular-nums" aria-live="polite">
           {checked.length} of {args.rows.length} selected
         </p>
       </>

@@ -46,9 +46,11 @@ export const ReadOnly: Story = { args: { readOnly: true, defaultValue: sample } 
 function ControlledEditor(props: WysiwygEditorProps) {
   const [value, setValue] = useState("<p>Edit me.</p>");
   return (
-    <div style={{ display: "grid", gap: 16 }}>
+    <div style={{ display: "grid", gap: 8 }}>
       <WysiwygEditor {...props} value={value} onValueChange={setValue} />
-      <code style={{ overflowWrap: "anywhere" }}>{value || "(empty)"}</code>
+      <code className="font-lafke-mono text-lafke-muted text-xs wrap-anywhere">
+        {value || "(empty)"}
+      </code>
     </div>
   );
 }
