@@ -220,7 +220,6 @@ export function LogViewer({
         }),
     [lines, startLine, query],
   );
-  const copied = useMemo(() => shown.map(({ line }) => plainText(line)).join("\n"), [shown]);
   const levels = useMemo(
     () => lines.some((line) => typeof line !== "string" && line.level),
     [lines],
@@ -292,7 +291,12 @@ export function LogViewer({
         <ToggleButton aria-label="Wrap lines" pressed={wrap} onPressedChange={setWrap}>
           <WrapText aria-hidden="true" />
         </ToggleButton>
-        <CopyButton text={copied} aria-label={`Copy ${label}`} disabled={!shown.length} />
+        <CopyButton
+          // Joined at the click, not on every line that arrives.
+          text={() => shown.map(({ line }) => plainText(line)).join("\n")}
+          aria-label={`Copy ${label}`}
+          disabled={!shown.length}
+        />
       </div>
       <div className="lafke-log__body relative">
         <div

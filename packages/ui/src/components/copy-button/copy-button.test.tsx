@@ -14,6 +14,20 @@ it("confirms a successful clipboard write", async () => {
   }
 });
 
+it("makes the text only when it is copied", async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
+  const text = vi.fn(() => "built at the click");
+  try {
+    const { container } = render(<CopyButton text={text} />);
+    expect(text).not.toHaveBeenCalled();
+    fireEvent.click(container.querySelector("button")!);
+    await vi.waitFor(() => expect(writeText).toHaveBeenCalledWith("built at the click"));
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
 it("uses the default icon button size and supports compact controls", () => {
   const { rerender } = render(<CopyButton text="abc" />);
   expect(screen.getByRole("button").getAttribute("data-size")).toBe("medium");

@@ -15,7 +15,8 @@ export interface CopyButtonProps extends Omit<
   IconButtonProps,
   "children" | "aria-label" | "onClick" | "type"
 > {
-  text: string;
+  /** The text to copy, or a function that makes it at the click, for text that is long to build. */
+  text: string | (() => string);
   /** Display the label alongside the icon. */
   showLabel?: boolean;
   /** Unframed action for a dark code surface. */
