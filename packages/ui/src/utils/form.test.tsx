@@ -216,3 +216,22 @@ describe("a form reset", () => {
     expect(change).not.toHaveBeenCalled();
   });
 });
+
+it("shares one reset listener between the controls of a page", () => {
+  const add = vi.spyOn(document, "addEventListener");
+  const remove = vi.spyOn(document, "removeEventListener");
+  const resets = (spy: typeof add) => spy.mock.calls.filter(([type]) => type === "reset").length;
+  const { unmount } = render(
+    <>
+      <Checkbox label="One" />
+      <Checkbox label="Two" />
+      <Switch label="Three" />
+    </>,
+  );
+  expect(resets(add)).toBe(1);
+  expect(resets(remove)).toBe(0);
+  unmount();
+  expect(resets(remove)).toBe(1);
+  add.mockRestore();
+  remove.mockRestore();
+});

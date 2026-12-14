@@ -1,5 +1,20 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 
+type ResetListener = (event: Event) => void;
+
+// One listener on the document for every control, however many a page holds.
+const resetListeners = new Set<ResetListener>();
+const dispatchReset = (event: Event) => resetListeners.forEach((listener) => listener(event));
+
+function onDocumentReset(listener: ResetListener) {
+  if (resetListeners.size === 0) document.addEventListener("reset", dispatchReset);
+  resetListeners.add(listener);
+  return () => {
+    resetListeners.delete(listener);
+    if (resetListeners.size === 0) document.removeEventListener("reset", dispatchReset);
+  };
+}
+
 /**
  * Runs after a reset of the form around the element. A reset only restores native inputs, so a
  * control that holds its own value follows it through this.
@@ -19,10 +34,10 @@ export function useFormReset(ref: RefObject<Element | null>, onReset: () => void
         if (!event.defaultPrevented) latest.current();
       });
     }
-    document.addEventListener("reset", reset);
+    const stop = onDocumentReset(reset);
     return () => {
       window.clearTimeout(timer);
-      document.removeEventListener("reset", reset);
+      stop();
     };
   }, [ref]);
 }
