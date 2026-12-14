@@ -100,4 +100,26 @@ describe("LogViewer", () => {
     expect(screen.getByText("No log output yet.")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Copy Scan log" })).toHaveProperty("disabled", true);
   });
+
+  it("leaves offscreen rows out of layout only where their size is known", () => {
+    const { container } = render(
+      <LogViewer
+        aria-label="Scan log"
+        lines={[
+          "short",
+          "the widest line of them all",
+          "two\nrows",
+          "",
+          { text: "failed", level: "error" },
+        ]}
+      />,
+    );
+    const skipped = () =>
+      [...container.querySelectorAll(".lafke-log__line")].map((row) =>
+        row.classList.contains("[content-visibility:auto]"),
+      );
+    expect(skipped()).toEqual([true, false, false, false, false]);
+    fireEvent.click(screen.getByRole("button", { name: "Wrap lines" }));
+    expect(skipped()).toEqual([false, false, false, false, false]);
+  });
 });

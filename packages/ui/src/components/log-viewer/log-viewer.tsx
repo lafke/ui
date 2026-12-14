@@ -94,6 +94,8 @@ interface LogRowProps {
   levels: boolean;
   wrap: boolean;
   query: string;
+  /** Whether the browser may leave the row out of layout while it is out of view. */
+  skippable: boolean;
 }
 
 // Memoized, so lines that arrive do not render the ones already there again.
@@ -104,6 +106,7 @@ const LogRow = memo(function LogRow({
   levels,
   wrap,
   query,
+  skippable,
 }: LogRowProps) {
   const { text, level, time }: LogLine = typeof line === "string" ? { text: line } : line;
   return (
@@ -111,6 +114,14 @@ const LogRow = memo(function LogRow({
       className={cn(
         "lafke-log__line flex gap-x-4 px-4 py-0.5",
         wrap && "flex-wrap",
+        // A skipped row keeps the size it last had. Its width must be its own, not the log's,
+        // or the horizontal scroll would not shrink again; a highlighted row needs the log's.
+        // Its height must be known up front, or following the log would fall short.
+        skippable &&
+          level !== "error" &&
+          text &&
+          !text.includes("\n") &&
+          "w-max [content-visibility:auto] [contain-intrinsic-block-size:1lh]",
         level && rowClasses[level],
       )}
       data-level={level}
@@ -150,6 +161,18 @@ const LogRow = memo(function LogRow({
 function plainText(line: string | LogLine) {
   if (typeof line === "string") return line;
   return [line.time, line.level && levelLabels[line.level], line.text].filter(Boolean).join(" ");
+}
+
+const wideCharacters =
+  /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]/g;
+
+/** About how many columns of the monospace font a line takes. */
+function columns(line: string | LogLine) {
+  const { text, time }: LogLine = typeof line === "string" ? { text: line } : line;
+  // East Asian characters are 1em wide, about 5/3 of a column, and a tab takes up to eight.
+  const wide = text.match(wideCharacters)?.length ?? 0;
+  const tabs = text.split("\t").length - 1;
+  return text.length + (wide * 2) / 3 + tabs * 7 + (time ? time.length + 2 : 0);
 }
 
 function atEnd(node: HTMLElement) {
@@ -200,6 +223,17 @@ export function LogViewer({
     [lines],
   );
   const numberWidth = String(startLine + lines.length - 1).length;
+  // A skipped row has no width, so the widest one stays in layout to size the horizontal scroll.
+  const widest = useMemo(() => {
+    let found = 0;
+    let most = -1;
+    if (wrap) return found;
+    for (const { line, number } of shown) {
+      const count = columns(line);
+      if (count > most) [found, most] = [number, count];
+    }
+    return found;
+  }, [shown, wrap]);
 
   useLayoutEffect(() => {
     const node = log.current;
@@ -264,6 +298,8 @@ export function LogViewer({
                   levels={levels}
                   wrap={wrap}
                   query={query}
+                  // Wrapped rows differ in height, which cannot be told before they are laid out.
+                  skippable={!wrap && number !== widest}
                 />
               ))}
             </div>
