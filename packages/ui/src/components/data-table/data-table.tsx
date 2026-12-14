@@ -27,6 +27,8 @@ export interface DataTableProps<Row> {
   loading?: boolean;
   emptyMessage?: ReactNode;
   caption?: string;
+  /** A rounded frame around the table. Turn it off inside a container that has its own. */
+  bordered?: boolean;
   className?: string;
 }
 
@@ -54,11 +56,16 @@ export function DataTable<Row>({
   loading,
   emptyMessage = "No results",
   caption,
+  bordered = true,
   className,
 }: DataTableProps<Row>) {
   return (
     <div
-      className={cn("lafke-table overflow-x-auto text-lafke-default font-lafke-sans", className)}
+      className={cn(
+        "lafke-table overflow-x-auto text-lafke-default font-lafke-sans",
+        bordered && "border border-solid border-lafke-line rounded-md",
+        className,
+      )}
     >
       <table className="lafke-table__grid w-full border-collapse" aria-busy={loading || undefined}>
         {caption ? (

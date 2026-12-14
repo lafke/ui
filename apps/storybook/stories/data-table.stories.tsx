@@ -49,5 +49,6 @@ export const Selectable: Story = {
     );
   },
 };
+export const Borderless: Story = { args: { bordered: false } };
 export const Empty: Story = { args: { rows: [], emptyMessage: "No projects found" } };
 export const Loading: Story = { args: { loading: true } };

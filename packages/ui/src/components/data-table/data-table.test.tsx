@@ -26,3 +26,13 @@ it("leaves the keys and clicks of a control in a row to that control", () => {
   fireEvent.keyDown(screen.getByText("lodash").closest("tr")!, { key: "Enter" });
   expect(open).toHaveBeenCalledTimes(2);
 });
+
+it("is framed unless bordered is turned off", () => {
+  const table = (bordered?: boolean) => (
+    <DataTable columns={[]} rows={[]} getRowId={() => ""} bordered={bordered} />
+  );
+  const { container, rerender } = render(table());
+  expect(container.firstElementChild!.classList).toContain("rounded-md");
+  rerender(table(false));
+  expect(container.firstElementChild!.classList).not.toContain("rounded-md");
+});

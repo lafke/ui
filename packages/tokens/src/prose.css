@@ -311,12 +311,19 @@
   }
 }
 
-/* Tables: a tinted header row, hairline rows, no outer border. */
+/*
+ * Tables: a tinted header row and hairline rows in a rounded frame. Borders are kept separate,
+ * because a collapsed table ignores border-radius.
+ */
 .lafke-prose > table {
   display: block;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
-  border-collapse: collapse;
+  border: 1px solid var(--lafke-border);
+  border-radius: var(--lafke-radius-md);
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: var(--lafke-text-sm);
   line-height: calc(var(--lafke-spacing) * 6);
 }
@@ -324,6 +331,7 @@
 @media (min-width: 48rem) {
   .lafke-prose > table {
     display: table;
+    width: 100%;
   }
 }
 .lafke-prose > table :is(th, td) {
@@ -336,6 +344,16 @@
 .lafke-prose > table th {
   background: var(--lafke-surface-muted);
   font-weight: 500;
+}
+/* The frame draws the bottom line, and the header's tint follows its corners. */
+.lafke-prose > table > :last-child > tr:last-child > * {
+  border-bottom: 0;
+}
+.lafke-prose > table > thead > tr:first-child > :first-child {
+  border-top-left-radius: calc(var(--lafke-radius-md) - 1px);
+}
+.lafke-prose > table > thead > tr:first-child > :last-child {
+  border-top-right-radius: calc(var(--lafke-radius-md) - 1px);
 }
 .lafke-prose > table td:first-child code {
   white-space: nowrap;
