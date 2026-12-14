@@ -4,12 +4,16 @@ import { cn } from "../../utils/cn";
 
 export type AvatarStatus = "none" | "online" | "away" | "offline";
 
+/** Moves the avatar under the pointer up or to the right, in front of its neighbors. */
+export type AvatarHoverEffect = "none" | "lift" | "slide";
+
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   /** Used for the initials and the accessible name. */
   name: string;
   src?: string;
   size?: "small" | "medium" | "large";
   status?: AvatarStatus;
+  hoverEffect?: AvatarHoverEffect;
 }
 
 export function initials(name: string): string {
@@ -25,18 +29,34 @@ export const avatarSizes = {
   medium: "size-7",
   large: "size-10",
 } satisfies Record<NonNullable<AvatarProps["size"]>, string>;
+// The wrapper takes the hover and stays put, so the pointer cannot lose what it moved.
+const hoverMoves = {
+  none: "",
+  lift: "group-hover/avatar:-translate-y-1",
+  slide: "group-hover/avatar:translate-x-1",
+} satisfies Record<AvatarHoverEffect, string>;
+const hoverTransition =
+  "transition-[translate] duration-150 ease-in-out motion-reduce:transition-none";
+
 export function Avatar({
   name,
   src,
   size = "medium",
   status = "none",
+  hoverEffect = "none",
   className,
   ...props
 }: AvatarProps) {
+  const motion = hoverEffect === "none" ? "" : cn(hoverTransition, hoverMoves[hoverEffect]);
   return (
     <span
-      className={cn("lafke-avatar-wrap relative inline-flex flex-none", className)}
+      className={cn(
+        "lafke-avatar-wrap relative inline-flex flex-none",
+        motion && "group/avatar hover:z-1",
+        className,
+      )}
       data-size={size}
+      data-hover={hoverEffect === "none" ? undefined : hoverEffect}
       {...props}
     >
       <BaseAvatar.Root
@@ -45,6 +65,7 @@ export function Avatar({
           avatarSizes[size],
           size === "large" ? "text-sm" : "text-xs",
           "leading-none",
+          motion,
         )}
         role="img"
         aria-label={name}
@@ -65,6 +86,7 @@ export function Avatar({
           className={cn(
             "lafke-avatar__status box-content absolute -right-0.5 -bottom-0.5 size-2 border border-solid border-lafke-surface rounded-full data-[status=online]:bg-lafke-success data-[status=away]:bg-lafke-warning-solid data-[status=offline]:bg-lafke-disabled",
             size === "large" && "size-2.5",
+            motion,
           )}
           data-status={status}
           role="img"

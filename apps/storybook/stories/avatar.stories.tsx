@@ -62,6 +62,16 @@ export const Status: Story = {
 export const Group: Story = {
   render: () => <AvatarGroup names={["Aki Kato", "Yuki Mori", "Ren Noda"]} />,
 };
+export const GroupHoverLift: Story = {
+  args: { hoverEffect: "lift" },
+  render: ({ hoverEffect }) => (
+    <AvatarGroup
+      names={["Aki Kato", "Yuki Mori", "Ren Noda", "Sora Ito", "Mio Abe"]}
+      hoverEffect={hoverEffect}
+    />
+  ),
+};
+export const GroupHoverSlide: Story = { ...GroupHoverLift, args: { hoverEffect: "slide" } };
 export const GroupOverflow: Story = {
   render: () => (
     <AvatarGroup names={["Aki Kato", "Yuki Mori", "Ren Noda", "Sora Ito", "Mio Abe"]} />

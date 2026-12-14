@@ -7,12 +7,15 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
   /** How many avatars to show before "+N". */
   max?: number;
   size?: AvatarProps["size"];
+  /** How each avatar moves under the pointer. "+N" stays still. */
+  hoverEffect?: AvatarProps["hoverEffect"];
 }
 
 export function AvatarGroup({
   names,
   max = 3,
   size = "large",
+  hoverEffect,
   className,
   ...props
 }: AvatarGroupProps) {
@@ -28,7 +31,7 @@ export function AvatarGroup({
       {...props}
     >
       {shown.map((name) => (
-        <Avatar key={name} name={name} size={size} />
+        <Avatar key={name} name={name} size={size} hoverEffect={hoverEffect} />
       ))}
       {rest > 0 ? (
         <span
