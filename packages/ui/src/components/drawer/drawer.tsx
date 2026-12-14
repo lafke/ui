@@ -79,6 +79,7 @@ export function Drawer({
               // While swiping, Base UI also writes the movement to an inline transform. On top of
               // translate that moves the sheet twice as far, and it jumps back on release.
               "transform-none!",
+              "data-swiping:select-none",
               "[--bleed:3rem] [translate:var(--drawer-swipe-movement-x,0px)_var(--drawer-swipe-movement-y,0px)] will-change-[translate] data-starting-style:[translate:var(--exit)] data-ending-style:[translate:var(--exit)]",
             )}
             data-side={side}
@@ -87,7 +88,8 @@ export function Drawer({
                 on the rest of the popup swipes the drawer. */}
             {side === "bottom" ? (
               <div
-                className="lafke-drawer__grab flex flex-none justify-center pt-3 pb-2 px-0 cursor-grab touch-none group/grab active:cursor-grabbing"
+                // Unselectable, so that a drag from here does not select the text it crosses.
+                className="lafke-drawer__grab flex flex-none justify-center pt-3 pb-2 px-0 cursor-grab select-none touch-none group/grab active:cursor-grabbing"
                 aria-hidden="true"
               >
                 <span className="lafke-drawer__handle w-10 h-1 rounded-xs bg-lafke-line transition-[background-color] duration-150 ease-in-out group-hover/grab:bg-lafke-disabled" />
