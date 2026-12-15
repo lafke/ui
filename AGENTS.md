@@ -134,10 +134,11 @@ GitHub workflow for it. The build command is
   commands, package names and URLs. The README title is `# Lafke UI`.
 - Keep dependencies few and commit `pnpm-lock.yaml` with every change.
 - Code, comments, commit messages, and everything published to GitHub are in English.
-- Every commit message follows Conventional Commits with no scope, is all lowercase, and is 35
+- Every commit message follows Conventional Commits with no scope, is all lowercase, and is 30
   to 55 characters long, counting the whole subject line (e.g.
   `fix: center the select arrow in its trigger`). A commit has a subject line only: no body and
-  no trailer. Check the length before committing.
+  no trailer. Check the length before committing: `printf '%s' "<subject>" | wc -c` must print
+  30 to 55.
 
 ## Releasing
 
